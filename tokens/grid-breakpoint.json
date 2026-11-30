@@ -1,0 +1,30 @@
+{
+  "tokens": {
+    "layout-columns": {
+      "value": "12",
+      "kind": "other"
+    },
+    "layout-gutter": {
+      "value": "{space-4}"
+    },
+    "layout-margin": {
+      "value": "{space-6}"
+    },
+    "content-max-width-form": {
+      "value": "720px"
+    },
+    "content-max-width-table": {
+      "value": "none",
+      "kind": "other"
+    },
+    "bp-min": {
+      "value": "1280px"
+    },
+    "bp-lg": {
+      "value": "1440px"
+    },
+    "bp-xl": {
+      "value": "1920px"
+    }
+  }
+}

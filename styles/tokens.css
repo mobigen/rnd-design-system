@@ -1,0 +1,437 @@
+/* 자동 생성 파일 — 직접 수정 금지. tokens/*.json 을 고친 뒤 `npm run build:tokens` 실행 */
+/* ===== colors ===== */
+:root, [data-theme] {
+  /* Primitive / Neutral (slate, hue 255) */
+  --color-slate-0: #feffff;
+  --color-slate-50: #f7f9fb;
+  --color-slate-100: #eceff2;
+  --color-slate-200: #dbdee2;
+  --color-slate-300: #c1c4c9;
+  --color-slate-400: #a1a5aa;
+  --color-slate-500: #7c8186;
+  --color-slate-600: #5f646a;
+  --color-slate-700: #43484e;
+  --color-slate-800: #292e34;
+  --color-slate-900: #11161d;
+  --color-slate-950: #050910;
+
+  /* Primitive / Primary (600 = #233577, 50 = #e9f4ff 기준) */
+  --color-primary-0: #f7fbfe;
+  --color-primary-50: #e9f4ff;
+  --color-primary-100: #d4e9ff;
+  --color-primary-200: #b2d4fe;
+  --color-primary-300: #8ab6f7;
+  --color-primary-400: #6791de;
+  --color-primary-500: #4667b9;
+  --color-primary-600: #233577;
+  --color-primary-700: #182762;
+  --color-primary-800: #101c4c;
+  --color-primary-900: #091235;
+  --color-primary-950: #050a21;
+
+  /* Primitive / Semantic state colors, 4 steps each */
+  --color-green-50: #e6f8e6;
+  --color-green-100: #c9edc9;
+  --color-green-600: #308639;
+  --color-green-700: #186a23;
+  --color-green-900: #0f3d16; /* 다크 테마의 상태 배경용 */
+  --color-amber-50: #fff3df;
+  --color-amber-100: #ffdfb1;
+  --color-amber-600: #da950b;
+  --color-amber-700: #a45f00;
+  --color-amber-900: #5a3500; /* 다크 테마의 상태 배경용 */
+  --color-red-50: #ffedeb;
+  --color-red-100: #fed2cd;
+  --color-red-600: #cc272e;
+  --color-red-700: #a50d1c;
+  --color-red-900: #5c0a12; /* 다크 테마의 상태 배경용 */
+  --color-info-50: #e4f5fb;
+  --color-info-100: #bae7f5;
+  --color-info-600: #0089ab;
+  --color-info-700: #006a88;
+  --color-info-900: #003c4d; /* 다크 테마의 상태 배경용 */
+
+  /* Primitive / Badge hues, 4 steps each */
+  --color-blue-50: #e7f2fe;
+  --color-blue-100: #c8e1fe;
+  --color-blue-700: #015093;
+  --color-blue-900: #072747;
+  --color-indigo-50: #edf0ff;
+  --color-indigo-100: #d5dcff;
+  --color-indigo-700: #3f439a;
+  --color-indigo-900: #1e2248;
+  --color-purple-50: #f4edfe;
+  --color-purple-100: #e7d5ff;
+  --color-purple-700: #62368c;
+  --color-purple-900: #2e1c41;
+  --color-pink-50: #feebf3;
+  --color-pink-100: #fecee4;
+  --color-pink-700: #84255a;
+  --color-pink-900: #3e162b;
+  --color-orange-50: #feede4;
+  --color-orange-100: #fed4be;
+  --color-orange-700: #803702;
+  --color-orange-900: #411902;
+  --color-yellow-50: #f7f1d9;
+  --color-yellow-100: #ecdeaa;
+  --color-yellow-700: #5f4f01;
+  --color-yellow-900: #2f2601;
+  --color-lime-50: #ebf5df;
+  --color-lime-100: #d1e8b6;
+  --color-lime-700: #3e5a01;
+  --color-lime-900: #1c2c00;
+  --color-teal-50: #dbf8f2;
+  --color-teal-100: #aaeee1;
+  --color-teal-700: #035d53;
+  --color-teal-900: #002e28;
+  --color-brown-50: #f8efe8;
+  --color-brown-100: #eedacb;
+  --color-brown-700: #68482e;
+  --color-brown-900: #312318;
+
+  /* Semantic / surfaces */
+  --color-bg-canvas: var(--color-slate-50);
+  --color-bg-surface: var(--color-slate-0);
+  --color-bg-surface-hover: #f1f3f5; /* hover 면. slate-50 과 slate-100 사이의 밝기. 회색 단계에 맞는 값이 없어 직접 지정 */
+  --color-bg-surface-hover-subtle: var(--color-slate-50);
+  --color-bg-surface-hover-strong: #e4e7ea; /* 이미 hover 색인 면 위에서 한 단계 더 진한 hover (필터 칩) */
+  --color-bg-surface-selected: var(--color-primary-50);
+  --color-bg-disabled: #f4f6f8; /* 비활성 면. hover 면(#f1f3f5)보다 옅게. 회색 단계에 맞는 값이 없어 직접 지정 */
+  --color-bg-control-off: var(--color-slate-300); /* 꺼진 스위치 트랙처럼 비어 있는 컨트롤의 면 */
+  --color-bg-overlay-scrim: #16161666;
+  --color-bg-elevated-1: var(--color-bg-surface);
+  --color-bg-elevated-2: var(--color-bg-surface);
+  --color-bg-elevated-3: var(--color-bg-surface);
+  --color-bg-skeleton-a: var(--color-slate-100);
+  --color-bg-skeleton-b: var(--color-slate-200);
+  --color-bg-inverse: var(--color-slate-800); /* 밝은 화면 위에 뜨는 어두운 면 (툴팁, 기본 배지) */
+  --color-bg-inverse-strong: var(--color-slate-900); /* 가장 어두운 면 (선택 막대) */
+
+  /* Semantic / borders */
+  --color-border-default: var(--color-slate-200);
+  --color-border-strong: var(--color-slate-300);
+  --color-border-disabled: var(--color-slate-200);
+  --color-border-emphasis: var(--color-slate-400); /* 선택된 카드처럼 한 단계 더 강조하는 테두리 */
+  --color-border-inverse: var(--color-slate-700); /* 어두운 면 위의 구분선 */
+
+  /* Semantic / text */
+  --color-text-primary: var(--color-slate-800);
+  --color-text-secondary: var(--color-slate-600);
+  --color-text-tertiary: var(--color-slate-500);
+  --color-text-disabled: var(--color-slate-400);
+  --color-text-inverse: var(--color-slate-0);
+  --color-text-inverse-muted: var(--color-slate-100); /* 어두운 면 위의 보조 글자 */
+
+  /* Semantic / action */
+  --color-action-primary: var(--color-primary-600);
+  --color-action-primary-hover: var(--color-primary-700);
+  --color-action-primary-active: var(--color-primary-700);
+  --color-action-danger: var(--color-red-700); /* 되돌릴 수 없는 동작의 버튼 배경 */
+  --color-action-danger-hover: var(--color-red-600);
+  --color-action-secondary-bg: var(--color-slate-0);
+  --color-action-secondary-border: var(--color-slate-200);
+  --color-action-secondary-text: var(--color-slate-700);
+
+  /* Semantic / focus */
+  --color-focus-ring: var(--color-primary-500);
+  --color-focus-ring-on-primary: var(--color-slate-0);
+  --color-focus-ring-subtle: var(--color-primary-100); /* 입력 요소 포커스 시 테두리 바깥에 번지는 연한 링 */
+
+  /* Semantic / link */
+  --color-link: var(--color-primary-600);
+  --color-link-hover: var(--color-primary-700);
+
+  /* Semantic / icon */
+  --color-icon-default: var(--color-text-secondary);
+  --color-icon-muted: var(--color-text-tertiary);
+  --color-icon-disabled: var(--color-text-disabled);
+
+  /* Semantic / status */
+  --color-status-success-bg: var(--color-green-50);
+  --color-status-success-text: var(--color-green-700);
+  --color-status-warning-bg: var(--color-amber-50);
+  --color-status-warning-text: var(--color-amber-700);
+  --color-status-danger-bg: var(--color-red-50);
+  --color-status-danger-text: var(--color-red-700);
+  --color-status-info-bg: var(--color-info-50);
+  --color-status-info-text: var(--color-info-700);
+  --color-status-success-border: var(--color-green-100);
+  --color-status-warning-border: var(--color-amber-100);
+  --color-status-danger-border: var(--color-red-100);
+  --color-status-info-border: var(--color-info-100);
+
+  /* Semantic / tone (배지 등 분류용 색) */
+  --color-tone-neutral-bg: var(--color-slate-100);
+  --color-tone-neutral-text: var(--color-slate-700);
+  --color-tone-primary-bg: var(--color-primary-50);
+  --color-tone-primary-text: var(--color-primary-700);
+  --color-tone-blue-bg: var(--color-blue-50);
+  --color-tone-blue-text: var(--color-blue-700);
+  --color-tone-indigo-bg: var(--color-indigo-50);
+  --color-tone-indigo-text: var(--color-indigo-700);
+  --color-tone-purple-bg: var(--color-purple-50);
+  --color-tone-purple-text: var(--color-purple-700);
+  --color-tone-pink-bg: var(--color-pink-50);
+  --color-tone-pink-text: var(--color-pink-700);
+  --color-tone-orange-bg: var(--color-orange-50);
+  --color-tone-orange-text: var(--color-orange-700);
+  --color-tone-yellow-bg: var(--color-yellow-50);
+  --color-tone-yellow-text: var(--color-yellow-700);
+  --color-tone-lime-bg: var(--color-lime-50);
+  --color-tone-lime-text: var(--color-lime-700);
+  --color-tone-teal-bg: var(--color-teal-50);
+  --color-tone-teal-text: var(--color-teal-700);
+  --color-tone-brown-bg: var(--color-brown-50);
+  --color-tone-brown-text: var(--color-brown-700);
+}
+[data-theme='dark'] {
+  --color-bg-canvas: var(--color-slate-950);
+  --color-bg-surface: var(--color-slate-900);
+  --color-bg-surface-hover: var(--color-slate-800);
+  --color-bg-surface-hover-subtle: var(--color-slate-800);
+  --color-bg-surface-selected: var(--color-primary-800);
+  --color-bg-disabled: var(--color-slate-800);
+  --color-bg-overlay-scrim: #000000a6;
+  --color-bg-skeleton-a: var(--color-slate-800);
+  --color-bg-skeleton-b: var(--color-slate-700);
+  --color-border-default: var(--color-slate-700);
+  --color-border-strong: var(--color-slate-600);
+  --color-border-disabled: var(--color-slate-700);
+  --color-border-emphasis: var(--color-slate-500);
+  --color-text-primary: var(--color-slate-50);
+  --color-text-secondary: var(--color-slate-300);
+  --color-text-tertiary: var(--color-slate-400);
+  --color-text-disabled: var(--color-slate-600);
+  --color-bg-elevated-2: var(--color-slate-800); /* 다크에서는 그림자가 보이지 않아, 떠 있는 면(토스트)을 한 단계 밝은 면으로 구분한다 */
+  --color-action-primary: var(--color-primary-500);
+  --color-action-primary-hover: var(--color-primary-400);
+  --color-action-primary-active: var(--color-primary-400);
+  --color-action-secondary-bg: var(--color-slate-900);
+  --color-action-secondary-border: var(--color-slate-700);
+  --color-action-secondary-text: var(--color-slate-100);
+  --color-focus-ring: var(--color-primary-400);
+  --color-focus-ring-subtle: var(--color-primary-700);
+  --color-link: var(--color-primary-300);
+  --color-link-hover: var(--color-primary-200);
+  --color-status-success-bg: var(--color-green-900);
+  --color-status-success-text: var(--color-green-100);
+  --color-status-warning-bg: var(--color-amber-900);
+  --color-status-warning-text: var(--color-amber-100);
+  --color-status-danger-bg: var(--color-red-900);
+  --color-status-danger-text: var(--color-red-100);
+  --color-status-info-bg: var(--color-info-900);
+  --color-status-info-text: var(--color-info-100);
+  --color-bg-inverse: var(--color-slate-700);
+  --color-bg-inverse-strong: var(--color-slate-800);
+  --color-border-inverse: var(--color-slate-600);
+  --color-status-success-border: var(--color-green-700);
+  --color-status-warning-border: var(--color-amber-700);
+  --color-status-danger-border: var(--color-red-700);
+  --color-status-info-border: var(--color-info-700);
+  --color-bg-surface-hover-strong: var(--color-slate-700);
+  --color-bg-control-off: var(--color-slate-600);
+  --color-action-danger: var(--color-red-600);
+  --color-action-danger-hover: var(--color-red-700);
+  --color-tone-neutral-bg: var(--color-slate-800);
+  --color-tone-neutral-text: var(--color-slate-200);
+  --color-tone-primary-bg: var(--color-primary-800);
+  --color-tone-primary-text: var(--color-primary-200);
+  --color-tone-blue-bg: var(--color-blue-900);
+  --color-tone-blue-text: var(--color-blue-100);
+  --color-tone-indigo-bg: var(--color-indigo-900);
+  --color-tone-indigo-text: var(--color-indigo-100);
+  --color-tone-purple-bg: var(--color-purple-900);
+  --color-tone-purple-text: var(--color-purple-100);
+  --color-tone-pink-bg: var(--color-pink-900);
+  --color-tone-pink-text: var(--color-pink-100);
+  --color-tone-orange-bg: var(--color-orange-900);
+  --color-tone-orange-text: var(--color-orange-100);
+  --color-tone-yellow-bg: var(--color-yellow-900);
+  --color-tone-yellow-text: var(--color-yellow-100);
+  --color-tone-lime-bg: var(--color-lime-900);
+  --color-tone-lime-text: var(--color-lime-100);
+  --color-tone-teal-bg: var(--color-teal-900);
+  --color-tone-teal-text: var(--color-teal-100);
+  --color-tone-brown-bg: var(--color-brown-900);
+  --color-tone-brown-text: var(--color-brown-100);
+}
+/* ===== typography ===== */
+:root {
+  --font-family-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  --text-2xs-size: 11px;
+  --text-2xs-line: 1.4;
+  --text-2xs-weight: 400;
+  --text-xs-size: 12px;
+  --text-xs-line: 1.4;
+  --text-xs-weight: 500;
+  --text-sm-size: 13px;
+  --text-sm-line: 1.4;
+  --text-sm-weight: 400;
+  --text-base-size: 14px;
+  --text-base-line: 1.5;
+  --text-base-weight: 400;
+  --text-md-size: 16px;
+  --text-md-line: 1.4;
+  --text-md-weight: 500;
+  --text-lg-size: 18px;
+  --text-lg-line: 1.3;
+  --text-lg-weight: 600;
+  --text-xl-size: 20px;
+  --text-xl-line: 1.3;
+  --text-xl-weight: 600;
+  --text-2xl-size: 24px;
+  --text-2xl-line: 1.25;
+  --text-2xl-weight: 600;
+  --text-3xl-size: 28px;
+  --text-3xl-line: 1.2;
+  --text-3xl-weight: 600;
+}
+/* ===== spacing ===== */
+:root {
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+}
+/* ===== sizing ===== */
+:root {
+  --control-height-xs: 24px;
+  --control-height-sm: 28px;
+  --control-height-md: 32px;
+  --control-height-lg: 36px;
+  --control-height-xl: 40px;
+  --chip-height: 30px; /* 필터 칩 높이. 컨트롤 sm(28)과 md(32) 사이 */
+  --row-compact: 32px;
+  --row-comfortable: 40px;
+  --row-spacious: 48px;
+  --sidebar-width: 320px;
+  --panel-width-sm: 360px;
+}
+/* ===== radius ===== */
+:root {
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 999px;
+}
+/* ===== border ===== */
+:root {
+  --border-width-hairline: 1px;
+  --border-width-thick: 2px;
+  --border-style-dashed: dashed;
+}
+/* ===== shadow ===== */
+:root {
+  --elevation-0: none;
+  --elevation-1: 0 1px 2px #1111110f;
+  --elevation-2: 0 4px 12px #1414141a;
+  --elevation-3: 0 8px 24px #15151524;
+}
+/* ===== grid-breakpoint ===== */
+:root {
+  --layout-columns: 12;
+  --layout-gutter: var(--space-4);
+  --layout-margin: var(--space-6);
+  --content-max-width-form: 720px;
+  --content-max-width-table: none;
+  --bp-min: 1280px;
+  --bp-lg: 1440px;
+  --bp-xl: 1920px;
+}
+/* ===== iconography ===== */
+:root {
+  --icon-size-sm: 16px;
+  --icon-size-md: 20px;
+  --icon-size-lg: 24px;
+  --icon-stroke-width: 1.5px;
+}
+/* ===== z-index ===== */
+:root {
+  --z-dropdown: 10; /* 트리거에 붙어 뜨는 작은 요소용 예비 단계 (현재 컴포넌트에서는 사용하지 않음) */
+  --z-toolbar: 40; /* 화면에 고정된 떠 있는 툴바 (ASelectionBar) */
+  --z-popover: 60; /* 페이지 위에 뜨는 패널용 예비 단계 (현재 컴포넌트에서는 사용하지 않음) */
+  --z-modal: 1000; /* 화면 전체를 덮는 모달과, 모달 위에도 떠야 하는 teleport 패널 (ADialog, AAlertDialog, APopover, ACombobox, ADropdownMenu, AContextMenu, ANavigationMenu, ATooltip, AHoverCard) */
+}
+/* ===== motion ===== */
+:root {
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 220ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}
+/* ===== data-viz ===== */
+:root, [data-theme] {
+  /* Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided) */
+  --color-viz-1: #0d7dd4; /* blue */
+  --color-viz-2: #8c5ad3; /* violet */
+  --color-viz-3: #31983d; /* green */
+  --color-viz-4: #d78d00; /* amber */
+  --color-viz-5: #d44567; /* rose */
+  --color-viz-6: #00919b; /* teal */
+  --color-viz-7: #de6907; /* orange */
+  --color-viz-8: #009ed8; /* cyan */
+  --color-viz-axis: var(--color-text-tertiary);
+  --color-viz-gridline: var(--color-border-default);
+  --color-viz-null: var(--color-border-strong);
+  --color-viz-positive: var(--color-status-success-text);
+  --color-viz-negative: var(--color-status-danger-text);
+}
+/* ===== density ===== */
+:root, [data-density='comfortable'] {
+  --density-row-height: var(--row-comfortable);
+  --density-cell-padding-x: var(--space-3);
+  --density-cell-padding-y: var(--space-2);
+  --density-text-size: var(--text-sm-size);
+}
+[data-density='compact'] {
+  --density-row-height: var(--row-compact);
+  --density-cell-padding-x: var(--space-2);
+  --density-cell-padding-y: var(--space-1-5);
+  --density-text-size: var(--text-xs-size);
+}
+[data-density='spacious'] {
+  --density-row-height: var(--row-spacious);
+  --density-cell-padding-x: var(--space-4);
+  --density-cell-padding-y: var(--space-3);
+  --density-text-size: var(--text-base-size);
+}
+/* ===== data-table ===== */
+:root, [data-theme] {
+  /* Component-level aliases (audit #6): keep these off the global Tailwind palette; consume as CSS vars scoped to table components */
+  --table-header-bg: var(--color-slate-50);
+  --table-header-text: var(--color-text-secondary);
+  --table-header-border: var(--color-border-default);
+  --table-row-border: var(--color-slate-100);
+  --table-row-hover-bg: var(--color-bg-surface-hover-subtle);
+  --table-row-selected-bg: var(--color-bg-surface-selected);
+  --table-cell-padding-x: var(--density-cell-padding-x);
+  --table-cell-padding-y: var(--density-cell-padding-y);
+  --table-cell-text: var(--color-text-primary);
+  --table-cell-muted: var(--color-text-tertiary);
+  --table-sticky-header-shadow: var(--elevation-1);
+  --table-empty-border: var(--border-style-dashed);
+  --table-cell-indicator-dot-filled: var(--color-text-secondary);
+  --table-cell-indicator-dot-empty: var(--color-border-default);
+}
+[data-theme='dark'] {
+  --table-header-bg: var(--color-slate-800);
+  --table-row-border: var(--color-slate-800);
+}

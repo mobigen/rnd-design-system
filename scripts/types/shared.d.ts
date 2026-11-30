@@ -1,0 +1,129 @@
+import type { Component, ComponentOptionsMixin, DefineComponent, EmitsToProps, PublicProps, SlotsType } from 'vue'
+
+/* interface 를 Vue 가 받는 객체 타입으로 바꾼다 */
+type Flat<T> = { [K in keyof T]: T[K] }
+
+/* 컴포넌트 선언에 쓰는 공통 형태. Props, 이벤트, 슬롯, ref 로 부르는 메서드를 받는다 */
+export type RndComponent<P, E, S, X> = DefineComponent<
+  P,
+  X,
+  {},
+  {},
+  {},
+  ComponentOptionsMixin,
+  ComponentOptionsMixin,
+  Flat<E>,
+  string,
+  PublicProps,
+  Readonly<P> & EmitsToProps<Flat<E>>,
+  {},
+  SlotsType<Flat<S>>
+>
+
+/* 여러 컴포넌트가 함께 쓰는 항목 타입 */
+export type RndValue = string | number
+
+/** 선택지 (Select, Combobox, RadioGroup, SegmentedControl) */
+export interface RndOption {
+  value: RndValue
+  label: string
+  disabled?: boolean
+}
+
+/** Choice Card 의 선택지 */
+export interface RndChoiceOption {
+  value: RndValue
+  title: string
+  description?: string
+  disabled?: boolean
+}
+
+/** 탭, 메뉴 막대 항목. value 가 없으면 label 을 값으로 쓴다 */
+export interface RndTabItem {
+  label: string
+  value?: string
+  disabled?: boolean
+}
+
+/** Dropdown Menu, Context Menu 항목 */
+export interface RndMenuItem {
+  label?: string
+  /** 단축키 표시 글자 */
+  kbd?: string
+  icon?: Component
+  disabled?: boolean
+  /** 참이면 항목 대신 구분선을 그린다 (Context Menu) */
+  divider?: boolean
+  [key: string]: any
+}
+
+/** Command 항목 */
+export interface RndCommandItem {
+  label: string
+  hint?: string
+  icon?: Component
+  disabled?: boolean
+  [key: string]: any
+}
+
+/** Navigation Menu 항목. children 이 있으면 하위 메뉴를 연다 */
+export interface RndNavItem {
+  label: string
+  value?: string
+  href?: string
+  disabled?: boolean
+  children?: { label: string; href?: string; disabled?: boolean; [key: string]: any }[]
+  [key: string]: any
+}
+
+/** Accordion 항목 */
+export interface RndAccordionItem {
+  title: string
+  content?: string
+}
+
+/** Breadcrumb 항목. 마지막 항목이 현재 페이지다 */
+export interface RndBreadcrumbItem {
+  label: string
+  href?: string
+  [key: string]: any
+}
+
+/** Data Table 열 */
+export interface RndTableColumn {
+  key: string
+  label: string
+  /** grid 트랙 값 ('120px', '2fr') */
+  width?: string
+  align?: 'left' | 'right' | 'center'
+}
+
+/** Data Table 행. id 는 선택 상태를 구분하는 키다 */
+export interface RndTableRow {
+  id: RndValue
+  [key: string]: any
+}
+
+/** Stepper 단계 */
+export interface RndStep {
+  label: string
+  description?: string
+  error?: boolean
+}
+
+/** Tree View 노드 */
+export interface RndTreeNode {
+  id: RndValue
+  label: string
+  children?: RndTreeNode[]
+  icon?: Component
+  count?: number | string
+  disabled?: boolean
+  [key: string]: any
+}
+
+/** File Upload 에서 받지 않은 파일과 이유 */
+export interface RndRejectedFile {
+  file: File
+  reason: 'type' | 'size' | 'count'
+}

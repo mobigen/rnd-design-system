@@ -1,0 +1,150 @@
+<template>
+  <div ref="root" class="relative inline-flex font-sans" @keydown.esc="onEscape" @focusout="onFocusout">
+    <button
+      ref="trigger"
+      type="button"
+      aria-haspopup="menu"
+      :aria-expanded="open"
+      :aria-controls="open ? menuId : undefined"
+      class="h-control-xl px-4 rounded-md bg-action-secondary-bg text-action-secondary-text border border-action-secondary-border text-base box-border cursor-pointer hover:bg-bg-surface-hover focus-visible:outline-none focus-visible:ring-2! focus-visible:ring-focus-ring disabled:cursor-not-allowed disabled:bg-bg-disabled disabled:text-text-disabled disabled:border-border-disabled disabled:hover:bg-bg-disabled"
+      :disabled="disabled"
+      @click="toggle"
+      @keydown.down.prevent="openMenu"
+    >
+      <slot name="trigger">{{ label }}</slot>
+    </button>
+    <!-- overflow 조상에 잘리지 않도록 body 로 내보낸다. 모달 안에서도 보이도록 모달과 같은 층에 둔다 -->
+    <Teleport v-if="open" to="body">
+      <div
+        :id="menuId"
+        ref="menu"
+        role="menu"
+        class="box-border rounded-lg border border-border-default bg-bg-surface shadow-elevation-2 overflow-y-auto z-(--z-modal) font-sans"
+        :style="[floatingStyle, { width }]"
+        @keydown="onMenuKeydown"
+        @keydown.esc="onEscape"
+        @focusout="onFocusout"
+      >
+        <div v-if="heading" class="px-2.5 py-3 text-base font-semibold text-text-primary border-b border-border-default">
+          {{ heading }}
+        </div>
+        <template v-for="(section, si) in sections" :key="si">
+          <div v-if="si > 0" class="h-px bg-border-default my-1" role="separator" />
+          <div class="flex flex-col py-1" role="group">
+            <button
+              v-for="(item, ii) in section"
+              :key="ii"
+              type="button"
+              role="menuitem"
+              :disabled="item.disabled"
+              class="flex items-center gap-2.5 px-2.5 py-2.5 mx-1 border-none bg-transparent rounded-sm text-base text-left [&_svg]:shrink-0 focus-visible:outline-none"
+              :class="
+                item.disabled
+                  ? 'text-text-disabled cursor-not-allowed [&_svg]:text-text-disabled'
+                  : 'text-text-primary cursor-pointer hover:bg-bg-surface-hover focus-visible:bg-bg-surface-hover [&_svg]:text-text-secondary'
+              "
+              @click="select(item)"
+            >
+              <component :is="item.icon" v-if="item.icon" aria-hidden="true" :size="16" :stroke-width="2" />
+              <span>{{ item.label }}</span>
+              <span v-if="item.kbd" class="ml-auto text-xs text-text-tertiary">{{ item.kbd }}</span>
+            </button>
+          </div>
+        </template>
+      </div>
+    </Teleport>
+  </div>
+</template>
+
+<script setup>
+import { ref, nextTick, useId, onMounted, onUnmounted } from 'vue'
+import { moveFocus } from './utils/focus.js'
+import { useFloating } from './utils/floating.js'
+
+const props = defineProps({
+  label: { type: String, default: '' },
+  heading: { type: String, default: '' },
+  sections: {
+    type: Array,
+    required: true
+    // [[{ label, kbd, disabled, icon }]]
+  },
+  disabled: { type: Boolean, default: false },
+  /* 메뉴 너비(CSS 값) */
+  width: { type: String, default: '240px' },
+  /* 메뉴를 트리거의 어느 쪽 끝에 맞출지 */
+  align: {
+    type: String,
+    default: 'start',
+    validator: (v) => ['start', 'end'].includes(v)
+  }
+})
+
+const emit = defineEmits(['select'])
+
+const open = ref(false)
+const root = ref(null)
+const trigger = ref(null)
+const menu = ref(null)
+const menuId = useId()
+
+const { style: floatingStyle, update: updatePosition } = useFloating(trigger, menu, () => open.value, {
+  placement: () => (props.align === 'end' ? 'bottom-end' : 'bottom-start'),
+  offset: 6
+})
+
+/* 열리면 첫 항목으로 포커스를 옮겨 방향키로 바로 탐색할 수 있게 한다 */
+async function openMenu() {
+  open.value = true
+  await nextTick()
+  /* 위치가 잡히기 전의 메뉴는 visibility: hidden 이라 포커스를 받지 못한다. 먼저 배치하고 그 결과가 그려진 뒤에 옮긴다 */
+  updatePosition()
+  await nextTick()
+  menu.value?.querySelector('[role=menuitem]:not([disabled])')?.focus()
+}
+function toggle() {
+  if (open.value) open.value = false
+  else openMenu()
+}
+
+function select(item) {
+  if (item.disabled) return
+  emit('select', item)
+  open.value = false
+  trigger.value?.focus()
+}
+
+function onEscape(e) {
+  if (!open.value) return
+  e.stopPropagation()
+  open.value = false
+  trigger.value?.focus()
+}
+
+function onMenuKeydown(e) {
+  /* 메뉴는 body 끝에 있어 Tab 이 문서 끝으로 빠진다. 닫고 트리거로 되돌린 뒤 기본 동작에 맡기면 트리거의 앞뒤 요소로 이동한다 */
+  if (e.key === 'Tab') {
+    open.value = false
+    trigger.value?.focus()
+    return
+  }
+  moveFocus(e, menu.value, '[role=menuitem]')
+}
+
+/* 메뉴가 루트 밖(body)에 있으므로 안쪽 판정에 메뉴도 포함한다 */
+function isInside(target) {
+  return !!(root.value?.contains(target) || menu.value?.contains(target))
+}
+
+/* Tab 으로 포커스가 밖으로 나가면 닫는다. relatedTarget 이 없는 경우(창 전환, 일부 브라우저의 버튼 클릭)는 건드리지 않는다 */
+function onFocusout(e) {
+  if (open.value && e.relatedTarget && !isInside(e.relatedTarget)) open.value = false
+}
+
+function onClickOutside(e) {
+  if (!isInside(e.target)) open.value = false
+}
+
+onMounted(() => document.addEventListener('click', onClickOutside))
+onUnmounted(() => document.removeEventListener('click', onClickOutside))
+</script>

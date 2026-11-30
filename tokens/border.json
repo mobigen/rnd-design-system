@@ -1,0 +1,14 @@
+{
+  "tokens": {
+    "border-width-hairline": {
+      "value": "1px"
+    },
+    "border-width-thick": {
+      "value": "2px"
+    },
+    "border-style-dashed": {
+      "value": "dashed",
+      "kind": "other"
+    }
+  }
+}

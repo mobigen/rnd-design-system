@@ -1,0 +1,20 @@
+{
+  "tokens": {
+    "z-dropdown": {
+      "value": "10",
+      "comment": "트리거에 붙어 뜨는 작은 요소용 예비 단계 (현재 컴포넌트에서는 사용하지 않음)"
+    },
+    "z-toolbar": {
+      "value": "40",
+      "comment": "화면에 고정된 떠 있는 툴바 (ASelectionBar)"
+    },
+    "z-popover": {
+      "value": "60",
+      "comment": "페이지 위에 뜨는 패널용 예비 단계 (현재 컴포넌트에서는 사용하지 않음)"
+    },
+    "z-modal": {
+      "value": "1000",
+      "comment": "화면 전체를 덮는 모달과, 모달 위에도 떠야 하는 teleport 패널 (ADialog, AAlertDialog, APopover, ACombobox, ADropdownMenu, AContextMenu, ANavigationMenu, ATooltip, AHoverCard)"
+    }
+  }
+}

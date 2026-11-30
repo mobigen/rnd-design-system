@@ -1,0 +1,38 @@
+{
+  "tokens": {
+    "control-height-xs": {
+      "value": "24px"
+    },
+    "control-height-sm": {
+      "value": "28px"
+    },
+    "control-height-md": {
+      "value": "32px"
+    },
+    "control-height-lg": {
+      "value": "36px"
+    },
+    "control-height-xl": {
+      "value": "40px"
+    },
+    "chip-height": {
+      "value": "30px",
+      "comment": "필터 칩 높이. 컨트롤 sm(28)과 md(32) 사이"
+    },
+    "row-compact": {
+      "value": "32px"
+    },
+    "row-comfortable": {
+      "value": "40px"
+    },
+    "row-spacious": {
+      "value": "48px"
+    },
+    "sidebar-width": {
+      "value": "320px"
+    },
+    "panel-width-sm": {
+      "value": "360px"
+    }
+  }
+}

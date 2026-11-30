@@ -1,0 +1,863 @@
+{
+  "selector": ":root, [data-theme]",
+  "tokens": {
+    "color-slate-0": {
+      "value": "#feffff",
+      "group": "Primitive / Neutral (slate, hue 255)"
+    },
+    "color-slate-50": {
+      "value": "#f7f9fb",
+      "group": "Primitive / Neutral (slate, hue 255)"
+    },
+    "color-slate-100": {
+      "value": "#eceff2",
+      "group": "Primitive / Neutral (slate, hue 255)"
+    },
+    "color-slate-200": {
+      "value": "#dbdee2",
+      "group": "Primitive / Neutral (slate, hue 255)"
+    },
+    "color-slate-300": {
+      "value": "#c1c4c9",
+      "group": "Primitive / Neutral (slate, hue 255)"
+    },
+    "color-slate-400": {
+      "value": "#a1a5aa",
+      "group": "Primitive / Neutral (slate, hue 255)"
+    },
+    "color-slate-500": {
+      "value": "#7c8186",
+      "group": "Primitive / Neutral (slate, hue 255)"
+    },
+    "color-slate-600": {
+      "value": "#5f646a",
+      "group": "Primitive / Neutral (slate, hue 255)"
+    },
+    "color-slate-700": {
+      "value": "#43484e",
+      "group": "Primitive / Neutral (slate, hue 255)"
+    },
+    "color-slate-800": {
+      "value": "#292e34",
+      "group": "Primitive / Neutral (slate, hue 255)"
+    },
+    "color-slate-900": {
+      "value": "#11161d",
+      "group": "Primitive / Neutral (slate, hue 255)"
+    },
+    "color-slate-950": {
+      "value": "#050910",
+      "group": "Primitive / Neutral (slate, hue 255)"
+    },
+    "color-primary-0": {
+      "value": "#f7fbfe",
+      "group": "Primitive / Primary (600 = #233577, 50 = #e9f4ff 기준)"
+    },
+    "color-primary-50": {
+      "value": "#e9f4ff",
+      "group": "Primitive / Primary (600 = #233577, 50 = #e9f4ff 기준)"
+    },
+    "color-primary-100": {
+      "value": "#d4e9ff",
+      "group": "Primitive / Primary (600 = #233577, 50 = #e9f4ff 기준)"
+    },
+    "color-primary-200": {
+      "value": "#b2d4fe",
+      "group": "Primitive / Primary (600 = #233577, 50 = #e9f4ff 기준)"
+    },
+    "color-primary-300": {
+      "value": "#8ab6f7",
+      "group": "Primitive / Primary (600 = #233577, 50 = #e9f4ff 기준)"
+    },
+    "color-primary-400": {
+      "value": "#6791de",
+      "group": "Primitive / Primary (600 = #233577, 50 = #e9f4ff 기준)"
+    },
+    "color-primary-500": {
+      "value": "#4667b9",
+      "group": "Primitive / Primary (600 = #233577, 50 = #e9f4ff 기준)"
+    },
+    "color-primary-600": {
+      "value": "#233577",
+      "group": "Primitive / Primary (600 = #233577, 50 = #e9f4ff 기준)"
+    },
+    "color-primary-700": {
+      "value": "#182762",
+      "group": "Primitive / Primary (600 = #233577, 50 = #e9f4ff 기준)"
+    },
+    "color-primary-800": {
+      "value": "#101c4c",
+      "group": "Primitive / Primary (600 = #233577, 50 = #e9f4ff 기준)"
+    },
+    "color-primary-900": {
+      "value": "#091235",
+      "group": "Primitive / Primary (600 = #233577, 50 = #e9f4ff 기준)"
+    },
+    "color-primary-950": {
+      "value": "#050a21",
+      "group": "Primitive / Primary (600 = #233577, 50 = #e9f4ff 기준)"
+    },
+    "color-green-50": {
+      "value": "#e6f8e6",
+      "group": "Primitive / Semantic state colors, 4 steps each"
+    },
+    "color-green-100": {
+      "value": "#c9edc9",
+      "group": "Primitive / Semantic state colors, 4 steps each"
+    },
+    "color-green-600": {
+      "value": "#308639",
+      "group": "Primitive / Semantic state colors, 4 steps each"
+    },
+    "color-green-700": {
+      "value": "#186a23",
+      "group": "Primitive / Semantic state colors, 4 steps each"
+    },
+    "color-green-900": {
+      "value": "#0f3d16",
+      "group": "Primitive / Semantic state colors, 4 steps each",
+      "comment": "다크 테마의 상태 배경용"
+    },
+    "color-amber-50": {
+      "value": "#fff3df",
+      "group": "Primitive / Semantic state colors, 4 steps each"
+    },
+    "color-amber-100": {
+      "value": "#ffdfb1",
+      "group": "Primitive / Semantic state colors, 4 steps each"
+    },
+    "color-amber-600": {
+      "value": "#da950b",
+      "group": "Primitive / Semantic state colors, 4 steps each"
+    },
+    "color-amber-700": {
+      "value": "#a45f00",
+      "group": "Primitive / Semantic state colors, 4 steps each"
+    },
+    "color-amber-900": {
+      "value": "#5a3500",
+      "group": "Primitive / Semantic state colors, 4 steps each",
+      "comment": "다크 테마의 상태 배경용"
+    },
+    "color-red-50": {
+      "value": "#ffedeb",
+      "group": "Primitive / Semantic state colors, 4 steps each"
+    },
+    "color-red-100": {
+      "value": "#fed2cd",
+      "group": "Primitive / Semantic state colors, 4 steps each"
+    },
+    "color-red-600": {
+      "value": "#cc272e",
+      "group": "Primitive / Semantic state colors, 4 steps each"
+    },
+    "color-red-700": {
+      "value": "#a50d1c",
+      "group": "Primitive / Semantic state colors, 4 steps each"
+    },
+    "color-red-900": {
+      "value": "#5c0a12",
+      "group": "Primitive / Semantic state colors, 4 steps each",
+      "comment": "다크 테마의 상태 배경용"
+    },
+    "color-info-50": {
+      "value": "#e4f5fb",
+      "group": "Primitive / Semantic state colors, 4 steps each"
+    },
+    "color-info-100": {
+      "value": "#bae7f5",
+      "group": "Primitive / Semantic state colors, 4 steps each"
+    },
+    "color-info-600": {
+      "value": "#0089ab",
+      "group": "Primitive / Semantic state colors, 4 steps each"
+    },
+    "color-info-700": {
+      "value": "#006a88",
+      "group": "Primitive / Semantic state colors, 4 steps each"
+    },
+    "color-info-900": {
+      "value": "#003c4d",
+      "group": "Primitive / Semantic state colors, 4 steps each",
+      "comment": "다크 테마의 상태 배경용"
+    },
+    "color-blue-50": {
+      "value": "#e7f2fe",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-blue-100": {
+      "value": "#c8e1fe",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-blue-700": {
+      "value": "#015093",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-blue-900": {
+      "value": "#072747",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-indigo-50": {
+      "value": "#edf0ff",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-indigo-100": {
+      "value": "#d5dcff",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-indigo-700": {
+      "value": "#3f439a",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-indigo-900": {
+      "value": "#1e2248",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-purple-50": {
+      "value": "#f4edfe",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-purple-100": {
+      "value": "#e7d5ff",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-purple-700": {
+      "value": "#62368c",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-purple-900": {
+      "value": "#2e1c41",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-pink-50": {
+      "value": "#feebf3",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-pink-100": {
+      "value": "#fecee4",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-pink-700": {
+      "value": "#84255a",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-pink-900": {
+      "value": "#3e162b",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-orange-50": {
+      "value": "#feede4",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-orange-100": {
+      "value": "#fed4be",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-orange-700": {
+      "value": "#803702",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-orange-900": {
+      "value": "#411902",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-yellow-50": {
+      "value": "#f7f1d9",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-yellow-100": {
+      "value": "#ecdeaa",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-yellow-700": {
+      "value": "#5f4f01",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-yellow-900": {
+      "value": "#2f2601",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-lime-50": {
+      "value": "#ebf5df",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-lime-100": {
+      "value": "#d1e8b6",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-lime-700": {
+      "value": "#3e5a01",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-lime-900": {
+      "value": "#1c2c00",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-teal-50": {
+      "value": "#dbf8f2",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-teal-100": {
+      "value": "#aaeee1",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-teal-700": {
+      "value": "#035d53",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-teal-900": {
+      "value": "#002e28",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-brown-50": {
+      "value": "#f8efe8",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-brown-100": {
+      "value": "#eedacb",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-brown-700": {
+      "value": "#68482e",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-brown-900": {
+      "value": "#312318",
+      "group": "Primitive / Badge hues, 4 steps each"
+    },
+    "color-bg-canvas": {
+      "value": "{color-slate-50}",
+      "group": "Semantic / surfaces"
+    },
+    "color-bg-surface": {
+      "value": "{color-slate-0}",
+      "group": "Semantic / surfaces"
+    },
+    "color-bg-surface-hover": {
+      "value": "#f1f3f5",
+      "group": "Semantic / surfaces",
+      "comment": "hover 면. slate-50 과 slate-100 사이의 밝기. 회색 단계에 맞는 값이 없어 직접 지정"
+    },
+    "color-bg-surface-hover-subtle": {
+      "value": "{color-slate-50}",
+      "group": "Semantic / surfaces"
+    },
+    "color-bg-surface-hover-strong": {
+      "value": "#e4e7ea",
+      "group": "Semantic / surfaces",
+      "comment": "이미 hover 색인 면 위에서 한 단계 더 진한 hover (필터 칩)"
+    },
+    "color-bg-surface-selected": {
+      "value": "{color-primary-50}",
+      "group": "Semantic / surfaces"
+    },
+    "color-bg-disabled": {
+      "value": "#f4f6f8",
+      "group": "Semantic / surfaces",
+      "comment": "비활성 면. hover 면(#f1f3f5)보다 옅게. 회색 단계에 맞는 값이 없어 직접 지정"
+    },
+    "color-bg-control-off": {
+      "value": "{color-slate-300}",
+      "group": "Semantic / surfaces",
+      "comment": "꺼진 스위치 트랙처럼 비어 있는 컨트롤의 면"
+    },
+    "color-bg-overlay-scrim": {
+      "value": "#16161666",
+      "group": "Semantic / surfaces"
+    },
+    "color-bg-elevated-1": {
+      "value": "{color-bg-surface}",
+      "group": "Semantic / surfaces"
+    },
+    "color-bg-elevated-2": {
+      "value": "{color-bg-surface}",
+      "group": "Semantic / surfaces"
+    },
+    "color-bg-elevated-3": {
+      "value": "{color-bg-surface}",
+      "group": "Semantic / surfaces"
+    },
+    "color-bg-skeleton-a": {
+      "value": "{color-slate-100}",
+      "group": "Semantic / surfaces"
+    },
+    "color-bg-skeleton-b": {
+      "value": "{color-slate-200}",
+      "group": "Semantic / surfaces"
+    },
+    "color-bg-inverse": {
+      "value": "{color-slate-800}",
+      "group": "Semantic / surfaces",
+      "comment": "밝은 화면 위에 뜨는 어두운 면 (툴팁, 기본 배지)"
+    },
+    "color-bg-inverse-strong": {
+      "value": "{color-slate-900}",
+      "group": "Semantic / surfaces",
+      "comment": "가장 어두운 면 (선택 막대)"
+    },
+    "color-border-default": {
+      "value": "{color-slate-200}",
+      "group": "Semantic / borders"
+    },
+    "color-border-strong": {
+      "value": "{color-slate-300}",
+      "group": "Semantic / borders"
+    },
+    "color-border-disabled": {
+      "value": "{color-slate-200}",
+      "group": "Semantic / borders"
+    },
+    "color-border-emphasis": {
+      "value": "{color-slate-400}",
+      "group": "Semantic / borders",
+      "comment": "선택된 카드처럼 한 단계 더 강조하는 테두리"
+    },
+    "color-border-inverse": {
+      "value": "{color-slate-700}",
+      "group": "Semantic / borders",
+      "comment": "어두운 면 위의 구분선"
+    },
+    "color-text-primary": {
+      "value": "{color-slate-800}",
+      "group": "Semantic / text"
+    },
+    "color-text-secondary": {
+      "value": "{color-slate-600}",
+      "group": "Semantic / text"
+    },
+    "color-text-tertiary": {
+      "value": "{color-slate-500}",
+      "group": "Semantic / text"
+    },
+    "color-text-disabled": {
+      "value": "{color-slate-400}",
+      "group": "Semantic / text"
+    },
+    "color-text-inverse": {
+      "value": "{color-slate-0}",
+      "group": "Semantic / text"
+    },
+    "color-text-inverse-muted": {
+      "value": "{color-slate-100}",
+      "group": "Semantic / text",
+      "comment": "어두운 면 위의 보조 글자"
+    },
+    "color-action-primary": {
+      "value": "{color-primary-600}",
+      "group": "Semantic / action"
+    },
+    "color-action-primary-hover": {
+      "value": "{color-primary-700}",
+      "group": "Semantic / action"
+    },
+    "color-action-primary-active": {
+      "value": "{color-primary-700}",
+      "group": "Semantic / action"
+    },
+    "color-action-danger": {
+      "value": "{color-red-700}",
+      "group": "Semantic / action",
+      "comment": "되돌릴 수 없는 동작의 버튼 배경"
+    },
+    "color-action-danger-hover": {
+      "value": "{color-red-600}",
+      "group": "Semantic / action"
+    },
+    "color-action-secondary-bg": {
+      "value": "{color-slate-0}",
+      "group": "Semantic / action"
+    },
+    "color-action-secondary-border": {
+      "value": "{color-slate-200}",
+      "group": "Semantic / action"
+    },
+    "color-action-secondary-text": {
+      "value": "{color-slate-700}",
+      "group": "Semantic / action"
+    },
+    "color-focus-ring": {
+      "value": "{color-primary-500}",
+      "group": "Semantic / focus"
+    },
+    "color-focus-ring-on-primary": {
+      "value": "{color-slate-0}",
+      "group": "Semantic / focus"
+    },
+    "color-focus-ring-subtle": {
+      "value": "{color-primary-100}",
+      "group": "Semantic / focus",
+      "comment": "입력 요소 포커스 시 테두리 바깥에 번지는 연한 링"
+    },
+    "color-link": {
+      "value": "{color-primary-600}",
+      "group": "Semantic / link"
+    },
+    "color-link-hover": {
+      "value": "{color-primary-700}",
+      "group": "Semantic / link"
+    },
+    "color-icon-default": {
+      "value": "{color-text-secondary}",
+      "group": "Semantic / icon"
+    },
+    "color-icon-muted": {
+      "value": "{color-text-tertiary}",
+      "group": "Semantic / icon"
+    },
+    "color-icon-disabled": {
+      "value": "{color-text-disabled}",
+      "group": "Semantic / icon"
+    },
+    "color-status-success-bg": {
+      "value": "{color-green-50}",
+      "group": "Semantic / status"
+    },
+    "color-status-success-text": {
+      "value": "{color-green-700}",
+      "group": "Semantic / status"
+    },
+    "color-status-warning-bg": {
+      "value": "{color-amber-50}",
+      "group": "Semantic / status"
+    },
+    "color-status-warning-text": {
+      "value": "{color-amber-700}",
+      "group": "Semantic / status"
+    },
+    "color-status-danger-bg": {
+      "value": "{color-red-50}",
+      "group": "Semantic / status"
+    },
+    "color-status-danger-text": {
+      "value": "{color-red-700}",
+      "group": "Semantic / status"
+    },
+    "color-status-info-bg": {
+      "value": "{color-info-50}",
+      "group": "Semantic / status"
+    },
+    "color-status-info-text": {
+      "value": "{color-info-700}",
+      "group": "Semantic / status"
+    },
+    "color-status-success-border": {
+      "value": "{color-green-100}",
+      "group": "Semantic / status"
+    },
+    "color-status-warning-border": {
+      "value": "{color-amber-100}",
+      "group": "Semantic / status"
+    },
+    "color-status-danger-border": {
+      "value": "{color-red-100}",
+      "group": "Semantic / status"
+    },
+    "color-status-info-border": {
+      "value": "{color-info-100}",
+      "group": "Semantic / status"
+    },
+    "color-tone-neutral-bg": {
+      "value": "{color-slate-100}",
+      "group": "Semantic / tone (배지 등 분류용 색)"
+    },
+    "color-tone-neutral-text": {
+      "value": "{color-slate-700}",
+      "group": "Semantic / tone (배지 등 분류용 색)"
+    },
+    "color-tone-primary-bg": {
+      "value": "{color-primary-50}",
+      "group": "Semantic / tone (배지 등 분류용 색)"
+    },
+    "color-tone-primary-text": {
+      "value": "{color-primary-700}",
+      "group": "Semantic / tone (배지 등 분류용 색)"
+    },
+    "color-tone-blue-bg": {
+      "value": "{color-blue-50}",
+      "group": "Semantic / tone (배지 등 분류용 색)"
+    },
+    "color-tone-blue-text": {
+      "value": "{color-blue-700}",
+      "group": "Semantic / tone (배지 등 분류용 색)"
+    },
+    "color-tone-indigo-bg": {
+      "value": "{color-indigo-50}",
+      "group": "Semantic / tone (배지 등 분류용 색)"
+    },
+    "color-tone-indigo-text": {
+      "value": "{color-indigo-700}",
+      "group": "Semantic / tone (배지 등 분류용 색)"
+    },
+    "color-tone-purple-bg": {
+      "value": "{color-purple-50}",
+      "group": "Semantic / tone (배지 등 분류용 색)"
+    },
+    "color-tone-purple-text": {
+      "value": "{color-purple-700}",
+      "group": "Semantic / tone (배지 등 분류용 색)"
+    },
+    "color-tone-pink-bg": {
+      "value": "{color-pink-50}",
+      "group": "Semantic / tone (배지 등 분류용 색)"
+    },
+    "color-tone-pink-text": {
+      "value": "{color-pink-700}",
+      "group": "Semantic / tone (배지 등 분류용 색)"
+    },
+    "color-tone-orange-bg": {
+      "value": "{color-orange-50}",
+      "group": "Semantic / tone (배지 등 분류용 색)"
+    },
+    "color-tone-orange-text": {
+      "value": "{color-orange-700}",
+      "group": "Semantic / tone (배지 등 분류용 색)"
+    },
+    "color-tone-yellow-bg": {
+      "value": "{color-yellow-50}",
+      "group": "Semantic / tone (배지 등 분류용 색)"
+    },
+    "color-tone-yellow-text": {
+      "value": "{color-yellow-700}",
+      "group": "Semantic / tone (배지 등 분류용 색)"
+    },
+    "color-tone-lime-bg": {
+      "value": "{color-lime-50}",
+      "group": "Semantic / tone (배지 등 분류용 색)"
+    },
+    "color-tone-lime-text": {
+      "value": "{color-lime-700}",
+      "group": "Semantic / tone (배지 등 분류용 색)"
+    },
+    "color-tone-teal-bg": {
+      "value": "{color-teal-50}",
+      "group": "Semantic / tone (배지 등 분류용 색)"
+    },
+    "color-tone-teal-text": {
+      "value": "{color-teal-700}",
+      "group": "Semantic / tone (배지 등 분류용 색)"
+    },
+    "color-tone-brown-bg": {
+      "value": "{color-brown-50}",
+      "group": "Semantic / tone (배지 등 분류용 색)"
+    },
+    "color-tone-brown-text": {
+      "value": "{color-brown-700}",
+      "group": "Semantic / tone (배지 등 분류용 색)"
+    }
+  },
+  "variants": [
+    {
+      "selector": "[data-theme='dark']",
+      "tokens": {
+        "color-bg-canvas": {
+          "value": "{color-slate-950}"
+        },
+        "color-bg-surface": {
+          "value": "{color-slate-900}"
+        },
+        "color-bg-surface-hover": {
+          "value": "{color-slate-800}"
+        },
+        "color-bg-surface-hover-subtle": {
+          "value": "{color-slate-800}"
+        },
+        "color-bg-surface-selected": {
+          "value": "{color-primary-800}"
+        },
+        "color-bg-disabled": {
+          "value": "{color-slate-800}"
+        },
+        "color-bg-overlay-scrim": {
+          "value": "#000000a6"
+        },
+        "color-bg-skeleton-a": {
+          "value": "{color-slate-800}"
+        },
+        "color-bg-skeleton-b": {
+          "value": "{color-slate-700}"
+        },
+        "color-border-default": {
+          "value": "{color-slate-700}"
+        },
+        "color-border-strong": {
+          "value": "{color-slate-600}"
+        },
+        "color-border-disabled": {
+          "value": "{color-slate-700}"
+        },
+        "color-border-emphasis": {
+          "value": "{color-slate-500}"
+        },
+        "color-text-primary": {
+          "value": "{color-slate-50}"
+        },
+        "color-text-secondary": {
+          "value": "{color-slate-300}"
+        },
+        "color-text-tertiary": {
+          "value": "{color-slate-400}"
+        },
+        "color-text-disabled": {
+          "value": "{color-slate-600}"
+        },
+        "color-bg-elevated-2": {
+          "value": "{color-slate-800}",
+          "comment": "다크에서는 그림자가 보이지 않아, 떠 있는 면(토스트)을 한 단계 밝은 면으로 구분한다"
+        },
+        "color-action-primary": {
+          "value": "{color-primary-500}"
+        },
+        "color-action-primary-hover": {
+          "value": "{color-primary-400}"
+        },
+        "color-action-primary-active": {
+          "value": "{color-primary-400}"
+        },
+        "color-action-secondary-bg": {
+          "value": "{color-slate-900}"
+        },
+        "color-action-secondary-border": {
+          "value": "{color-slate-700}"
+        },
+        "color-action-secondary-text": {
+          "value": "{color-slate-100}"
+        },
+        "color-focus-ring": {
+          "value": "{color-primary-400}"
+        },
+        "color-focus-ring-subtle": {
+          "value": "{color-primary-700}"
+        },
+        "color-link": {
+          "value": "{color-primary-300}"
+        },
+        "color-link-hover": {
+          "value": "{color-primary-200}"
+        },
+        "color-status-success-bg": {
+          "value": "{color-green-900}"
+        },
+        "color-status-success-text": {
+          "value": "{color-green-100}"
+        },
+        "color-status-warning-bg": {
+          "value": "{color-amber-900}"
+        },
+        "color-status-warning-text": {
+          "value": "{color-amber-100}"
+        },
+        "color-status-danger-bg": {
+          "value": "{color-red-900}"
+        },
+        "color-status-danger-text": {
+          "value": "{color-red-100}"
+        },
+        "color-status-info-bg": {
+          "value": "{color-info-900}"
+        },
+        "color-status-info-text": {
+          "value": "{color-info-100}"
+        },
+        "color-bg-inverse": {
+          "value": "{color-slate-700}"
+        },
+        "color-bg-inverse-strong": {
+          "value": "{color-slate-800}"
+        },
+        "color-border-inverse": {
+          "value": "{color-slate-600}"
+        },
+        "color-status-success-border": {
+          "value": "{color-green-700}"
+        },
+        "color-status-warning-border": {
+          "value": "{color-amber-700}"
+        },
+        "color-status-danger-border": {
+          "value": "{color-red-700}"
+        },
+        "color-status-info-border": {
+          "value": "{color-info-700}"
+        },
+        "color-bg-surface-hover-strong": {
+          "value": "{color-slate-700}"
+        },
+        "color-bg-control-off": {
+          "value": "{color-slate-600}"
+        },
+        "color-action-danger": {
+          "value": "{color-red-600}"
+        },
+        "color-action-danger-hover": {
+          "value": "{color-red-700}"
+        },
+        "color-tone-neutral-bg": {
+          "value": "{color-slate-800}"
+        },
+        "color-tone-neutral-text": {
+          "value": "{color-slate-200}"
+        },
+        "color-tone-primary-bg": {
+          "value": "{color-primary-800}"
+        },
+        "color-tone-primary-text": {
+          "value": "{color-primary-200}"
+        },
+        "color-tone-blue-bg": {
+          "value": "{color-blue-900}"
+        },
+        "color-tone-blue-text": {
+          "value": "{color-blue-100}"
+        },
+        "color-tone-indigo-bg": {
+          "value": "{color-indigo-900}"
+        },
+        "color-tone-indigo-text": {
+          "value": "{color-indigo-100}"
+        },
+        "color-tone-purple-bg": {
+          "value": "{color-purple-900}"
+        },
+        "color-tone-purple-text": {
+          "value": "{color-purple-100}"
+        },
+        "color-tone-pink-bg": {
+          "value": "{color-pink-900}"
+        },
+        "color-tone-pink-text": {
+          "value": "{color-pink-100}"
+        },
+        "color-tone-orange-bg": {
+          "value": "{color-orange-900}"
+        },
+        "color-tone-orange-text": {
+          "value": "{color-orange-100}"
+        },
+        "color-tone-yellow-bg": {
+          "value": "{color-yellow-900}"
+        },
+        "color-tone-yellow-text": {
+          "value": "{color-yellow-100}"
+        },
+        "color-tone-lime-bg": {
+          "value": "{color-lime-900}"
+        },
+        "color-tone-lime-text": {
+          "value": "{color-lime-100}"
+        },
+        "color-tone-teal-bg": {
+          "value": "{color-teal-900}"
+        },
+        "color-tone-teal-text": {
+          "value": "{color-teal-100}"
+        },
+        "color-tone-brown-bg": {
+          "value": "{color-brown-900}"
+        },
+        "color-tone-brown-text": {
+          "value": "{color-brown-100}"
+        }
+      }
+    }
+  ]
+}

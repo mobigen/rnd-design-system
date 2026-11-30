@@ -1,0 +1,74 @@
+{
+  "selector": ":root, [data-theme]",
+  "tokens": {
+    "table-header-bg": {
+      "value": "{color-slate-50}",
+      "group": "Component-level aliases (audit #6): keep these off the global Tailwind palette; consume as CSS vars scoped to table components"
+    },
+    "table-header-text": {
+      "value": "{color-text-secondary}",
+      "group": "Component-level aliases (audit #6): keep these off the global Tailwind palette; consume as CSS vars scoped to table components"
+    },
+    "table-header-border": {
+      "value": "{color-border-default}",
+      "group": "Component-level aliases (audit #6): keep these off the global Tailwind palette; consume as CSS vars scoped to table components"
+    },
+    "table-row-border": {
+      "value": "{color-slate-100}",
+      "group": "Component-level aliases (audit #6): keep these off the global Tailwind palette; consume as CSS vars scoped to table components"
+    },
+    "table-row-hover-bg": {
+      "value": "{color-bg-surface-hover-subtle}",
+      "group": "Component-level aliases (audit #6): keep these off the global Tailwind palette; consume as CSS vars scoped to table components"
+    },
+    "table-row-selected-bg": {
+      "value": "{color-bg-surface-selected}",
+      "group": "Component-level aliases (audit #6): keep these off the global Tailwind palette; consume as CSS vars scoped to table components"
+    },
+    "table-cell-padding-x": {
+      "value": "{density-cell-padding-x}",
+      "group": "Component-level aliases (audit #6): keep these off the global Tailwind palette; consume as CSS vars scoped to table components"
+    },
+    "table-cell-padding-y": {
+      "value": "{density-cell-padding-y}",
+      "group": "Component-level aliases (audit #6): keep these off the global Tailwind palette; consume as CSS vars scoped to table components"
+    },
+    "table-cell-text": {
+      "value": "{color-text-primary}",
+      "group": "Component-level aliases (audit #6): keep these off the global Tailwind palette; consume as CSS vars scoped to table components"
+    },
+    "table-cell-muted": {
+      "value": "{color-text-tertiary}",
+      "group": "Component-level aliases (audit #6): keep these off the global Tailwind palette; consume as CSS vars scoped to table components"
+    },
+    "table-sticky-header-shadow": {
+      "value": "{elevation-1}",
+      "group": "Component-level aliases (audit #6): keep these off the global Tailwind palette; consume as CSS vars scoped to table components"
+    },
+    "table-empty-border": {
+      "value": "{border-style-dashed}",
+      "group": "Component-level aliases (audit #6): keep these off the global Tailwind palette; consume as CSS vars scoped to table components"
+    },
+    "table-cell-indicator-dot-filled": {
+      "value": "{color-text-secondary}",
+      "group": "Component-level aliases (audit #6): keep these off the global Tailwind palette; consume as CSS vars scoped to table components"
+    },
+    "table-cell-indicator-dot-empty": {
+      "value": "{color-border-default}",
+      "group": "Component-level aliases (audit #6): keep these off the global Tailwind palette; consume as CSS vars scoped to table components"
+    }
+  },
+  "variants": [
+    {
+      "selector": "[data-theme='dark']",
+      "tokens": {
+        "table-header-bg": {
+          "value": "{color-slate-800}"
+        },
+        "table-row-border": {
+          "value": "{color-slate-800}"
+        }
+      }
+    }
+  ]
+}

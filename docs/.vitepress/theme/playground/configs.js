@@ -1,0 +1,946 @@
+/**
+ * State 절에 쓰는 컴포넌트별 옵션 정의.
+ *
+ * component  그릴 컴포넌트
+ * slot       기본 슬롯에 넣을 글자 (있으면 "내용" 입력이 옵션 패널에 생긴다)
+ * model      v-model 초기값 (있으면 값이 미리보기와 연결된다)
+ * fixed      항상 넘기는 props (옵션 패널에는 나오지 않는다)
+ * fixedCode  fixed 를 코드에 표시할 때 쓰는 문자열
+ * width      미리보기에서 컴포넌트를 감싸는 폭 클래스
+ * models     v-model 이 여러 개일 때 { 이름: 초기값 } (예: { page: 1, perPage: 10 })
+ * slots      { 슬롯 이름: (슬롯 props, { values, models }) => vnode } — 글자가 아닌 내용을 넣을 때.
+ *            옵션에 따라 슬롯 구성이 달라지면 (values) => 객체 로 적는다
+ * slotCode   slots 를 코드에 표시할 때 쓰는 문자열
+ * trigger    열어야 보이는 컴포넌트용. 이 글자의 버튼이 미리보기에 생기고 누르면 modelValue 가 true 가 된다
+ * note       미리보기 영역에 함께 보여줄 안내 문구
+ * on         { 이벤트 이름: ({ values, models }, ...인자) => {} }
+ * controls   [{ prop, type: 'radio' | 'select' | 'switch' | 'text' | 'number', options, default, min, max }]
+ *            virtual: true 면 prop 으로 넘기지 않는 옵션(슬롯 내용 등)이고, label 로 패널에 보일 이름을 바꾼다
+ * props      (values) => 옵션 값에서 계산해 넘기는 props
+ * propsCode  (values) => props 를 코드에 표시할 때 쓰는 속성 문자열 배열
+ * slotCode   문자열 또는 (values) => 문자열
+ */
+import { h } from 'vue'
+import {
+  Cloud,
+  Copy,
+  CreditCard,
+  Ellipsis,
+  FileText,
+  LogOut,
+  Pencil,
+  Plus,
+  Search,
+  SearchX,
+  Settings,
+  Trash2,
+  User,
+  Users
+} from '@lucide/vue'
+import avatarSample from '../assets/avatar-sample.jpg'
+import AButton from '../../../../components/AButton.vue'
+import ABadge from '../../../../components/ABadge.vue'
+import AInput from '../../../../components/AInput.vue'
+import ATextarea from '../../../../components/ATextarea.vue'
+import ASelect from '../../../../components/ASelect.vue'
+import ACombobox from '../../../../components/ACombobox.vue'
+import ACheckbox from '../../../../components/ACheckbox.vue'
+import ASwitch from '../../../../components/ASwitch.vue'
+import ARadioGroup from '../../../../components/ARadioGroup.vue'
+import AChoiceCard from '../../../../components/AChoiceCard.vue'
+import ASegmentedControl from '../../../../components/ASegmentedControl.vue'
+import AFilterChip from '../../../../components/AFilterChip.vue'
+import ASlider from '../../../../components/ASlider.vue'
+import AAlert from '../../../../components/AAlert.vue'
+import AToast from '../../../../components/AToast.vue'
+import AAvatar from '../../../../components/AAvatar.vue'
+import AProgress from '../../../../components/AProgress.vue'
+import AEmptyState from '../../../../components/AEmptyState.vue'
+import ACard from '../../../../components/ACard.vue'
+import ALabel from '../../../../components/ALabel.vue'
+import AAccordion from '../../../../components/AAccordion.vue'
+import AAlertDialog from '../../../../components/AAlertDialog.vue'
+import ACalendar from '../../../../components/ACalendar.vue'
+import ACommand from '../../../../components/ACommand.vue'
+import AContextMenu from '../../../../components/AContextMenu.vue'
+import ADataTable from '../../../../components/ADataTable.vue'
+import ADialog from '../../../../components/ADialog.vue'
+import ADropdownMenu from '../../../../components/ADropdownMenu.vue'
+import AHoverCard from '../../../../components/AHoverCard.vue'
+import ALineTabs from '../../../../components/ALineTabs.vue'
+import AMenubar from '../../../../components/AMenubar.vue'
+import ANavigationMenu from '../../../../components/ANavigationMenu.vue'
+import APagination from '../../../../components/APagination.vue'
+import APopover from '../../../../components/APopover.vue'
+import ASelectionBar from '../../../../components/ASelectionBar.vue'
+import ATooltip from '../../../../components/ATooltip.vue'
+import ABreadcrumb from '../../../../components/ABreadcrumb.vue'
+import ADatePicker from '../../../../components/ADatePicker.vue'
+import AFileUpload from '../../../../components/AFileUpload.vue'
+import AFormField from '../../../../components/AFormField.vue'
+import ASheet from '../../../../components/ASheet.vue'
+import ASkeleton from '../../../../components/ASkeleton.vue'
+import ASpinner from '../../../../components/ASpinner.vue'
+import ACodeBlock from '../../../../components/ACodeBlock.vue'
+import ANumberInput from '../../../../components/ANumberInput.vue'
+import AStepper from '../../../../components/AStepper.vue'
+import ATagInput from '../../../../components/ATagInput.vue'
+import ATreeView from '../../../../components/ATreeView.vue'
+
+/* 아이콘만 있는 xl 버튼은 20px, 그 밖에는 16px 아이콘을 쓴다 */
+const buttonIconSize = (v) => (v.icon === '아이콘만' && v.size === 'xl' ? 20 : 16)
+const PLACEMENTS = ['top', 'bottom', 'top-start', 'top-end', 'bottom-start', 'bottom-end']
+const menuItems = [
+  { label: '열기', kbd: '⌘O', icon: FileText },
+  { label: '이름 바꾸기', icon: Pencil },
+  { label: '복제', disabled: true, icon: Copy },
+  { divider: true },
+  { label: '삭제', icon: Trash2 }
+]
+const dropdownSections = [
+  [
+    { label: '프로필', kbd: '⇧⌘P', icon: User },
+    { label: '결제', kbd: '⌘B', icon: CreditCard }
+  ],
+  [
+    { label: '팀', icon: Users },
+    { label: 'API', disabled: true, icon: Cloud }
+  ],
+  [{ label: '로그아웃', icon: LogOut }]
+]
+const commandItems = [
+  { label: '캘린더', hint: '⌘K', icon: FileText },
+  { label: '검색', icon: Search },
+  { label: '계산기', disabled: true, icon: Copy },
+  { label: '설정', icon: Settings },
+  { label: '프로필', icon: User }
+]
+/* "아이콘" 옵션이 꺼져 있으면 항목에서 icon 을 뺀다 */
+const noIcon = (item) => {
+  const { icon, ...rest } = item
+  return rest
+}
+const ICONS = { prop: 'icons', label: '아이콘', type: 'switch', virtual: true, default: false }
+const LIMIT = { prop: 'limit', label: '글자 수 제한', type: 'radio', virtual: true, options: ['없음', '6', '20'], default: '없음' }
+const limitProps = (v) => (v.limit === '없음' ? {} : { maxlength: v.limit })
+const limitCode = (v) => (v.limit === '없음' ? [] : [`maxlength="${v.limit}"`])
+const cities = Array.from({ length: 40 }, (_, i) => `도시 ${i + 1}`)
+const tableRows = [
+  { id: 1, name: '분기 보고서', type: 'PDF', size: '1.2MB' },
+  { id: 2, name: '회의록', type: 'DOCX', size: '340KB' },
+  { id: 3, name: '예산안', type: 'XLSX', size: '88KB' }
+]
+const navItems = [
+  { label: '대시보드', value: 'dashboard' },
+  { label: '데이터 검색', value: 'data' },
+  { label: '관리', value: 'admin', disabled: true }
+]
+const text = (cls, content) => h('span', { class: cls }, content)
+
+const SIZES = ['sm', 'md', 'lg', 'xl']
+const TONES = ['neutral', 'primary', 'blue', 'indigo', 'purple', 'pink', 'orange', 'yellow', 'lime', 'teal', 'brown']
+const fruits = ['사과', '바나나', '체리', '포도', '복숭아'].map((f) => ({
+  value: f,
+  label: f === '포도' ? '포도 (선택 불가)' : f,
+  disabled: f === '포도'
+}))
+/* AChoiceCard 는 label 이 아니라 title·description 을 읽는다 */
+const planCards = [
+  { value: 'basic', title: '기본', description: '개인 작업에 맞는 구성' },
+  { value: 'team', title: '팀', description: '구성원 10명까지 공유' },
+  { value: 'enterprise', title: '기업', description: '권한 관리와 감사 기록 포함' }
+]
+const plans = [
+  { value: 'basic', label: '기본' },
+  { value: 'pro', label: '프로' },
+  { value: 'team', label: '팀' }
+]
+
+const field = [
+  { prop: 'label', type: 'text', default: '', initial: '이름' },
+  { prop: 'placeholder', type: 'text', default: '', initial: '입력하세요' },
+  { prop: 'hint', type: 'text', default: '' },
+  { prop: 'error', type: 'text', default: '' },
+  { prop: 'required', type: 'switch', default: false },
+  { prop: 'disabled', type: 'switch', default: false }
+]
+
+export default {
+  AButton: {
+    component: AButton,
+    props: (v) => (v.icon === '아이콘만' ? { iconOnly: true, 'aria-label': v.label } : {}),
+    propsCode: (v) => (v.icon === '아이콘만' ? ['icon-only', `aria-label="${v.label}"`] : []),
+    slots: {
+      default: (_, { values: v }) => {
+        const icon = h(Plus, { 'aria-hidden': 'true', size: buttonIconSize(v), strokeWidth: 2 })
+        if (v.icon === '아이콘만') return icon
+        if (v.icon === '왼쪽') return [icon, v.label]
+        if (v.icon === '오른쪽') return [v.label, icon]
+        return v.label
+      }
+    },
+    slotCode: (v) => {
+      const icon = `  <Plus aria-hidden="true" :size="${buttonIconSize(v)}" />`
+      if (v.icon === '아이콘만') return icon
+      if (v.icon === '왼쪽') return `${icon}\n  ${v.label}`
+      if (v.icon === '오른쪽') return `  ${v.label}\n${icon}`
+      return `  ${v.label}`
+    },
+    controls: [
+      { prop: 'label', label: '내용', type: 'text', virtual: true, default: '추가' },
+      { prop: 'icon', label: '아이콘', type: 'radio', virtual: true, options: ['없음', '왼쪽', '오른쪽', '아이콘만'], default: '없음' },
+      { prop: 'variant', type: 'radio', options: ['primary', 'secondary', 'danger', 'ghost'], default: 'primary' },
+      { prop: 'size', type: 'radio', options: SIZES, default: 'xl' },
+      { prop: 'disabled', type: 'switch', default: false },
+      { prop: 'loading', type: 'switch', default: false }
+    ]
+  },
+  ABadge: {
+    component: ABadge,
+    slot: '배지',
+    controls: [
+      { prop: 'tone', type: 'select', options: ['default', 'success', 'danger', 'warning', 'info', ...TONES], default: 'default' },
+      { prop: 'size', type: 'radio', options: ['sm', 'md'], default: 'md' }
+    ]
+  },
+  AInput: {
+    component: AInput,
+    model: '',
+    width: 'w-64',
+    props: limitProps,
+    propsCode: limitCode,
+    controls: [
+      { prop: 'size', type: 'radio', options: SIZES, default: 'xl' },
+      { prop: 'search', type: 'switch', default: false },
+      ...field,
+      LIMIT
+    ]
+  },
+  ATextarea: {
+    component: ATextarea,
+    model: '',
+    width: 'w-72',
+    props: limitProps,
+    propsCode: limitCode,
+    controls: [{ prop: 'rows', type: 'number', min: 2, max: 8, default: 3 }, ...field, LIMIT]
+  },
+  ASelect: {
+    component: ASelect,
+    model: '',
+    modelFor: (v) => (v.multiple ? [] : ''),
+    width: 'w-64',
+    fixed: { options: fruits },
+    fixedCode: ':options="options"',
+    controls: [
+      { prop: 'size', type: 'radio', options: SIZES, default: 'xl' },
+      { prop: 'multiple', type: 'switch', default: false },
+      { prop: 'searchable', type: 'switch', default: false },
+      ...field
+    ]
+  },
+  ACombobox: {
+    component: ACombobox,
+    model: '',
+    fixed: { ariaLabel: '과일' },
+    fixedCode: ':options="options" aria-label="과일"',
+    props: (v) => ({ options: v.many ? cities : fruits }),
+    controls: [
+      { prop: 'many', label: '옵션 40개', type: 'switch', virtual: true, default: false },
+      { prop: 'placeholder', type: 'text', default: 'Select...', initial: '선택하세요' },
+      { prop: 'width', type: 'select', options: ['160px', '200px', '280px'], default: '200px' },
+      { prop: 'disabled', type: 'switch', default: false }
+    ]
+  },
+  ACheckbox: {
+    component: ACheckbox,
+    slot: '알림 받기',
+    model: true,
+    controls: [
+      { prop: 'indeterminate', type: 'switch', default: false },
+      { prop: 'disabled', type: 'switch', default: false }
+    ]
+  },
+  ASwitch: {
+    component: ASwitch,
+    slot: '자동 저장',
+    model: true,
+    controls: [{ prop: 'disabled', type: 'switch', default: false }]
+  },
+  ARadioGroup: {
+    component: ARadioGroup,
+    model: 'basic',
+    fixed: { ariaLabel: '요금제' },
+    fixedCode: ':options="options" aria-label="요금제"',
+    props: (v) => ({ options: v.partial ? plans.map((p) => (p.value === 'pro' ? { ...p, disabled: true } : p)) : plans }),
+    controls: [
+      { prop: 'partial', label: '일부 옵션 비활성', type: 'switch', virtual: true, default: false },
+      { prop: 'orientation', type: 'radio', options: ['vertical', 'horizontal'], default: 'vertical' },
+      { prop: 'disabled', type: 'switch', default: false }
+    ]
+  },
+  AChoiceCard: {
+    component: AChoiceCard,
+    model: 'basic',
+    width: 'w-full max-w-md',
+    fixed: { options: planCards, ariaLabel: '요금제' },
+    fixedCode: ':options="options" aria-label="요금제"',
+    controls: [
+      { prop: 'orientation', type: 'radio', options: ['vertical', 'horizontal'], default: 'vertical' },
+      { prop: 'disabled', type: 'switch', default: false }
+    ]
+  },
+  ASegmentedControl: {
+    component: ASegmentedControl,
+    model: 'basic',
+    fixed: { options: plans, ariaLabel: '요금제' },
+    fixedCode: ':options="options" aria-label="요금제"',
+    controls: [
+      { prop: 'size', type: 'radio', options: ['sm', 'md'], default: 'sm' },
+      { prop: 'disabled', type: 'switch', default: false }
+    ]
+  },
+  AFilterChip: {
+    component: AFilterChip,
+    controls: [
+      { prop: 'label', type: 'text', default: '', initial: '의료' },
+      { prop: 'count', type: 'number', min: 0, max: 2000, default: null, initial: 128 },
+      { prop: 'active', type: 'switch', default: false },
+      { prop: 'disabled', type: 'switch', default: false }
+    ]
+  },
+  ASlider: {
+    component: ASlider,
+    model: 40,
+    width: 'w-64',
+    fixed: { ariaLabel: '음량' },
+    fixedCode: 'aria-label="음량"',
+    controls: [
+      { prop: 'step', type: 'select', options: [1, 5, 10, 25], default: 1 },
+      { prop: 'showValue', type: 'switch', default: false },
+      { prop: 'disabled', type: 'switch', default: false }
+    ]
+  },
+  AAlert: {
+    component: AAlert,
+    width: 'w-full max-w-md',
+    slots: (v) =>
+      v.action
+        ? {
+            default: () => [
+              h(AButton, { variant: 'secondary', size: 'md' }, () => '되돌리기'),
+              h(AButton, { variant: 'ghost', size: 'md' }, () => '자세히 보기')
+            ]
+          }
+        : {},
+    slotCode: (v) =>
+      v.action
+        ? '  <AButton variant="secondary" size="md">되돌리기</AButton>\n  <AButton variant="ghost" size="md">자세히 보기</AButton>'
+        : '',
+    controls: [
+      { prop: 'action', label: '버튼', type: 'switch', virtual: true, default: false, initial: true },
+      { prop: 'variant', type: 'radio', options: ['info', 'success', 'warning', 'danger'], default: 'info' },
+      { prop: 'title', type: 'text', default: '', initial: '저장이 완료되었습니다.' },
+      { prop: 'description', type: 'text', default: '', initial: '변경한 설정이 바로 적용됩니다.' },
+      { prop: 'closable', type: 'switch', default: false }
+    ]
+  },
+  AToast: {
+    component: AToast,
+    controls: [
+      { prop: 'variant', type: 'select', options: ['default', 'info', 'success', 'warning', 'danger'], default: 'default' },
+      { prop: 'title', type: 'text', default: '', initial: '업로드가 완료되었습니다' },
+      { prop: 'description', type: 'text', default: '', initial: '파일 3개를 올렸습니다.' },
+      { prop: 'actionLabel', type: 'text', default: '' },
+      { prop: 'closable', type: 'switch', default: false }
+    ]
+  },
+  AAvatar: {
+    component: AAvatar,
+    fixed: { alt: '사용자' },
+    fixedCode: 'alt="사용자"',
+    props: (v) => (v.photo === '있음' ? { src: avatarSample } : {}),
+    propsCode: (v) => (v.photo === '있음' ? ['src="/profile.jpg"'] : []),
+    controls: [
+      { prop: 'photo', label: '사진', type: 'radio', virtual: true, options: ['없음', '있음'], default: '없음' },
+      { prop: 'initials', type: 'text', default: '', initial: '김지' },
+      { prop: 'size', type: 'radio', options: ['sm', 'md', 'lg'], default: 'lg' },
+      { prop: 'tone', type: 'select', options: ['auto', ...TONES], default: 'auto' }
+    ]
+  },
+  AProgress: {
+    component: AProgress,
+    width: 'w-64',
+    fixed: { ariaLabel: '진행률' },
+    fixedCode: 'aria-label="진행률"',
+    controls: [
+      { prop: 'value', type: 'number', min: 0, max: 100, default: 0, initial: 60 },
+      { prop: 'indeterminate', type: 'switch', default: false }
+    ]
+  },
+  AEmptyState: {
+    component: AEmptyState,
+    width: 'w-full max-w-sm',
+    props: (v) => (v.icons ? { icon: SearchX } : {}),
+    propsCode: (v) => (v.icons ? [':icon="SearchX"'] : []),
+    slots: (v) => (v.action ? { default: () => h(AButton, { variant: 'secondary', size: 'md' }, () => '검색어 지우기') } : {}),
+    slotCode: (v) => (v.action ? '  <AButton variant="secondary" size="md">검색어 지우기</AButton>' : ''),
+    controls: [
+      { ...ICONS, initial: true },
+      { prop: 'action', label: '버튼', type: 'switch', virtual: true, default: false },
+      { prop: 'title', type: 'text', default: '', initial: '검색 결과가 없습니다' },
+      { prop: 'description', type: 'text', default: '', initial: '다른 검색어로 다시 시도해 보세요.' },
+      { prop: 'size', type: 'radio', options: ['sm', 'md'], default: 'md' },
+      { prop: 'bordered', type: 'switch', default: true }
+    ]
+  },
+  ACard: {
+    component: ACard,
+    slots: (v) => ({
+      default: () => text('text-sm text-text-secondary', v.body),
+      ...(v.header
+        ? {
+            header: () =>
+              h('div', { class: 'flex items-center justify-between gap-3' }, [
+                text('text-lg font-semibold text-text-primary', '수집 설정'),
+                h(ABadge, { tone: 'success', size: 'sm' }, () => '사용 중')
+              ])
+          }
+        : {}),
+      ...(v.footer
+        ? {
+            footer: () => [h(AButton, { variant: 'secondary', size: 'md' }, () => '취소'), h(AButton, { size: 'md' }, () => '저장')]
+          }
+        : {})
+    }),
+    slotCode: (v) =>
+      [
+        v.header &&
+          '  <template #header>\n    <span>수집 설정</span>\n    <ABadge tone="success" size="sm">사용 중</ABadge>\n  </template>',
+        `  ${v.body}`,
+        v.footer &&
+          '  <template #footer>\n    <AButton variant="secondary" size="md">취소</AButton>\n    <AButton size="md">저장</AButton>\n  </template>'
+      ]
+        .filter(Boolean)
+        .join('\n'),
+    controls: [
+      { prop: 'header', label: 'header 슬롯', type: 'switch', virtual: true, default: false },
+      { prop: 'footer', label: 'footer 슬롯', type: 'switch', virtual: true, default: false, initial: true },
+      { prop: 'footerAlign', type: 'radio', options: ['between', 'end', 'start'], default: 'between' },
+      { prop: 'title', type: 'text', default: '', initial: '수집 설정' },
+      { prop: 'description', type: 'text', default: '', initial: '선택한 데이터셋에 적용됩니다.' },
+      { prop: 'body', label: '본문', type: 'text', virtual: true, default: '카드 본문입니다.' },
+      { prop: 'elevation', type: 'radio', options: [0, 1, 2, 3], default: 0 }
+    ]
+  },
+  ALabel: {
+    component: ALabel,
+    slot: '이름',
+    controls: [
+      { prop: 'required', type: 'switch', default: false },
+      { prop: 'disabled', type: 'switch', default: false }
+    ]
+  },
+  ATooltip: {
+    component: ATooltip,
+    slots: { default: () => h(AButton, { variant: 'secondary' }, () => '마우스를 올려 보세요') },
+    slotCode: '  <AButton variant="secondary">마우스를 올려 보세요</AButton>',
+    controls: [
+      { prop: 'text', type: 'text', default: '', initial: '보관함에 추가' },
+      { prop: 'placement', type: 'select', options: PLACEMENTS, default: 'top' },
+      { prop: 'delay', type: 'select', options: [0, 300, 700], default: 0 }
+    ]
+  },
+  AHoverCard: {
+    component: AHoverCard,
+    slots: { trigger: () => h(AButton, { variant: 'secondary' }, () => '@rnd') },
+    slotCode: '  <template #trigger><AButton variant="secondary">@rnd</AButton></template>',
+    controls: [
+      { prop: 'title', type: 'text', default: '', initial: '@rnd' },
+      { prop: 'description', type: 'text', default: '', initial: '디자인 토큰과 컴포넌트를 제공합니다.' },
+      { prop: 'meta', type: 'text', default: '', initial: '2024년부터 운영' },
+      { prop: 'placement', type: 'select', options: PLACEMENTS, default: 'bottom-start' },
+      { prop: 'width', type: 'select', options: ['240px', '300px', '360px'], default: '300px' }
+    ]
+  },
+  APopover: {
+    component: APopover,
+    model: false,
+    slots: {
+      trigger: ({ toggle }) => h(AButton, { variant: 'secondary', onClick: toggle }, () => '팝오버 열기'),
+      content: ({ close }) =>
+        h('div', { class: 'flex flex-col gap-3 rounded-lg border border-border-default bg-bg-surface p-4 shadow-elevation-2' }, [
+          text('text-sm text-text-secondary', '팝오버 내용입니다. 바깥을 누르거나 Escape 로 닫습니다.'),
+          h('div', { class: 'flex justify-end gap-2' }, [
+            h(AButton, { variant: 'secondary', size: 'md', onClick: close }, () => '취소'),
+            h(AButton, { size: 'md', onClick: close }, () => '확인')
+          ])
+        ])
+    },
+    slotCode:
+      '  <template #trigger="{ toggle }"><AButton variant="secondary" @click="toggle">팝오버 열기</AButton></template>\n  <template #content>…</template>',
+    controls: [
+      { prop: 'placement', type: 'radio', options: ['auto', 'bottom', 'top'], default: 'auto' },
+      { prop: 'align', type: 'radio', options: ['start', 'end'], default: 'start' },
+      { prop: 'panelWidth', type: 'select', options: [200, 280, 360], default: 280 },
+      { prop: 'autoFocus', type: 'switch', default: false }
+    ]
+  },
+  ADialog: {
+    component: ADialog,
+    model: false,
+    trigger: '대화상자 열기',
+    slots: {
+      default: (_, { values: v }) =>
+        v.long
+          ? Array.from({ length: 40 }, (_, i) =>
+              h(
+                'p',
+                { class: 'm-0 text-sm text-text-secondary' },
+                `제${i + 1}조. 본문이 길면 제목과 하단 버튼은 고정되고 본문만 스크롤됩니다.`
+              )
+            )
+          : text('text-sm text-text-secondary', '본문 영역입니다. 입력이나 설명을 넣습니다.'),
+      footer: ({ close }) => [
+        h(AButton, { variant: 'secondary', size: 'md', onClick: close }, () => '취소'),
+        h(AButton, { size: 'md', onClick: close }, () => '저장')
+      ]
+    },
+    slotCode: '  본문\n  <template #footer="{ close }">…</template>',
+    controls: [
+      { prop: 'title', type: 'text', default: '', initial: '프로필 편집' },
+      { prop: 'description', type: 'text', default: '', initial: '변경한 내용은 저장을 눌러야 반영됩니다.' },
+      { prop: 'width', type: 'select', options: ['300px', '380px', '480px'], default: '300px', initial: '380px' },
+      { prop: 'long', label: '긴 본문', type: 'switch', virtual: true, default: false },
+      { prop: 'showClose', type: 'switch', default: false },
+      { prop: 'closable', type: 'switch', default: true }
+    ]
+  },
+  AAlertDialog: {
+    component: AAlertDialog,
+    model: false,
+    trigger: '삭제',
+    slots: (v) =>
+      v.body
+        ? {
+            default: () => h('ul', { class: 'm-0 list-disc pl-5' }, [h('li', '문서 128개'), h('li', '공유 링크 12개')])
+          }
+        : {},
+    slotCode: (v) => (v.body ? '  <ul>\n    <li>문서 128개</li>\n    <li>공유 링크 12개</li>\n  </ul>' : ''),
+    controls: [
+      { prop: 'body', label: '본문 슬롯', type: 'switch', virtual: true, default: false },
+      { prop: 'title', type: 'text', default: 'Are you absolutely sure?', initial: '정말 삭제할까요?' },
+      { prop: 'description', type: 'text', default: 'This action cannot be undone.', initial: '삭제한 항목은 되돌릴 수 없습니다.' },
+      { prop: 'cancelText', type: 'text', default: 'Cancel', initial: '취소' },
+      { prop: 'confirmText', type: 'text', default: 'Continue', initial: '삭제' },
+      { prop: 'confirmVariant', type: 'radio', options: ['primary', 'danger'], default: 'primary', initial: 'danger' }
+    ]
+  },
+  ADropdownMenu: {
+    component: ADropdownMenu,
+    props: (v) => ({ sections: v.icons ? dropdownSections : dropdownSections.map((s) => s.map(noIcon)) }),
+    fixedCode: ':sections="sections"',
+    controls: [
+      ICONS,
+      { prop: 'label', type: 'text', default: '', initial: '메뉴 열기' },
+      { prop: 'heading', type: 'text', default: '', initial: '내 계정' },
+      { prop: 'align', type: 'radio', options: ['start', 'end'], default: 'start' },
+      { prop: 'width', type: 'select', options: ['180px', '240px', '300px'], default: '240px' },
+      { prop: 'disabled', type: 'switch', default: false }
+    ]
+  },
+  AContextMenu: {
+    component: AContextMenu,
+    props: (v) => ({ items: v.icons ? menuItems : menuItems.map(noIcon) }),
+    fixedCode: ':items="items"',
+    slots: {
+      default: () =>
+        h(
+          'div',
+          {
+            class:
+              'flex h-28 w-64 items-center justify-center rounded-md border border-dashed border-border-strong text-sm text-text-tertiary'
+          },
+          '여기서 오른쪽 클릭'
+        )
+    },
+    slotCode: '  <div>여기서 오른쪽 클릭</div>',
+    controls: [ICONS, { prop: 'width', type: 'select', options: ['160px', '180px', '240px'], default: '180px' }]
+  },
+  ACommand: {
+    component: ACommand,
+    fixed: { ariaLabel: '명령 검색' },
+    props: (v) => ({ items: v.icons ? commandItems : commandItems.map(noIcon) }),
+    fixedCode: ':items="items" aria-label="명령 검색"',
+    controls: [
+      ICONS,
+      { prop: 'maxHeight', type: 'select', options: ['120px', '200px', '320px'], default: '320px' },
+      { prop: 'placeholder', type: 'text', default: 'Type a command or search...', initial: '명령을 입력하거나 검색하세요' },
+      { prop: 'groupLabel', type: 'text', default: '', initial: '추천' },
+      { prop: 'limit', type: 'number', min: 0, max: 5, default: 0 },
+      { prop: 'width', type: 'select', options: ['280px', '340px', '400px'], default: '340px' }
+    ]
+  },
+  AMenubar: {
+    component: AMenubar,
+    model: 'file',
+    fixed: {
+      items: [
+        { label: '파일', value: 'file' },
+        { label: '편집', value: 'edit' },
+        { label: '보기', value: 'view' },
+        { label: '도움말', value: 'help', disabled: true }
+      ]
+    },
+    fixedCode: ':items="items"',
+    controls: []
+  },
+  ANavigationMenu: {
+    component: ANavigationMenu,
+    model: 'dashboard',
+    fixed: {
+      items: [
+        ...navItems.slice(0, 2),
+        {
+          label: '탐색',
+          children: [
+            { label: '주제 탐색', value: 'topics' },
+            { label: '관계 탐색', value: 'relations' }
+          ]
+        },
+        navItems[2]
+      ],
+      ariaLabel: '주 메뉴'
+    },
+    fixedCode: ':items="items" aria-label="주 메뉴"',
+    controls: [{ prop: 'menuWidth', type: 'select', options: ['160px', '192px', '240px'], default: '192px' }]
+  },
+  ALineTabs: {
+    component: ALineTabs,
+    model: '개요',
+    width: 'w-full max-w-sm',
+    fixed: { tabs: [{ label: '개요' }, { label: '분석' }, { label: '보고서' }, { label: '보관함', disabled: true }] },
+    fixedCode: ':tabs="tabs"',
+    controls: []
+  },
+  APagination: {
+    component: APagination,
+    models: { page: 1, perPage: 10 },
+    width: 'w-full max-w-md',
+    fixed: { perPageLabel: '페이지당 개수', perPageText: (n) => `${n}개씩 보기`, pageText: (p, c) => `${c}쪽 중 ${p}쪽` },
+    fixedCode: ':per-page-text="(n) => `${n}개씩 보기`" :page-text="(p, c) => `${c}쪽 중 ${p}쪽`"',
+    controls: [
+      { prop: 'total', type: 'number', min: 0, max: 500, default: undefined, initial: 95 },
+      { prop: 'prevLabel', type: 'text', default: 'Previous', initial: '이전' },
+      { prop: 'nextLabel', type: 'text', default: 'Next', initial: '다음' }
+    ]
+  },
+  ADataTable: {
+    component: ADataTable,
+    model: 2,
+    width: 'w-full max-w-md',
+    fixed: {
+      columns: [
+        { key: 'name', label: '파일명', width: '2fr' },
+        { key: 'type', label: '형식' },
+        { key: 'size', label: '크기', align: 'right' }
+      ],
+      emptyText: '조건에 맞는 파일이 없습니다'
+    },
+    props: (v) => ({ rows: v.empty ? [] : tableRows }),
+    fixedCode: ':columns="columns" :rows="rows"',
+    slots: (v) => (v.cell ? { 'cell-type': ({ value }) => h(ABadge, { tone: 'blue', size: 'sm' }, () => value) } : {}),
+    slotCode: (v) => (v.cell ? '  <template #cell-type="{ value }"><ABadge tone="blue" size="sm">{{ value }}</ABadge></template>' : ''),
+    controls: [
+      { prop: 'cell', label: '셀 슬롯(배지)', type: 'switch', virtual: true, default: false },
+      { prop: 'empty', label: '빈 상태', type: 'switch', virtual: true, default: false },
+      { prop: 'density', type: 'radio', options: ['compact', 'comfortable', 'spacious'], default: 'comfortable' },
+      { prop: 'selectable', type: 'switch', default: true },
+      { prop: 'deselectable', type: 'switch', default: false }
+    ]
+  },
+  AAccordion: {
+    component: AAccordion,
+    width: 'w-full max-w-sm',
+    fixed: {
+      items: [
+        { title: '배송은 얼마나 걸리나요?', content: '보통 2~3일 안에 도착합니다.' },
+        { title: '환불할 수 있나요?', content: '받은 날부터 7일 안에 신청할 수 있습니다.' },
+        { title: '문의는 어디로 하나요?', content: '고객 센터로 연락해 주세요.' }
+      ]
+    },
+    fixedCode: ':items="items"',
+    controls: [{ prop: 'multiple', type: 'switch', default: false }]
+  },
+  ACalendar: {
+    component: ACalendar,
+    models: { modelValue: new Date(2026, 10, 16), start: null, end: null },
+    props: (v) => (v.limit ? { min: new Date(2026, 10, 8), max: new Date(2026, 10, 26) } : {}),
+    propsCode: (v) => (v.limit ? [':min="min"', ':max="max"'] : []),
+    controls: [
+      { prop: 'limit', label: 'min·max 제한 (8일~26일)', type: 'switch', virtual: true, default: false },
+      { prop: 'range', type: 'switch', default: false },
+      { prop: 'width', type: 'select', options: ['280px', '320px'], default: '280px' }
+    ]
+  },
+  ASelectionBar: {
+    component: ASelectionBar,
+    note: 'count 를 올리면 화면 아래에 막대가 뜹니다.',
+    slots: { default: () => h(AButton, { variant: 'primary' }, () => '다운로드') },
+    slotCode: '  <AButton variant="primary">다운로드</AButton>',
+    on: { clear: ({ values }) => (values.count = 0) },
+    controls: [
+      { prop: 'count', type: 'number', min: 0, max: 20, default: undefined, initial: 0 },
+      { prop: 'label', type: 'text', default: '건 선택됨' },
+      { prop: 'clearLabel', type: 'text', default: '', initial: '선택 해제' }
+    ]
+  },
+  AFormField: {
+    component: AFormField,
+    width: 'w-80',
+    slots: {
+      default: ({ attrs, disabled }) =>
+        h('div', { class: 'flex flex-col gap-2', role: 'group', 'aria-labelledby': attrs.id + '-label', ...attrs }, [
+          h(ACheckbox, { label: '이메일', modelValue: true, disabled }),
+          h(ACheckbox, { label: '문자 메시지', disabled })
+        ])
+    },
+    slotCode: '  <template #default="{ attrs }">\n    <div role="group" v-bind="attrs">…</div>\n  </template>',
+    controls: [
+      { prop: 'label', type: 'text', default: '', initial: '알림 받을 방법' },
+      { prop: 'hint', type: 'text', default: '', initial: '하나 이상 고릅니다.' },
+      { prop: 'error', type: 'text', default: '' },
+      { prop: 'required', type: 'switch', default: false },
+      { prop: 'disabled', type: 'switch', default: false }
+    ]
+  },
+  ABreadcrumb: {
+    component: ABreadcrumb,
+    props: (v) => ({
+      items: [
+        { label: '홈', href: '#' },
+        { label: '데이터 관리', href: '#' },
+        { label: '데이터셋', href: '#' },
+        { label: '수집 이력', href: '#' },
+        { label: v.current }
+      ]
+    }),
+    propsCode: () => [':items="items"'],
+    on: { select: (_, item, e) => e.preventDefault() },
+    controls: [
+      { prop: 'current', label: '현재 페이지', type: 'text', virtual: true, default: '상세 정보' },
+      { prop: 'maxItems', type: 'radio', options: [0, 3, 4], default: 0 }
+    ]
+  },
+  ASkeleton: {
+    component: ASkeleton,
+    width: 'w-80',
+    controls: [
+      { prop: 'variant', type: 'radio', options: ['text', 'rect', 'circle'], default: 'text' },
+      { prop: 'width', type: 'select', options: ['100%', '48px', '200px'], default: '100%' },
+      { prop: 'height', type: 'select', options: ['80px', '160px'], default: '80px' },
+      { prop: 'lines', type: 'number', min: 1, max: 6, default: 3 },
+      { prop: 'animated', type: 'switch', default: true }
+    ]
+  },
+  ASpinner: {
+    component: ASpinner,
+    controls: [
+      { prop: 'size', type: 'radio', options: ['sm', 'md', 'lg'], default: 'md' },
+      { prop: 'showLabel', type: 'switch', default: false, initial: true },
+      { prop: 'label', type: 'text', default: '불러오는 중' }
+    ]
+  },
+  ADatePicker: {
+    component: ADatePicker,
+    width: 'w-72',
+    models: { modelValue: null, start: null, end: null },
+    props: (v) => (v.limit ? { min: new Date(2026, 10, 8), max: new Date(2026, 10, 26) } : {}),
+    propsCode: (v) => (v.limit ? [':min="min"', ':max="max"'] : []),
+    controls: [
+      { prop: 'range', type: 'switch', default: false },
+      { prop: 'label', type: 'text', default: '', initial: '수집 기간' },
+      { prop: 'placeholder', type: 'text', default: '날짜 선택' },
+      { prop: 'hint', type: 'text', default: '' },
+      { prop: 'error', type: 'text', default: '' },
+      { prop: 'size', type: 'radio', options: SIZES, default: 'xl' },
+      { prop: 'clearable', type: 'switch', default: false, initial: true },
+      { prop: 'limit', label: 'min·max 제한 (8일~26일)', type: 'switch', virtual: true, default: false },
+      { prop: 'required', type: 'switch', default: false },
+      { prop: 'disabled', type: 'switch', default: false }
+    ]
+  },
+  AFileUpload: {
+    component: AFileUpload,
+    props: (v) => ({
+      ...(v.type === '제한 없음' ? {} : { accept: v.type }),
+      ...(v.size === '제한 없음' ? {} : { maxSize: v.size === '10MB' ? 10 * 1024 * 1024 : 1024 })
+    }),
+    propsCode: (v) => [
+      ...(v.type === '제한 없음' ? [] : [`accept="${v.type}"`]),
+      ...(v.size === '제한 없음' ? [] : [`:max-size="${v.size === '10MB' ? '10 * 1024 * 1024' : '1024'}"`])
+    ],
+    width: 'w-[420px]',
+    model: [],
+    controls: [
+      { prop: 'label', type: 'text', default: '', initial: '데이터 파일' },
+      { prop: 'description', type: 'text', default: '', initial: 'CSV, XLSX 파일 · 최대 10MB' },
+      {
+        prop: 'type',
+        label: 'accept',
+        type: 'select',
+        virtual: true,
+        options: ['제한 없음', '.csv,.xlsx', 'image/*'],
+        default: '.csv,.xlsx'
+      },
+      { prop: 'size', label: 'maxSize', type: 'radio', virtual: true, options: ['제한 없음', '10MB', '1KB'], default: '10MB' },
+      { prop: 'multiple', type: 'switch', default: false, initial: true },
+      { prop: 'hint', type: 'text', default: '' },
+      { prop: 'error', type: 'text', default: '' },
+      { prop: 'disabled', type: 'switch', default: false }
+    ]
+  },
+  ASheet: {
+    component: ASheet,
+    model: false,
+    trigger: '시트 열기',
+    slots: {
+      default: () => [
+        h(AInput, { label: '데이터셋 이름', modelValue: '대기질 측정값' }),
+        h(ATextarea, { label: '설명', modelValue: '시간 단위로 수집한 측정소별 대기질 데이터입니다.' })
+      ],
+      footer: ({ close }) => [
+        h(AButton, { variant: 'secondary', size: 'md', onClick: close }, () => '취소'),
+        h(AButton, { size: 'md', onClick: close }, () => '저장')
+      ]
+    },
+    slotCode: '  본문\n  <template #footer="{ close }">…</template>',
+    controls: [
+      { prop: 'title', type: 'text', default: '', initial: '데이터셋 편집' },
+      { prop: 'description', type: 'text', default: '', initial: '변경한 내용은 저장을 눌러야 반영됩니다.' },
+      { prop: 'side', type: 'radio', options: ['right', 'left'], default: 'right' },
+      { prop: 'width', type: 'select', options: ['400px', '480px', '640px'], default: '400px' },
+      { prop: 'closable', type: 'switch', default: true },
+      { prop: 'showClose', type: 'switch', default: true }
+    ]
+  },
+  ANumberInput: {
+    component: ANumberInput,
+    width: 'w-60',
+    model: 20,
+    controls: [
+      { prop: 'label', type: 'text', default: '', initial: '수집 주기' },
+      { prop: 'unit', type: 'text', default: '', initial: '분' },
+      { prop: 'min', type: 'number', min: 0, max: 100, default: undefined, initial: 5 },
+      { prop: 'max', type: 'number', min: 0, max: 1000, default: undefined, initial: 60 },
+      { prop: 'step', type: 'select', options: [1, 5, 0.5], default: 1, initial: 5 },
+      { prop: 'align', type: 'radio', options: ['left', 'right'], default: 'left' },
+      { prop: 'hint', type: 'text', default: '', initial: '5분에서 60분 사이로 정합니다.' },
+      { prop: 'error', type: 'text', default: '' },
+      { prop: 'size', type: 'radio', options: SIZES, default: 'xl' },
+      { prop: 'disabled', type: 'switch', default: false }
+    ]
+  },
+  ATagInput: {
+    component: ATagInput,
+    width: 'w-80',
+    model: ['대기질', '미세먼지'],
+    controls: [
+      { prop: 'label', type: 'text', default: '', initial: '키워드' },
+      { prop: 'placeholder', type: 'text', default: '', initial: '입력 후 Enter' },
+      { prop: 'maxTags', type: 'number', min: 0, max: 10, default: 0, initial: 5 },
+      { prop: 'hint', type: 'text', default: '', initial: '쉼표나 Enter로 구분합니다.' },
+      { prop: 'error', type: 'text', default: '' },
+      { prop: 'size', type: 'radio', options: SIZES, default: 'xl' },
+      { prop: 'disabled', type: 'switch', default: false }
+    ]
+  },
+  ATreeView: {
+    component: ATreeView,
+    width: 'w-72',
+    models: { modelValue: 'air-2025', expanded: ['env', 'air'], checked: ['air-2024'] },
+    slots: (v) =>
+      v.actions
+        ? {
+            actions: ({ node }) =>
+              [node.children ? [Plus, '하위 항목 추가'] : null, [Ellipsis, '더 보기']].filter(Boolean).map(([icon, label]) =>
+                h(
+                  'button',
+                  {
+                    type: 'button',
+                    'aria-label': `${node.label} ${label}`,
+                    class:
+                      'inline-flex items-center justify-center w-6 h-6 p-0 border-none rounded-sm bg-transparent text-icon-default cursor-pointer hover:bg-bg-surface-hover focus-visible:outline-2 focus-visible:outline-focus-ring'
+                  },
+                  h(icon, { size: 14, 'stroke-width': 2, 'aria-hidden': 'true' })
+                )
+              )
+          }
+        : {},
+    slotCode: (v) => (v.actions ? '  <template #actions="{ node }">…</template>' : ''),
+    fixed: {
+      ariaLabel: '데이터 카탈로그',
+      items: [
+        {
+          id: 'env',
+          label: '환경',
+          count: 128,
+          children: [
+            {
+              id: 'air',
+              label: '대기질',
+              count: 42,
+              children: [
+                { id: 'air-2024', label: '2024년 측정값', count: 21 },
+                { id: 'air-2025', label: '2025년 측정값', count: 21 }
+              ]
+            },
+            { id: 'water', label: '수질', count: 86, children: [{ id: 'water-river', label: '하천', count: 86 }] }
+          ]
+        },
+        { id: 'traffic', label: '교통', count: 64, children: [{ id: 'traffic-bus', label: '버스 노선', count: 64 }] },
+        { id: 'archive', label: '보관함', disabled: true }
+      ]
+    },
+    fixedCode: ':items="items"',
+    controls: [
+      { prop: 'checkable', type: 'switch', default: false },
+      { prop: 'actions', label: '오른쪽 동작 버튼', type: 'switch', virtual: true, default: false },
+      { prop: 'showIcons', type: 'switch', default: true },
+      { prop: 'indent', type: 'select', options: [16, 20, 24], default: 20 }
+    ]
+  },
+  AStepper: {
+    component: AStepper,
+    width: 'w-full max-w-[560px]',
+    models: { current: 1 },
+    props: (v) => ({
+      steps: [
+        { label: '파일 선택', description: 'CSV, XLSX' },
+        { label: '항목 연결', description: '열과 필드 매칭', error: v.error },
+        { label: '검증', description: '형식과 중복 확인' },
+        { label: '등록', description: '카탈로그에 공개' }
+      ]
+    }),
+    propsCode: () => [':steps="steps"'],
+    controls: [
+      { prop: 'orientation', type: 'radio', options: ['horizontal', 'vertical'], default: 'horizontal' },
+      { prop: 'clickable', type: 'switch', default: false, initial: true },
+      { prop: 'error', label: '2단계 오류', type: 'switch', virtual: true, default: false }
+    ]
+  },
+  ACodeBlock: {
+    component: ACodeBlock,
+    width: 'w-full max-w-[560px]',
+    fixed: {
+      code: '{\n  "dataset": "air-quality",\n  "period": { "start": "2026-11-01", "end": "2026-11-27" },\n  "fields": ["station", "pm10", "pm25", "measuredAt"],\n  "format": "csv"\n}\n'
+    },
+    fixedCode: ':code="code"',
+    controls: [
+      { prop: 'language', type: 'text', default: '', initial: 'json' },
+      { prop: 'title', type: 'text', default: '', initial: '요청 본문' },
+      { prop: 'lineNumbers', type: 'switch', default: false, initial: true },
+      { prop: 'copyable', type: 'switch', default: true },
+      { prop: 'maxHeight', type: 'select', options: ['none', '120px'], default: 'none' }
+    ]
+  }
+}

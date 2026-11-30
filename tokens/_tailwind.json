@@ -1,0 +1,29 @@
+{
+  "$description": "Tailwind v4 @theme 브릿지 규칙. 색상(colors.json 전체)과 타이포(text-*-size/line)는 빌드 스크립트가 규칙으로 생성하고, 이름이 바뀌는 항목만 여기에 명시한다.",
+  "aliases": {
+    "font-sans": "font-family-sans",
+    "shadow-elevation-1": "elevation-1",
+    "shadow-elevation-2": "elevation-2",
+    "shadow-elevation-3": "elevation-3",
+    "ease-standard": "easing-standard",
+    "spacing-control-xs": "control-height-xs",
+    "spacing-control-sm": "control-height-sm",
+    "spacing-control-md": "control-height-md",
+    "spacing-control-lg": "control-height-lg",
+    "spacing-control-xl": "control-height-xl",
+    "spacing-chip": "chip-height",
+    "spacing-icon-sm": "icon-size-sm",
+    "spacing-icon-md": "icon-size-md",
+    "spacing-icon-lg": "icon-size-lg",
+    "spacing-row-compact": "row-compact",
+    "spacing-row-comfortable": "row-comfortable",
+    "spacing-row-spacious": "row-spacious",
+    "spacing-sidebar": "sidebar-width",
+    "spacing-panel-sm": "panel-width-sm"
+  },
+  "extraColors": {
+    "color-table-header-bg": "{table-header-bg}",
+    "color-table-header-text": "{table-header-text}",
+    "color-table-header-border": "{table-header-border}"
+  }
+}

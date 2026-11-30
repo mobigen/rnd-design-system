@@ -1,0 +1,43 @@
+{
+  "tokens": {
+    "space-0-5": {
+      "value": "2px"
+    },
+    "space-1": {
+      "value": "4px"
+    },
+    "space-1-5": {
+      "value": "6px"
+    },
+    "space-2": {
+      "value": "8px"
+    },
+    "space-2-5": {
+      "value": "10px"
+    },
+    "space-3": {
+      "value": "12px"
+    },
+    "space-4": {
+      "value": "16px"
+    },
+    "space-5": {
+      "value": "20px"
+    },
+    "space-6": {
+      "value": "24px"
+    },
+    "space-8": {
+      "value": "32px"
+    },
+    "space-10": {
+      "value": "40px"
+    },
+    "space-12": {
+      "value": "48px"
+    },
+    "space-16": {
+      "value": "64px"
+    }
+  }
+}

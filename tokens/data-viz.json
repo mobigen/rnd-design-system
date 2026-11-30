@@ -1,0 +1,65 @@
+{
+  "selector": ":root, [data-theme]",
+  "tokens": {
+    "color-viz-1": {
+      "value": "#0d7dd4",
+      "group": "Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided)",
+      "comment": "blue"
+    },
+    "color-viz-2": {
+      "value": "#8c5ad3",
+      "group": "Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided)",
+      "comment": "violet"
+    },
+    "color-viz-3": {
+      "value": "#31983d",
+      "group": "Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided)",
+      "comment": "green"
+    },
+    "color-viz-4": {
+      "value": "#d78d00",
+      "group": "Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided)",
+      "comment": "amber"
+    },
+    "color-viz-5": {
+      "value": "#d44567",
+      "group": "Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided)",
+      "comment": "rose"
+    },
+    "color-viz-6": {
+      "value": "#00919b",
+      "group": "Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided)",
+      "comment": "teal"
+    },
+    "color-viz-7": {
+      "value": "#de6907",
+      "group": "Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided)",
+      "comment": "orange"
+    },
+    "color-viz-8": {
+      "value": "#009ed8",
+      "group": "Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided)",
+      "comment": "cyan"
+    },
+    "color-viz-axis": {
+      "value": "{color-text-tertiary}",
+      "group": "Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided)"
+    },
+    "color-viz-gridline": {
+      "value": "{color-border-default}",
+      "group": "Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided)"
+    },
+    "color-viz-null": {
+      "value": "{color-border-strong}",
+      "group": "Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided)"
+    },
+    "color-viz-positive": {
+      "value": "{color-status-success-text}",
+      "group": "Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided)"
+    },
+    "color-viz-negative": {
+      "value": "{color-status-danger-text}",
+      "group": "Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided)"
+    }
+  }
+}

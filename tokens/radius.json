@@ -1,0 +1,22 @@
+{
+  "tokens": {
+    "radius-none": {
+      "value": "0px"
+    },
+    "radius-sm": {
+      "value": "4px"
+    },
+    "radius-md": {
+      "value": "6px"
+    },
+    "radius-lg": {
+      "value": "8px"
+    },
+    "radius-xl": {
+      "value": "12px"
+    },
+    "radius-full": {
+      "value": "999px"
+    }
+  }
+}

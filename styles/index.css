@@ -1,0 +1,15 @@
+/*
+ * RND 디자인 시스템 스타일 진입점.
+ * 사용하는 쪽 CSS 에서 Tailwind 다음에 불러온다:
+ *
+ *   @import 'tailwindcss';
+ *   @import '@mobigen/rnd-design-system/styles/index.css';
+ */
+@import './theme.css';
+@import './motion.css';
+@import './tokens.css';
+@import './fonts.css';
+@import './base.css';
+
+/* 컴포넌트가 쓰는 유틸리티 클래스를 Tailwind 가 찾도록 스캔 대상에 추가 (node_modules 는 기본 제외됨) */
+@source '../components';

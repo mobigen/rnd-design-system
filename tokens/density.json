@@ -1,0 +1,53 @@
+{
+  "selector": ":root, [data-density='comfortable']",
+  "tokens": {
+    "density-row-height": {
+      "value": "{row-comfortable}"
+    },
+    "density-cell-padding-x": {
+      "value": "{space-3}"
+    },
+    "density-cell-padding-y": {
+      "value": "{space-2}"
+    },
+    "density-text-size": {
+      "value": "{text-sm-size}"
+    }
+  },
+  "variants": [
+    {
+      "tokens": {
+        "density-row-height": {
+          "value": "{row-compact}"
+        },
+        "density-cell-padding-x": {
+          "value": "{space-2}"
+        },
+        "density-cell-padding-y": {
+          "value": "{space-1-5}"
+        },
+        "density-text-size": {
+          "value": "{text-xs-size}"
+        }
+      },
+      "selector": "[data-density='compact']"
+    },
+    {
+      "tokens": {
+        "density-row-height": {
+          "value": "{row-spacious}"
+        },
+        "density-cell-padding-x": {
+          "value": "{space-4}"
+        },
+        "density-cell-padding-y": {
+          "value": "{space-3}"
+        },
+        "density-text-size": {
+          "value": "{text-base-size}"
+        }
+      },
+      "selector": "[data-density='spacious']"
+    }
+  ]
+}

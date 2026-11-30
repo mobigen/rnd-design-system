@@ -1,0 +1,313 @@
+/* 문서 사이트 스타일. 사이트 자체도 RND 토큰과 Tailwind 유틸리티로 만든다. */
+@import 'tailwindcss';
+@import '../../../styles/index.css';
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  color-scheme: light;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  font-family: var(--font-family-sans);
+  color: var(--color-text-primary);
+  background: var(--color-bg-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 마크다운 본문 ---------- */
+.doc {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-text-primary);
+}
+.doc > :first-child,
+.doc > div > :first-child {
+  margin-top: 0;
+}
+/* 본문 글 스타일은 예시 미리보기(.demo, .playground) 안으로 새지 않게 한다 — 예시 속 컴포넌트의 목록·링크·표가 본문 모양을 따라가면 안 된다 */
+@scope (.doc) to (.demo, .playground) {
+  h1 {
+    font-size: 36px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 12px;
+  }
+  h1 + p {
+    font-size: var(--text-md-size);
+    color: var(--color-text-secondary);
+    margin-top: 0;
+  }
+  h2 {
+    font-size: var(--text-2xl-size);
+    line-height: 1.3;
+    font-weight: 600;
+    /* 절 사이는 구분선 없이 여백으로만 나눈다 */
+    margin: 72px 0 16px;
+  }
+  h3 {
+    font-size: var(--text-lg-size);
+    line-height: 1.4;
+    font-weight: 600;
+    margin: 32px 0 12px;
+  }
+  h4 {
+    font-size: var(--text-md-size);
+    font-weight: 600;
+    margin: 24px 0 8px;
+  }
+  p {
+    margin: 14px 0;
+  }
+  a {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  a:hover {
+    color: var(--color-link-hover);
+  }
+  .header-anchor {
+    float: left;
+    margin-left: -20px;
+    padding-right: 6px;
+    text-decoration: none;
+    color: var(--color-text-disabled);
+    opacity: 0;
+  }
+  h2:hover .header-anchor,
+  h3:hover .header-anchor,
+  .header-anchor:focus-visible {
+    opacity: 1;
+  }
+  ul,
+  ol {
+    margin: 14px 0;
+    padding-left: 22px;
+  }
+  ul {
+    list-style: disc;
+  }
+  ol {
+    list-style: decimal;
+  }
+  li {
+    margin: 6px 0;
+  }
+  li > ul,
+  li > ol {
+    margin: 6px 0;
+  }
+  strong {
+    font-weight: 600;
+  }
+  blockquote {
+    margin: 16px 0;
+    padding: 12px 16px;
+    border-left: 3px solid var(--color-primary-300);
+    background: var(--color-bg-canvas);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    color: var(--color-text-secondary);
+  }
+  blockquote p {
+    margin: 0;
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid var(--color-border-default);
+    margin: 40px 0;
+  }
+  :not(pre) > code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86em;
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-surface-hover);
+    color: var(--color-text-primary);
+    word-break: break-word;
+  }
+  /* 표 안의 코드는 글자 중간에서 끊지 않는다 — 이름 열은 한 줄로 유지 */
+  td code {
+    word-break: normal;
+  }
+  td:first-child code {
+    white-space: nowrap;
+  }
+  a > code {
+    color: inherit;
+  }
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0;
+    border-collapse: collapse;
+    font-size: var(--text-base-size);
+    line-height: 1.55;
+  }
+  th,
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--color-border-default);
+    text-align: left;
+    vertical-align: top;
+  }
+  /* 첫 칸(구분·이름)이 한두 글자씩 끊겨 줄바꿈되지 않게 한다 */
+  td:first-child {
+    min-width: 7em;
+    font-weight: 500;
+  }
+  th {
+    font-size: var(--text-xs-size);
+    font-weight: 600;
+    color: var(--color-table-header-text, var(--color-text-secondary));
+    background: var(--table-header-bg);
+    white-space: nowrap;
+  }
+  tr:hover td {
+    background: var(--table-row-hover-bg);
+  }
+  /* Props·Events·Slots 표는 이름·값 두 열뿐이라 본문 폭을 채우고 열 위치를 문서마다 같게 맞춘다 */
+  :is(h2#props, h2#events, h2#slots) + table {
+    display: table;
+  }
+  :is(h2#props, h2#events, h2#slots) + table td:first-child {
+    width: 40%;
+  }
+}
+
+/* 코드 블록 */
+.doc div[class*='language-'] {
+  position: relative;
+  margin: 20px 0;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-canvas);
+  overflow: hidden;
+}
+.doc div[class*='language-'] pre {
+  margin: 0;
+  padding: 18px 20px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.65;
+  background: transparent !important;
+}
+/* 코드 강조 색 — 테마별로 shiki 가 넣어 둔 변수를 고른다 */
+.doc .shiki span {
+  color: var(--shiki-light);
+}
+[data-theme='dark'] .doc .shiki span {
+  color: var(--shiki-dark);
+}
+.doc div[class*='language-'] code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.doc div[class*='language-'] > span.lang {
+  position: absolute;
+  top: 12px;
+  right: 46px;
+  font-size: var(--text-2xs-size);
+  color: var(--color-text-disabled);
+  user-select: none;
+}
+.doc div[class*='language-'] > button.copy {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--color-border-default) !important;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface);
+  color: var(--color-icon-default);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard);
+}
+.doc div[class*='language-'] > button.copy:hover {
+  background: var(--color-bg-surface-hover);
+  color: var(--color-text-primary);
+}
+.doc div[class*='language-'] > button.copy:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+/* 아이콘은 mask 로 그려 글자색(currentColor)을 따른다. 복사하면 VitePress 가 2초 동안 copied 클래스를 붙인다 */
+.doc div[class*='language-'] > button.copy::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='14' height='14' x='8' y='8' rx='2' ry='2'/%3E%3Cpath d='M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+.doc div[class*='language-'] > button.copy.copied,
+.doc div[class*='language-'] > button.copy.copied:hover {
+  color: var(--color-status-success-text);
+}
+.doc div[class*='language-'] > button.copy.copied::after {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+/* 예시 미리보기 바로 뒤에 오는 코드 블록은 한 덩어리로 붙인다 */
+.doc .demo + div[class*='language-'] {
+  margin-top: -1px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.doc .demo:has(+ div[class*='language-']) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  margin-bottom: 0;
+}
+
+/* 페이지 전환: 본문이 아래에서 올라오며 나타난다. 끝나면 transform 이 남지 않아 sticky 목차 등에 영향을 주지 않는다 */
+@keyframes doc-enter {
+  from {
+    opacity: 0;
+    transform: translateY(150px);
+  }
+}
+.doc-enter {
+  animation: doc-enter 0.5s cubic-bezier(0.44, 0, 0.56, 1) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .doc-enter {
+    animation: none;
+  }
+}
+
+/* 헤더 로고와 홈 제목 글자. Satoshi Bold 를 쓰고, 불러오지 못하면 기본 글꼴로 보인다 */
+.site-logo,
+.font-satoshi {
+  font-family: 'Satoshi', var(--font-family-sans);
+  font-weight: 700;
+}
+
+/* 사이드바 그룹 열고 닫기. 행 높이를 0fr 에서 1fr 로 옮기며 내용이 함께 나타난다 */
+.sidebar-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--duration-slow) var(--easing-standard),
+    opacity var(--duration-slow) var(--easing-standard);
+}
+.sidebar-collapse.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-collapse {
+    transition: none;
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "tokens": {
+    "icon-size-sm": {
+      "value": "16px"
+    },
+    "icon-size-md": {
+      "value": "20px"
+    },
+    "icon-size-lg": {
+      "value": "24px"
+    },
+    "icon-stroke-width": {
+      "value": "1.5px"
+    }
+  }
+}

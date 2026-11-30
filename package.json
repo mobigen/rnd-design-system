@@ -1,0 +1,72 @@
+{
+  "name": "@mobigen/rnd-design-system",
+  "version": "0.1.0",
+  "description": "RND 디자인 시스템. 디자인 토큰, Tailwind v4 테마, Vue 3 컴포넌트",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mobigen/rnd-design-system.git"
+  },
+  "type": "module",
+  "types": "./types/index.d.ts",
+  "files": [
+    "components",
+    "styles",
+    "tokens",
+    "figma",
+    "types",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./components/index.js"
+    },
+    "./components/*": "./components/*",
+    "./styles/*": "./styles/*",
+    "./tokens/*": "./tokens/*",
+    "./figma/tokens.json": "./figma/tokens.json"
+  },
+  "scripts": {
+    "build:tokens": "node scripts/build-tokens.mjs",
+    "check:tokens": "node scripts/build-tokens.mjs --check",
+    "build:figma": "node scripts/build-figma-data.mjs",
+    "build:types": "node scripts/build-types.mjs",
+    "check:types": "node scripts/build-types.mjs --check",
+    "dev": "npm run build:tokens && vite",
+    "build": "npm run check:tokens && vite build",
+    "preview": "vite preview",
+    "docs:dev": "npm run build:tokens && vitepress dev docs",
+    "docs:build": "npm run check:tokens && vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "release:check": "npm run format:check:code && npm run check:tokens && npm run check:types && npm pack --dry-run",
+    "prepublishOnly": "npm run check:tokens",
+    "format:check:code": "prettier --check \"**/*.{js,mjs,vue,css}\""
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.3.0",
+    "vue": "^3.5.0"
+  },
+  "dependencies": {
+    "@lucide/vue": "^1.44.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-vue": "^5.0.0",
+    "minisearch": "^7.2.0",
+    "prettier": "^3.9.8",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.0",
+    "vitepress": "^1.6.4",
+    "vue": "^3.4.0",
+    "vue-tsc": "^2.2.12"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "tokens": {
+    "duration-fast": {
+      "value": "120ms",
+      "kind": "other"
+    },
+    "duration-base": {
+      "value": "180ms",
+      "kind": "other"
+    },
+    "duration-slow": {
+      "value": "220ms",
+      "kind": "other"
+    },
+    "easing-standard": {
+      "value": "cubic-bezier(0.2, 0, 0, 1)",
+      "kind": "other"
+    }
+  },
+  "variants": [
+    {
+      "tokens": {
+        "duration-fast": {
+          "value": "0ms",
+          "kind": "other"
+        },
+        "duration-base": {
+          "value": "0ms",
+          "kind": "other"
+        },
+        "duration-slow": {
+          "value": "0ms",
+          "kind": "other"
+        }
+      },
+      "media": "(prefers-reduced-motion: reduce)"
+    }
+  ]
+}

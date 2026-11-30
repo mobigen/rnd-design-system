@@ -1,0 +1,51 @@
+/* 폼 요소 기본 리셋. 컴포넌트가 이 리셋을 전제로 스타일링돼 있다. */
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+  box-shadow: none;
+}
+input:focus,
+textarea:focus,
+select:focus,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+/* 오류 상태(aria-invalid)에서는 포커스 중에도 오류 테두리 색을 유지한다 */
+input:focus:not([aria-invalid='true']),
+textarea:focus:not([aria-invalid='true']),
+select:focus:not([aria-invalid='true']) {
+  border-color: var(--color-focus-ring) !important;
+}
+
+/* 스크롤바: 트랙 배경 없이 얇은 막대만 보인다. 색은 테두리 토큰을 써서 다크 테마에서도 맞는다 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  /* 투명 테두리로 막대를 4px 로 가늘게 보이게 하고, 잡는 영역은 8px 로 둔다 */
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
+  background-color: var(--color-border-strong);
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-border-emphasis);
+}
+/* ::-webkit-scrollbar 를 지원하지 않는 브라우저(Firefox)용 표준 속성 */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+}

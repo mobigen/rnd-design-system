@@ -4,7 +4,7 @@
   </div>
   <div
     v-if="config && tab === 'all' && sections.length"
-    class="playground-gallery my-5 flex flex-col gap-6 rounded-xl border border-border-default bg-bg-canvas p-8"
+    class="playground-gallery my-5 flex flex-col gap-6 rounded-xl border border-border-default bg-bg-surface p-8"
   >
     <section v-for="(sec, si) in sections" :key="si" class="flex min-w-0 flex-col gap-4">
       <span v-if="sec.title" class="text-xs font-medium text-text-tertiary">{{ sec.title }}</span>
@@ -173,10 +173,10 @@ const bound = computed(() => buildBound(values, models, ctx))
    rows 하나가 한 줄이 되고, 줄 안에 cols 를 나란히 놓는다. 이름표 없이 모양만 보여 주고 이름은 마우스를 올리면 보인다.
    slotFrom 이 있으면 그 옵션 값을 기본 슬롯 글자로 쓴다 */
 const TABS = [
-  { value: 'all', label: '전체 보기' },
-  { value: 'options', label: '옵션' }
+  { value: 'options', label: '옵션' },
+  { value: 'all', label: '전체 보기' }
 ]
-const tab = ref('all')
+const tab = ref('options')
 
 function axis(spec) {
   if (!spec) return [{ label: '', values: {} }]

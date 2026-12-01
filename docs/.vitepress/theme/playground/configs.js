@@ -258,6 +258,17 @@ export default {
   },
   ATextarea: {
     component: ATextarea,
+    gallery: [
+      {
+        cols: [
+          state('기본'),
+          state('입력됨', {}, { modelValue: '대기질 측정값을 시간 단위로 수집합니다.' }),
+          state('힌트', { hint: '200자 이내로 입력하세요' }),
+          state('오류', { error: '설명을 입력하세요' }),
+          state('비활성', { disabled: true }, { modelValue: '대기질 측정값' })
+        ]
+      }
+    ],
     model: '',
     width: 'w-72',
     props: limitProps,
@@ -266,6 +277,20 @@ export default {
   },
   ASelect: {
     component: ASelect,
+    gallery: [
+      {
+        title: '상태',
+        cols: [
+          state('기본'),
+          state('선택됨', {}, { modelValue: '사과' }),
+          state('힌트', { hint: '하나를 고르세요' }),
+          state('오류', { error: '과일을 고르세요' }),
+          state('필수', { required: true }),
+          state('비활성', { disabled: true }, { modelValue: '사과' })
+        ]
+      },
+      { title: '크기', cols: 'size' }
+    ],
     model: '',
     modelFor: (v) => (v.multiple ? [] : ''),
     width: 'w-64',
@@ -280,6 +305,9 @@ export default {
   },
   ACombobox: {
     component: ACombobox,
+    gallery: [
+      { cols: [state('기본'), state('선택됨', {}, { modelValue: '사과' }), state('비활성', { disabled: true }, { modelValue: '사과' })] }
+    ],
     model: '',
     fixed: { ariaLabel: '과일' },
     fixedCode: ':options="options" aria-label="과일"',
@@ -312,12 +340,28 @@ export default {
   },
   ASwitch: {
     component: ASwitch,
+    gallery: [
+      {
+        cols: [state('꺼짐', {}, { modelValue: false }), state('켜짐', {}, { modelValue: true })],
+        rows: [state('기본'), state('비활성', { disabled: true })]
+      }
+    ],
     slot: '자동 저장',
     model: true,
     controls: [{ prop: 'disabled', type: 'switch', default: false }]
   },
   ARadioGroup: {
     component: ARadioGroup,
+    gallery: [
+      {
+        cols: [
+          state('세로'),
+          state('가로', { orientation: 'horizontal' }),
+          state('일부 비활성', { partial: true }),
+          state('비활성', { disabled: true })
+        ]
+      }
+    ],
     model: 'basic',
     fixed: { ariaLabel: '요금제' },
     fixedCode: ':options="options" aria-label="요금제"',
@@ -330,6 +374,7 @@ export default {
   },
   AChoiceCard: {
     component: AChoiceCard,
+    gallery: [{ rows: [state('세로'), state('가로', { orientation: 'horizontal' }), state('비활성', { disabled: true })] }],
     model: 'basic',
     width: 'w-full max-w-md',
     fixed: { options: planCards, ariaLabel: '요금제' },
@@ -341,6 +386,7 @@ export default {
   },
   ASegmentedControl: {
     component: ASegmentedControl,
+    gallery: [{ cols: 'size', rows: [state('기본'), state('비활성', { disabled: true })] }],
     model: 'basic',
     fixed: { options: plans, ariaLabel: '요금제' },
     fixedCode: ':options="options" aria-label="요금제"',
@@ -351,6 +397,9 @@ export default {
   },
   AFilterChip: {
     component: AFilterChip,
+    gallery: [
+      { cols: [state('기본'), state('선택됨', { active: true }), state('개수 없음', { count: null }), state('비활성', { disabled: true })] }
+    ],
     controls: [
       { prop: 'label', type: 'text', default: '', initial: '의료' },
       { prop: 'count', type: 'number', min: 0, max: 2000, default: null, initial: 128 },
@@ -360,6 +409,7 @@ export default {
   },
   ASlider: {
     component: ASlider,
+    gallery: [{ cols: [state('기본'), state('값 표시', { showValue: true }), state('비활성', { disabled: true })] }],
     model: 40,
     width: 'w-64',
     fixed: { ariaLabel: '음량' },
@@ -372,6 +422,7 @@ export default {
   },
   AAlert: {
     component: AAlert,
+    gallery: [{ rows: 'variant' }],
     width: 'w-full max-w-md',
     slots: (v) =>
       v.action
@@ -396,6 +447,7 @@ export default {
   },
   AToast: {
     component: AToast,
+    gallery: [{ rows: 'variant' }],
     controls: [
       { prop: 'variant', type: 'select', options: ['default', 'info', 'success', 'warning', 'danger'], default: 'default' },
       { prop: 'title', type: 'text', default: '', initial: '업로드가 완료되었습니다' },
@@ -406,6 +458,10 @@ export default {
   },
   AAvatar: {
     component: AAvatar,
+    gallery: [
+      { title: '크기', cols: 'size', rows: [state('이니셜'), state('사진', { photo: '있음' })] },
+      { title: '색', cols: pick('tone', ['auto', ...TONES]) }
+    ],
     fixed: { alt: '사용자' },
     fixedCode: 'alt="사용자"',
     props: (v) => (v.photo === '있음' ? { src: avatarSample } : {}),
@@ -419,6 +475,16 @@ export default {
   },
   AProgress: {
     component: AProgress,
+    gallery: [
+      {
+        cols: [
+          state('0%', { value: 0 }),
+          state('60%', { value: 60 }),
+          state('100%', { value: 100 }),
+          state('진행 중', { indeterminate: true })
+        ]
+      }
+    ],
     width: 'w-64',
     fixed: { ariaLabel: '진행률' },
     fixedCode: 'aria-label="진행률"',
@@ -429,6 +495,7 @@ export default {
   },
   AEmptyState: {
     component: AEmptyState,
+    gallery: [{ rows: [state('md'), state('sm', { size: 'sm' }), state('버튼', { action: true })] }],
     width: 'w-full max-w-sm',
     props: (v) => (v.icons ? { icon: SearchX } : {}),
     propsCode: (v) => (v.icons ? [':icon="SearchX"'] : []),
@@ -445,6 +512,7 @@ export default {
   },
   ACard: {
     component: ACard,
+    gallery: [{ cols: 'elevation' }],
     slots: (v) => ({
       default: () => text('text-sm text-text-secondary', v.body),
       ...(v.header
@@ -484,6 +552,7 @@ export default {
   },
   ALabel: {
     component: ALabel,
+    gallery: [{ cols: [state('기본'), state('필수', { required: true }), state('비활성', { disabled: true })] }],
     slot: '이름',
     controls: [
       { prop: 'required', type: 'switch', default: false },
@@ -686,6 +755,7 @@ export default {
   },
   ADataTable: {
     component: ADataTable,
+    gallery: [{ rows: [...pick('density', ['compact', 'comfortable', 'spacious']), state('빈 상태', { empty: true })] }],
     model: 2,
     width: 'w-full max-w-md',
     fixed: {
@@ -746,6 +816,16 @@ export default {
   },
   AFormField: {
     component: AFormField,
+    gallery: [
+      {
+        cols: [
+          state('기본'),
+          state('오류', { error: '하나 이상 고르세요' }),
+          state('필수', { required: true }),
+          state('비활성', { disabled: true })
+        ]
+      }
+    ],
     width: 'w-80',
     slots: {
       default: ({ attrs, disabled }) =>
@@ -765,6 +845,7 @@ export default {
   },
   ABreadcrumb: {
     component: ABreadcrumb,
+    gallery: [{ rows: [state('전체'), state('줄임', { maxItems: 3 })] }],
     props: (v) => ({
       items: [
         { label: '홈', href: '#' },
@@ -783,6 +864,9 @@ export default {
   },
   ASkeleton: {
     component: ASkeleton,
+    gallery: [
+      { cols: [state('text'), state('rect', { variant: 'rect' }), state('circle', { variant: 'circle', width: '48px', height: '48px' })] }
+    ],
     width: 'w-80',
     controls: [
       { prop: 'variant', type: 'radio', options: ['text', 'rect', 'circle'], default: 'text' },
@@ -794,6 +878,7 @@ export default {
   },
   ASpinner: {
     component: ASpinner,
+    gallery: [{ cols: 'size' }],
     controls: [
       { prop: 'size', type: 'radio', options: ['sm', 'md', 'lg'], default: 'md' },
       { prop: 'showLabel', type: 'switch', default: false, initial: true },
@@ -802,6 +887,20 @@ export default {
   },
   ADatePicker: {
     component: ADatePicker,
+    gallery: [
+      {
+        title: '상태',
+        cols: [
+          state('기본'),
+          state('선택됨', {}, { modelValue: new Date(2026, 10, 16) }),
+          state('기간', { range: true }, { start: new Date(2026, 10, 9), end: new Date(2026, 10, 16) }),
+          state('오류', { error: '날짜를 고르세요' }),
+          state('필수', { required: true }),
+          state('비활성', { disabled: true })
+        ]
+      },
+      { title: '크기', cols: 'size' }
+    ],
     width: 'w-72',
     models: { modelValue: null, start: null, end: null },
     props: (v) => (v.limit ? { min: new Date(2026, 10, 8), max: new Date(2026, 10, 26) } : {}),
@@ -821,6 +920,9 @@ export default {
   },
   AFileUpload: {
     component: AFileUpload,
+    gallery: [
+      { rows: [state('기본'), state('오류', { error: '10MB 이하 파일만 올릴 수 있습니다' }), state('비활성', { disabled: true })] }
+    ],
     props: (v) => ({
       ...(v.type === '제한 없음' ? {} : { accept: v.type }),
       ...(v.size === '제한 없음' ? {} : { maxSize: v.size === '10MB' ? 10 * 1024 * 1024 : 1024 })
@@ -875,6 +977,10 @@ export default {
   },
   ANumberInput: {
     component: ANumberInput,
+    gallery: [
+      { title: '상태', cols: [state('기본'), state('오류', { error: '60 이하로 입력하세요' }), state('비활성', { disabled: true })] },
+      { title: '크기', cols: 'size' }
+    ],
     width: 'w-60',
     model: 20,
     controls: [
@@ -892,6 +998,18 @@ export default {
   },
   ATagInput: {
     component: ATagInput,
+    gallery: [
+      {
+        title: '상태',
+        cols: [
+          state('기본'),
+          state('비어 있음', {}, { modelValue: [] }),
+          state('오류', { error: '키워드는 5개까지 넣을 수 있습니다' }),
+          state('비활성', { disabled: true })
+        ]
+      },
+      { title: '크기', cols: 'size' }
+    ],
     width: 'w-80',
     model: ['대기질', '미세먼지'],
     controls: [
@@ -906,6 +1024,7 @@ export default {
   },
   ATreeView: {
     component: ATreeView,
+    gallery: [{ cols: [state('기본'), state('체크', { checkable: true })] }],
     width: 'w-72',
     models: { modelValue: 'air-2025', expanded: ['env', 'air'], checked: ['air-2024'] },
     slots: (v) =>
@@ -961,6 +1080,7 @@ export default {
   },
   AStepper: {
     component: AStepper,
+    gallery: [{ rows: [state('가로'), state('오류', { error: true }), state('세로', { orientation: 'vertical' })] }],
     width: 'w-full max-w-[560px]',
     models: { current: 1 },
     props: (v) => ({

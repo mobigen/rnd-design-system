@@ -3,50 +3,54 @@
 ## 전제
 
 - Vue 3.5 이상, Vite, Tailwind CSS v4(`@tailwindcss/vite`)를 쓰는 프로젝트
+- 설치하는 PC 와 CI 에서 [mobigen/rnd-design-system](https://github.com/mobigen/rnd-design-system) 저장소를 읽을 수 있어야 합니다. 저장소를 클론할 수 있으면 됩니다.
 
 ## 1. 설치
 
-패키지는 GitHub Packages(`mobigen` 조직)에 있습니다. GitHub Packages 는 비공개 패키지가 아니어도 설치할 때 인증이 필요하므로, 처음 한 번 레지스트리 주소와 토큰을 설정합니다.
-
-### 레지스트리 설정
-
-프로젝트 루트의 `.npmrc` 에 아래 두 줄을 넣습니다.
-
-```ini
-@mobigen:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${NPM_TOKEN}
-```
-
-토큰 값은 파일에 적지 않고 환경 변수 `NPM_TOKEN` 으로 넘깁니다. 그래서 이 `.npmrc` 는 저장소에 커밋해도 됩니다.
-
-| 실행 위치      | 토큰                                                                                                                                                                        |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 개발자 PC      | GitHub Personal access token (classic, `read:packages` 권한). `mobigen` 조직이 SSO 를 쓰면 토큰에 SSO 승인도 해야 합니다. 셸 설정 파일에 `export NPM_TOKEN=...` 으로 둡니다 |
-| GitHub Actions | 워크플로가 발급하는 `GITHUB_TOKEN` 을 씁니다. 아래 예시처럼 넘기고, 패키지 설정(Manage Actions access)에 과제 저장소를 추가해야 합니다                                      |
-
-```yaml
-permissions:
-  contents: read
-  packages: read
-steps:
-  - run: npm ci
-    env:
-      NPM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-```
-
-### 패키지 설치
+패키지는 npm 레지스트리가 아니라 GitHub 저장소의 버전 태그로 설치합니다. 토큰이나 `.npmrc` 설정은 필요 없습니다.
 
 ```bash
-npm install @mobigen/rnd-design-system
+npm install github:mobigen/rnd-design-system#v0.1.0
 ```
+
+`package.json` 에는 아래처럼 기록되고, 설치 위치와 import 경로는 일반 npm 패키지와 같습니다(`node_modules/@mobigen/rnd-design-system`).
+
+```json
+"dependencies": {
+  "@mobigen/rnd-design-system": "github:mobigen/rnd-design-system#v0.1.0"
+}
+```
+
+설치할 수 있는 버전은 저장소의 [태그 목록](https://github.com/mobigen/rnd-design-system/tags)에서 확인합니다.
+
+### CI 에서 설치할 때
+
+CI 도 저장소를 읽을 수 있어야 합니다. CI 에 GitHub 접근 권한이 없으면 `npm ci` 가 인증 오류로 멈춥니다. 권한을 주는 방법은 CI 마다 다르므로 과제 환경에 맞게 설정합니다.
 
 ### 버전 올리기
 
-변경 내용은 패키지에 들어 있는 `node_modules/@mobigen/rnd-design-system/CHANGELOG.md` 에서 확인합니다.
-1.0.0 전에는 0.x.0 버전에서 사용하는 쪽 코드를 고쳐야 할 수 있으므로, 올리기 전에 **호환성** 항목을 확인합니다.
+`package.json` 의 태그를 새 버전으로 바꿔 다시 설치합니다.
 
 ```bash
-npm install @mobigen/rnd-design-system@latest
+npm install github:mobigen/rnd-design-system#v0.2.0
+```
+
+변경 내용은 `node_modules/@mobigen/rnd-design-system/CHANGELOG.md` 에서 확인합니다.
+1.0.0 전에는 0.x.0 버전에서 사용하는 쪽 코드를 고쳐야 할 수 있으므로, 올리기 전에 **호환성** 항목을 확인합니다.
+
+### GitHub 에 접속할 수 없는 환경
+
+폐쇄망처럼 GitHub 에 접속할 수 없는 과제는 패키지 파일(`.tgz`)로 설치합니다. 접속할 수 있는 PC 에서 디자인 시스템 저장소를 해당 태그로 받은 뒤 `npm pack` 으로 파일을 만듭니다.
+
+```bash
+git clone --branch v0.1.0 --depth 1 https://github.com/mobigen/rnd-design-system.git
+cd rnd-design-system && npm pack
+```
+
+만든 `mobigen-rnd-design-system-0.1.0.tgz` 를 과제 저장소의 `vendor/` 에 넣고 설치합니다.
+
+```bash
+npm install ./vendor/mobigen-rnd-design-system-0.1.0.tgz
 ```
 
 ## 2. 스타일 불러오기

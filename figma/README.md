@@ -6,15 +6,15 @@
 
 ## 구성
 
-| 페이지         | 내용                                                                                            |
-| -------------- | ----------------------------------------------------------------------------------------------- |
-| Cover          | 표지                                                                                            |
-| Components     | 컴포넌트별 문서 프레임 36개. 폭 792px, 6열 격자, 알파벳 순. 프레임마다 제목·설명·코드 이름·견본 |
-| Typography     | 타이포 스케일 견본                                                                              |
-| Colors         | Primitive 토큰, Semantic 색상, 데이터 시각화 색상 견본                                          |
-| Spacing & Size | 간격, 컨트롤·행 높이, 라운드, 그림자 견본                                                       |
-| Primitives     | 컴포넌트 원본(메인 컴포넌트) 35종                                                               |
-| Icons          | 컴포넌트와 화면에서 자주 쓰는 Lucide 아이콘 40종 (`icon/*`)                                     |
+| 페이지         | 내용                                                                                                      |
+| -------------- | --------------------------------------------------------------------------------------------------------- |
+| Cover          | 표지                                                                                                      |
+| Components     | 컴포넌트별 문서 프레임 36개. 폭 792px, 6열 격자, 알파벳 순. 프레임마다 제목·설명·코드 이름·견본           |
+| Typography     | 타이포 스케일 견본                                                                                        |
+| Colors         | Primitive 토큰, Semantic 색상, 데이터 시각화 색상 견본                                                    |
+| Spacing & Size | 간격, 컨트롤·행 높이, 라운드, 그림자 견본                                                                 |
+| Primitives     | 컴포넌트 원본(메인 컴포넌트) 35종                                                                         |
+| Icons          | 컴포넌트와 화면에서 자주 쓰는 Lucide 아이콘 40종 (`icon/*`)과 아이콘 사용 규칙(크기, 선 두께, 색, 접근성) |
 
 Components 페이지의 견본은 모두 Primitives 페이지 원본의 인스턴스입니다. 모양을 바꿀 때는 Primitives 에서 수정합니다.
 
@@ -69,7 +69,7 @@ Primitives 페이지의 원본과 코드 대응입니다.
 | EmptyState       | Size(md, sm)                                                         | `AEmptyState`       |
 | FilterChip       | State(Default, Active, Disabled)                                     | `AFilterChip`       |
 | HoverCard        | 없음                                                                 | `AHoverCard`        |
-| Input            | State(Default, Focus, Error, Disabled)                               | `AInput`            |
+| Input            | State(Default, Focus, Error, Disabled), Clearable(불리언)            | `AInput`            |
 | Label            | State(Default, Disabled)                                             | `ALabel`            |
 | LineTabs         | 없음                                                                 | `ALineTabs`         |
 | Menubar          | 없음                                                                 | `AMenubar`          |

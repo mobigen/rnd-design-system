@@ -19,6 +19,10 @@
  * props      (values) => 옵션 값에서 계산해 넘기는 props
  * propsCode  (values) => props 를 코드에 표시할 때 쓰는 속성 문자열 배열
  * slotCode   문자열 또는 (values) => 문자열
+ * gallery    State 절 "전체 보기" 탭에 그릴 절 배열. 없으면 탭 없이 옵션만 보인다
+ *            [{ title, cols, rows, wrap, slotFrom }]
+ *            cols, rows: 옵션 이름이면 그 옵션 값을 모두 펼치고, 배열이면 [{ label, values, models }] 를 그대로 쓴다
+ *            wrap: 열을 표 대신 줄바꿈 목록으로 그린다. slotFrom: 그 옵션 값을 기본 슬롯 글자로 쓴다
  */
 import { h } from 'vue'
 import {
@@ -138,6 +142,10 @@ const navItems = [
 const text = (cls, content) => h('span', { class: cls }, content)
 
 const SIZES = ['sm', 'md', 'lg', 'xl']
+/* 전체 보기에서 한 옵션의 값 일부만 펼칠 때 */
+const pick = (prop, list) => list.map((o) => ({ label: String(o), values: { [prop]: o } }))
+/* 전체 보기의 상태 한 줄(또는 한 칸) */
+const state = (label, values = {}, models) => ({ label, values, models })
 const TONES = ['neutral', 'primary', 'blue', 'indigo', 'purple', 'pink', 'orange', 'yellow', 'lime', 'teal', 'brown']
 const fruits = ['사과', '바나나', '체리', '포도', '복숭아'].map((f) => ({
   value: f,
@@ -186,6 +194,15 @@ export default {
       if (v.icon === '오른쪽') return `  ${v.label}\n${icon}`
       return `  ${v.label}`
     },
+    gallery: [
+      { title: '종류와 크기', cols: 'variant', rows: 'size' },
+      { title: '상태', cols: 'variant', rows: [state('기본'), state('비활성', { disabled: true }), state('로딩', { loading: true })] },
+      {
+        title: '아이콘',
+        cols: 'variant',
+        rows: [state('왼쪽', { icon: '왼쪽' }), state('오른쪽', { icon: '오른쪽' }), state('아이콘만', { icon: '아이콘만' })]
+      }
+    ],
     controls: [
       { prop: 'label', label: '내용', type: 'text', virtual: true, default: '추가' },
       { prop: 'icon', label: '아이콘', type: 'radio', virtual: true, options: ['없음', '왼쪽', '오른쪽', '아이콘만'], default: '없음' },
@@ -198,6 +215,16 @@ export default {
   ABadge: {
     component: ABadge,
     slot: '배지',
+    gallery: [
+      {
+        title: '상태 색',
+        cols: pick('tone', ['default', 'success', 'danger', 'warning', 'info']),
+        rows: 'size',
+        wrap: true,
+        slotFrom: 'tone'
+      },
+      { title: '분류 색', cols: pick('tone', TONES), rows: 'size', wrap: true, slotFrom: 'tone' }
+    ],
     controls: [
       { prop: 'tone', type: 'select', options: ['default', 'success', 'danger', 'warning', 'info', ...TONES], default: 'default' },
       { prop: 'size', type: 'radio', options: ['sm', 'md'], default: 'md' }
@@ -209,6 +236,20 @@ export default {
     width: 'w-64',
     props: limitProps,
     propsCode: limitCode,
+    gallery: [
+      {
+        title: '상태',
+        rows: [
+          state('기본'),
+          state('입력됨', {}, { modelValue: '홍길동' }),
+          state('힌트', { hint: '2자 이상 입력하세요' }),
+          state('오류', { error: '이름을 입력하세요' }),
+          state('필수', { required: true }),
+          state('비활성', { disabled: true }, { modelValue: '홍길동' })
+        ]
+      },
+      { title: '크기', rows: 'size' }
+    ],
     controls: [
       { prop: 'size', type: 'radio', options: SIZES, default: 'xl' },
       { prop: 'search', type: 'switch', default: false },
@@ -255,6 +296,16 @@ export default {
     component: ACheckbox,
     slot: '알림 받기',
     model: true,
+    gallery: [
+      {
+        cols: [
+          state('선택 안 됨', {}, { modelValue: false }),
+          state('선택됨', {}, { modelValue: true }),
+          state('일부 선택', { indeterminate: true }, { modelValue: false })
+        ],
+        rows: [state('기본'), state('비활성', { disabled: true })]
+      }
+    ],
     controls: [
       { prop: 'indeterminate', type: 'switch', default: false },
       { prop: 'disabled', type: 'switch', default: false }

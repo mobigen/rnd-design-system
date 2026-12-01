@@ -1,6 +1,59 @@
 <template>
+  <div v-if="config && sections.length" class="mt-5 mb-3">
+    <ASegmentedControl v-model="tab" :options="TABS" aria-label="보기 방식" size="md" />
+  </div>
+  <div
+    v-if="config && tab === 'all' && sections.length"
+    class="playground-gallery my-5 flex flex-col gap-8 rounded-xl border border-border-default bg-bg-surface p-6"
+  >
+    <section v-for="(sec, si) in sections" :key="si" class="flex min-w-0 flex-col gap-3">
+      <h3 v-if="sec.title" class="m-0! text-sm! font-semibold text-text-primary">{{ sec.title }}</h3>
+      <div class="overflow-x-auto">
+        <table class="gallery-table m-0! w-auto! border-collapse">
+          <thead v-if="sec.cols.length > 1 && !sec.wrap">
+            <tr>
+              <th v-if="sec.rows.length > 1" />
+              <th
+                v-for="col in sec.cols"
+                :key="col.label"
+                class="pb-2 px-3 text-left text-2xs font-medium text-text-tertiary whitespace-nowrap"
+              >
+                {{ col.label }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in sec.rows" :key="row.label">
+              <th
+                v-if="sec.rows.length > 1"
+                class="pr-4 py-2 text-left align-middle text-2xs font-medium text-text-tertiary whitespace-nowrap"
+              >
+                {{ row.label }}
+              </th>
+              <template v-if="sec.wrap">
+                <td class="py-2">
+                  <div class="flex flex-wrap items-end gap-x-4 gap-y-3">
+                    <div v-for="col in sec.cols" :key="col.label" class="flex flex-col items-start gap-1.5">
+                      <GalleryCell :cell="cellOf(sec, row, col)" />
+                      <span v-if="!sec.slotFrom" class="text-2xs text-text-tertiary">{{ col.label }}</span>
+                    </div>
+                  </div>
+                </td>
+              </template>
+              <template v-else>
+                <td v-for="col in sec.cols" :key="col.label" class="px-3 py-2 align-middle">
+                  <div :class="config.width || ''"><GalleryCell :cell="cellOf(sec, row, col)" /></div>
+                </td>
+              </template>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
   <div
     v-if="config"
+    v-show="tab === 'options' || !sections.length"
     class="playground my-5 grid overflow-hidden rounded-xl border border-border-default bg-bg-surface text-base leading-normal md:grid-cols-[minmax(0,1fr)_264px]"
   >
     <div class="flex min-w-0 flex-col">
@@ -72,7 +125,7 @@
       </div>
     </div>
   </div>
-  <p v-else class="text-sm text-text-tertiary">"{{ name }}" 의 옵션 정의가 아직 없습니다.</p>
+  <p v-if="!config" class="text-sm text-text-tertiary">"{{ name }}" 의 옵션 정의가 아직 없습니다.</p>
 </template>
 
 <script setup>
@@ -80,13 +133,14 @@
  * 컴포넌트 문서의 State 절. 오른쪽 패널에서 props 를 바꾸면 왼쪽 미리보기와 아래 코드가 바로 바뀐다.
  * 옵션 패널도 디자인 시스템의 컴포넌트로 만든다. 컴포넌트별 옵션은 playground/configs.js 에 있다.
  */
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, h, reactive, ref, watch } from 'vue'
 import AButton from '../../../../components/AButton.vue'
 import AInput from '../../../../components/AInput.vue'
 import ASelect from '../../../../components/ASelect.vue'
 import ASwitch from '../../../../components/ASwitch.vue'
 import ARadioGroup from '../../../../components/ARadioGroup.vue'
 import ASlider from '../../../../components/ASlider.vue'
+import ASegmentedControl from '../../../../components/ASegmentedControl.vue'
 import configs from '../playground/configs.js'
 
 const props = defineProps({ name: { type: String, required: true } })
@@ -130,21 +184,63 @@ const slotFns = computed(() => {
   return (typeof s === 'function' ? s(values) : s) ?? {}
 })
 
-const bound = computed(() => {
+/* 옵션 값(values)과 v-model 값(models)으로 컴포넌트에 넘길 props 를 만든다. 전체 보기의 칸도 같은 방식으로 만든다 */
+function buildBound(vals, mods, context) {
   const out = { ...(config.value.fixed ?? {}) }
   for (const c of config.value.controls) {
-    if (!c.virtual && values[c.prop] !== null && values[c.prop] !== undefined) out[c.prop] = values[c.prop]
+    if (!c.virtual && vals[c.prop] !== null && vals[c.prop] !== undefined) out[c.prop] = vals[c.prop]
   }
-  Object.assign(out, config.value.props?.(values) ?? {})
-  for (const key of Object.keys(models)) {
-    out[key] = models[key]
-    out[`onUpdate:${key}`] = (v) => (models[key] = v)
+  Object.assign(out, config.value.props?.(vals) ?? {})
+  for (const key of Object.keys(mods)) {
+    out[key] = mods[key]
+    out[`onUpdate:${key}`] = (v) => (mods[key] = v)
   }
   for (const [event, handler] of Object.entries(config.value.on ?? {})) {
-    out[`on${event[0].toUpperCase()}${event.slice(1)}`] = (...args) => handler(ctx, ...args)
+    out[`on${event[0].toUpperCase()}${event.slice(1)}`] = (...args) => handler(context, ...args)
   }
   return out
-})
+}
+
+const bound = computed(() => buildBound(values, models, ctx))
+
+/* 전체 보기. config.gallery 는 절(section) 배열이다.
+   절: { title, cols, rows, wrap, slotFrom }
+   cols, rows 는 옵션 이름(예: 'variant')이면 그 옵션의 값을 모두 펼치고, 배열이면 [{ label, values, models }] 를 그대로 쓴다.
+   wrap 이면 열을 표 대신 줄바꿈 목록으로 그린다. slotFrom 이 있으면 그 옵션 값을 기본 슬롯 글자로 쓴다 */
+const TABS = [
+  { value: 'all', label: '전체 보기' },
+  { value: 'options', label: '옵션' }
+]
+const tab = ref('all')
+
+function axis(spec) {
+  if (!spec) return [{ label: '', values: {} }]
+  if (Array.isArray(spec)) return spec
+  const control = config.value.controls.find((c) => c.prop === spec)
+  return (control?.options ?? []).map((o) => ({ label: String(o), values: { [spec]: o } }))
+}
+
+const sections = computed(() => (config.value?.gallery ?? []).map((sec) => ({ ...sec, cols: axis(sec.cols), rows: axis(sec.rows) })))
+
+function cellOf(sec, row, col) {
+  const vals = { ...initial(), ...row.values, ...col.values }
+  const mods = reactive({ ...initialModels(), ...(row.models ?? {}), ...(col.models ?? {}) })
+  const text = sec.slotFrom ? String(vals[sec.slotFrom]) : config.value.slot
+  return { vals, mods, text }
+}
+
+/* 전체 보기의 칸 하나. 옵션 탭의 미리보기와 같은 규칙으로 그린다 */
+const GalleryCell = (p) => {
+  const { vals, mods, text } = p.cell
+  const context = { values: vals, models: mods }
+  const s = config.value.slots
+  const fns = (typeof s === 'function' ? s(vals) : s) ?? {}
+  const slots = {}
+  if (config.value.slot !== undefined) slots.default = () => text
+  for (const [name, fn] of Object.entries(fns)) slots[name] = (slotProps) => fn(slotProps, context)
+  return h(config.value.component, buildBound(vals, mods, context), slots)
+}
+GalleryCell.props = ['cell']
 
 const kebab = (s) => s.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase())
 

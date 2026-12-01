@@ -5,6 +5,7 @@ import FigmaLink from './components/FigmaLink.vue'
 import FoundationColors from './components/FoundationColors.vue'
 import FoundationTypography from './components/FoundationTypography.vue'
 import FoundationSpacing from './components/FoundationSpacing.vue'
+import FoundationIcons from './components/FoundationIcons.vue'
 import './style.css'
 
 /* 코드 블록의 복사 버튼. 자체 테마라 VitePress 기본 테마의 복사 처리가 없어 직접 연결한다.
@@ -53,5 +54,6 @@ export default {
     app.component('FoundationColors', FoundationColors)
     app.component('FoundationTypography', FoundationTypography)
     app.component('FoundationSpacing', FoundationSpacing)
+    app.component('FoundationIcons', FoundationIcons)
   }
 }

@@ -11,7 +11,7 @@ RND 디자인 시스템의 Vue 3 컴포넌트 48개에 대한 색인이다.
   ```
 
   설치 방법은 [Installation](../getting-started.md)을 참고한다.
-- 아이콘은 `@lucide/vue`를 쓴다. `icon` 값을 받는 컴포넌트(`AEmptyState`, `ADropdownMenu`, `AContextMenu`)에는 아이콘 컴포넌트를 그대로 넘긴다.
+- 아이콘은 `@lucide/vue`를 쓴다. `icon` 값을 받는 컴포넌트(`AEmptyState`, `ADropdownMenu`, `AContextMenu`)에는 아이콘 컴포넌트를 그대로 넘긴다. 크기, 선 두께, 색 규칙은 [Icons](../foundations/icons.md)를 참고한다.
 
 ## 컴포넌트 목록
 

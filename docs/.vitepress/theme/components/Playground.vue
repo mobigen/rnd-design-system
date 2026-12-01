@@ -4,50 +4,14 @@
   </div>
   <div
     v-if="config && tab === 'all' && sections.length"
-    class="playground-gallery my-5 flex flex-col gap-8 rounded-xl border border-border-default bg-bg-surface p-6"
+    class="playground-gallery my-5 flex flex-col gap-6 rounded-xl border border-border-default bg-bg-canvas p-8"
   >
-    <section v-for="(sec, si) in sections" :key="si" class="flex min-w-0 flex-col gap-3">
-      <h3 v-if="sec.title" class="m-0! text-sm! font-semibold text-text-primary">{{ sec.title }}</h3>
-      <div class="overflow-x-auto">
-        <table class="gallery-table m-0! w-auto! border-collapse">
-          <thead v-if="sec.cols.length > 1 && !sec.wrap">
-            <tr>
-              <th v-if="sec.rows.length > 1" />
-              <th
-                v-for="col in sec.cols"
-                :key="col.label"
-                class="pb-2 px-3 text-left text-2xs font-medium text-text-tertiary whitespace-nowrap"
-              >
-                {{ col.label }}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="row in sec.rows" :key="row.label">
-              <th
-                v-if="sec.rows.length > 1"
-                class="pr-4 py-2 text-left align-middle text-2xs font-medium text-text-tertiary whitespace-nowrap"
-              >
-                {{ row.label }}
-              </th>
-              <template v-if="sec.wrap">
-                <td class="py-2">
-                  <div class="flex flex-wrap items-end gap-x-4 gap-y-3">
-                    <div v-for="col in sec.cols" :key="col.label" class="flex flex-col items-start gap-1.5">
-                      <GalleryCell :cell="cellOf(sec, row, col)" />
-                      <span v-if="!sec.slotFrom" class="text-2xs text-text-tertiary">{{ col.label }}</span>
-                    </div>
-                  </div>
-                </td>
-              </template>
-              <template v-else>
-                <td v-for="col in sec.cols" :key="col.label" class="px-3 py-2 align-middle">
-                  <div :class="config.width || ''"><GalleryCell :cell="cellOf(sec, row, col)" /></div>
-                </td>
-              </template>
-            </tr>
-          </tbody>
-        </table>
+    <section v-for="(sec, si) in sections" :key="si" class="flex min-w-0 flex-col gap-4">
+      <span v-if="sec.title" class="text-xs font-medium text-text-tertiary">{{ sec.title }}</span>
+      <div v-for="row in sec.rows" :key="row.label" class="flex flex-wrap items-start gap-x-4 gap-y-3">
+        <div v-for="col in sec.cols" :key="col.label" :class="config.width || ''" :title="labelOf(row, col)">
+          <GalleryCell :cell="cellOf(sec, row, col)" />
+        </div>
       </div>
     </section>
   </div>
@@ -204,9 +168,10 @@ function buildBound(vals, mods, context) {
 const bound = computed(() => buildBound(values, models, ctx))
 
 /* 전체 보기. config.gallery 는 절(section) 배열이다.
-   절: { title, cols, rows, wrap, slotFrom }
+   절: { title, cols, rows, slotFrom }
    cols, rows 는 옵션 이름(예: 'variant')이면 그 옵션의 값을 모두 펼치고, 배열이면 [{ label, values, models }] 를 그대로 쓴다.
-   wrap 이면 열을 표 대신 줄바꿈 목록으로 그린다. slotFrom 이 있으면 그 옵션 값을 기본 슬롯 글자로 쓴다 */
+   rows 하나가 한 줄이 되고, 줄 안에 cols 를 나란히 놓는다. 이름표 없이 모양만 보여 주고 이름은 마우스를 올리면 보인다.
+   slotFrom 이 있으면 그 옵션 값을 기본 슬롯 글자로 쓴다 */
 const TABS = [
   { value: 'all', label: '전체 보기' },
   { value: 'options', label: '옵션' }
@@ -228,6 +193,9 @@ function cellOf(sec, row, col) {
   const text = sec.slotFrom ? String(vals[sec.slotFrom]) : config.value.slot
   return { vals, mods, text }
 }
+
+/* 마우스를 올렸을 때 보이는 이름. 예: "secondary · 비활성" */
+const labelOf = (row, col) => [col.label, row.label].filter(Boolean).join(' · ')
 
 /* 전체 보기의 칸 하나. 옵션 탭의 미리보기와 같은 규칙으로 그린다 */
 const GalleryCell = (p) => {

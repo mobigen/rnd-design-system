@@ -20,9 +20,9 @@
  * propsCode  (values) => props 를 코드에 표시할 때 쓰는 속성 문자열 배열
  * slotCode   문자열 또는 (values) => 문자열
  * gallery    State 절 "전체 보기" 탭에 그릴 절 배열. 없으면 탭 없이 옵션만 보인다
- *            [{ title, cols, rows, wrap, slotFrom }]
+ *            [{ title, cols, rows, slotFrom }]  rows 하나가 한 줄이 되고 줄 안에 cols 를 나란히 놓는다
  *            cols, rows: 옵션 이름이면 그 옵션 값을 모두 펼치고, 배열이면 [{ label, values, models }] 를 그대로 쓴다
- *            wrap: 열을 표 대신 줄바꿈 목록으로 그린다. slotFrom: 그 옵션 값을 기본 슬롯 글자로 쓴다
+ *            slotFrom: 그 옵션 값을 기본 슬롯 글자로 쓴다
  */
 import { h } from 'vue'
 import {
@@ -220,10 +220,9 @@ export default {
         title: '상태 색',
         cols: pick('tone', ['default', 'success', 'danger', 'warning', 'info']),
         rows: 'size',
-        wrap: true,
         slotFrom: 'tone'
       },
-      { title: '분류 색', cols: pick('tone', TONES), rows: 'size', wrap: true, slotFrom: 'tone' }
+      { title: '분류 색', cols: pick('tone', TONES), rows: 'size', slotFrom: 'tone' }
     ],
     controls: [
       { prop: 'tone', type: 'select', options: ['default', 'success', 'danger', 'warning', 'info', ...TONES], default: 'default' },
@@ -239,7 +238,7 @@ export default {
     gallery: [
       {
         title: '상태',
-        rows: [
+        cols: [
           state('기본'),
           state('입력됨', {}, { modelValue: '홍길동' }),
           state('힌트', { hint: '2자 이상 입력하세요' }),
@@ -248,7 +247,7 @@ export default {
           state('비활성', { disabled: true }, { modelValue: '홍길동' })
         ]
       },
-      { title: '크기', rows: 'size' }
+      { title: '크기', cols: 'size' }
     ],
     controls: [
       { prop: 'size', type: 'radio', options: SIZES, default: 'xl' },

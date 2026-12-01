@@ -212,6 +212,7 @@ export default {
     controls: [
       { prop: 'size', type: 'radio', options: SIZES, default: 'xl' },
       { prop: 'search', type: 'switch', default: false },
+      { prop: 'clearable', type: 'switch', default: false },
       ...field,
       LIMIT
     ]

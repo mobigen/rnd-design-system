@@ -17,7 +17,7 @@ const keyword = ref('')
 </script>
 
 <template>
-  <AInput v-model="keyword" search label="Search" placeholder="검색어를 입력하세요" />
+  <AInput v-model="keyword" search clearable label="Search" placeholder="검색어를 입력하세요" />
   <AInput label="Default" placeholder="Email" />
   <AInput label="Disabled" placeholder="Email" disabled />
   <AInput label="Error" model-value="not-an-email" error="유효한 이메일을 입력해주세요." />
@@ -38,6 +38,8 @@ const keyword = ref('')
 | `error` | String |
 | `hint` | String |
 | `search` | true, false |
+| `clearable` | true, false |
+| `clearLabel` | String |
 | `required` | true, false |
 | `type` | String |
 | `size` | sm, md, lg, xl |
@@ -49,6 +51,7 @@ const keyword = ref('')
 | 이벤트 | 전달 값 |
 | --- | --- |
 | `update:modelValue` | String |
+| `clear` | 없음 |
 
 ## Methods
 
@@ -62,4 +65,6 @@ const keyword = ref('')
 
 ## Notes
 
+- `clearable`을 주면 값이 있을 때 오른쪽에 지우기 버튼이 생긴다. 누르면 값을 비우고 `clear` 이벤트를 보낸 뒤 입력에 포커스를 돌려준다. 비활성 상태에서는 보이지 않는다.
+- 지우기 버튼의 접근성 이름은 기본 "입력 지우기"이고 `clearLabel`로 바꾼다.
 - `modelValue`가 `String`만 허용한다. `type="number"`로 써도 값은 문자열로 전달된다.

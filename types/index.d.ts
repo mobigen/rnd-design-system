@@ -752,6 +752,10 @@ export interface AInputProps {
   /** 오류가 없을 때 입력 아래에 보이는 도움말 */
   hint?: string
   search?: boolean
+  /** 참이면 값이 있을 때 오른쪽에 지우기 버튼이 생긴다 */
+  clearable?: boolean
+  /** 지우기 버튼의 접근성 이름 */
+  clearLabel?: string
   /** 참이면 라벨 뒤에 별표를 붙이고 입력 요소에 required 를 건다 */
   required?: boolean
   type?: string
@@ -761,6 +765,7 @@ export interface AInputProps {
 
 export interface AInputEmits {
   'update:modelValue': (value: string) => void
+  clear: () => void
 }
 
 export interface AInputSlots {

@@ -1,6 +1,7 @@
 {
   "name": "@mobigen/rnd-design-system",
   "version": "0.1.0",
+  "private": true,
   "description": "RND 디자인 시스템. 디자인 토큰, Tailwind v4 테마, Vue 3 컴포넌트",
   "repository": {
     "type": "git",
@@ -41,7 +42,6 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "release:check": "npm run format:check:code && npm run check:tokens && npm run check:types && npm pack --dry-run",
-    "prepublishOnly": "npm run check:tokens",
     "format:check:code": "prettier --check \"**/*.{js,mjs,vue,css}\""
   },
   "peerDependencies": {
@@ -65,8 +65,5 @@
   },
   "engines": {
     "node": ">=18"
-  },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
   }
 }

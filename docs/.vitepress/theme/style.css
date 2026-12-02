@@ -29,7 +29,7 @@ body {
   margin-top: 0;
 }
 /* 본문 글 스타일은 예시 미리보기(.demo, .playground) 안으로 새지 않게 한다 — 예시 속 컴포넌트의 목록·링크·표가 본문 모양을 따라가면 안 된다 */
-@scope (.doc) to (.demo, .playground) {
+@scope (.doc) to (.demo, .playground, .playground-gallery) {
   h1 {
     font-size: 36px;
     line-height: 1.2;

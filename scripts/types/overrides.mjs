@@ -60,6 +60,7 @@ export const OVERRIDES = {
     }
   },
   AHoverCard: { slots: { trigger: '{ open: boolean }' } },
+  AInput: { emits: { clear: '() => void' } },
   ALineTabs: { props: { tabs: 'RndTabItem[]' } },
   AMenubar: { props: { items: 'RndTabItem[]' } },
   ANavigationMenu: {

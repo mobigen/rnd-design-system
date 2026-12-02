@@ -19,7 +19,8 @@
         class="w-full rounded-md border text-text-primary bg-bg-surface box-border outline-none disabled:bg-bg-disabled disabled:text-text-disabled disabled:cursor-not-allowed"
         :class="[
           sizeClass,
-          search ? 'pl-8.5 pr-2.5' : 'px-2.5',
+          search ? 'pl-8.5' : 'pl-2.5',
+          showClear ? 'pr-9' : 'pr-2.5',
           error
             ? 'border-status-danger-text ring-2! ring-status-danger-bg'
             : 'border-border-default focus:border-focus-ring! focus:ring-2! focus:ring-focus-ring-subtle'
@@ -35,6 +36,15 @@
         :required="required || undefined"
         @input="$emit('update:modelValue', $event.target.value)"
       />
+      <button
+        v-if="showClear"
+        type="button"
+        :aria-label="clearLabel"
+        class="absolute right-1.5 inline-flex items-center justify-center w-6 h-6 p-0 border-none rounded-sm bg-transparent text-icon-muted cursor-pointer hover:bg-bg-surface-hover hover:text-text-primary focus-visible:outline-2 focus-visible:outline-focus-ring"
+        @click="clear"
+      >
+        <X aria-hidden="true" :size="14" :stroke-width="2" />
+      </button>
     </div>
     <span v-if="error" :id="errorId" class="text-xs text-status-danger-text">{{ error }}</span>
     <span v-else-if="hint" :id="hintId" class="text-xs text-text-tertiary">{{ hint }}</span>
@@ -43,7 +53,7 @@
 
 <script setup>
 import { ref, computed, useAttrs, useId } from 'vue'
-import { Search } from '@lucide/vue'
+import { Search, X } from '@lucide/vue'
 
 /* name·autocomplete·maxlength 같은 속성이 루트 div 가 아니라 실제 input 에 붙도록 직접 나눠서 건넨다 */
 defineOptions({ inheritAttrs: false })
@@ -61,6 +71,10 @@ const props = defineProps({
   /* 오류가 없을 때 입력 아래에 보이는 도움말 */
   hint: { type: String, default: '' },
   search: { type: Boolean, default: false },
+  /* 참이면 값이 있을 때 오른쪽에 지우기 버튼이 생긴다 */
+  clearable: { type: Boolean, default: false },
+  /* 지우기 버튼의 접근성 이름 */
+  clearLabel: { type: String, default: '입력 지우기' },
   /* 참이면 라벨 뒤에 별표를 붙이고 입력 요소에 required 를 건다 */
   required: { type: Boolean, default: false },
   type: { type: String, default: 'text' },
@@ -72,7 +86,7 @@ const props = defineProps({
   }
 })
 
-defineEmits(['update:modelValue'])
+const emit = defineEmits(['update:modelValue', 'clear'])
 
 const SIZE_CLASS = {
   sm: 'h-control-sm text-sm',
@@ -101,6 +115,16 @@ function describedBy() {
 }
 
 const inputEl = ref(null)
+
+const showClear = computed(() => props.clearable && !!props.modelValue && !props.disabled)
+
+/* 값을 비우고 입력으로 포커스를 돌려 바로 다시 입력할 수 있게 한다 */
+function clear() {
+  emit('update:modelValue', '')
+  emit('clear')
+  inputEl.value?.focus()
+}
+
 defineExpose({
   focus: () => inputEl.value?.focus(),
   blur: () => inputEl.value?.blur(),

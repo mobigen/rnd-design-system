@@ -16,6 +16,9 @@
 ### 변경
 
 - `ABreadcrumb`: 링크 항목에 마우스를 올리면 밑줄을 표시한다.
+- 기본 자간 토큰 `font-letter-spacing`(-0.1px)을 추가하고 페이지 전체에 적용한다. 코드 글자(`code`, `pre` 등)는 제외한다.
+- 데이터 시각화 범주 색 8개(`color-viz-1`~`8`)를 채도가 높은 색으로 바꾼다. 5번은 rose 에서 pink 로, 8번은 cyan 에서 sky 로 바뀐다.
+- **호환성** Primitive 색 `color-info-*`의 이름을 색상명에 맞춰 `color-cyan-*`으로 바꾼다. 값은 같고, 역할 토큰 `color-status-info-*`는 그대로다. `--color-info-*`를 직접 쓴 곳은 `--color-cyan-*`으로 고친다.
 
 ## [0.1.0] - 2026-11-30
 

@@ -16,7 +16,7 @@ const px = (v) => parseFloat(v)
 const FILL = ['FRAME_FILL', 'SHAPE_FILL']
 // colors
 for (const [t, tok] of Object.entries(load('colors').tokens)) {
-  const prim = t.match(/^color-(slate|primary|green|amber|red|info|blue|indigo|purple|pink|orange|yellow|lime|teal|brown)-(\d+)$/)
+  const prim = t.match(/^color-([a-z]+)-(\d+)$/) // 색상명-단계. 역할 토큰은 이름에 하이픈이 더 있어 걸리지 않는다
   if (prim) {
     rows.push({ t, c: 'Primitives', n: `${prim[1]}/${prim[2]}`, y: 'C', v: tok.value, s: [] })
     continue
@@ -50,6 +50,10 @@ const typo = load('typography').tokens
 for (const [t, tok] of Object.entries(typo)) {
   if (t === 'font-family-sans') {
     rows.push({ t, c: 'Typography', n: 'font/family-sans', y: 'S', v: 'Pretendard', s: ['FONT_FAMILY'] })
+    continue
+  }
+  if (t === 'font-letter-spacing') {
+    rows.push({ t, c: 'Typography', n: 'font/letter-spacing', y: 'F', v: px(tok.value), s: ['LETTER_SPACING'] })
     continue
   }
   const m = t.match(/^text-([a-z0-9]+)-(size|line|weight)$/)
@@ -165,7 +169,8 @@ const SC = [
   'FONT_SIZE',
   'FONT_WEIGHT',
   'LINE_HEIGHT',
-  'FONT_FAMILY'
+  'FONT_FAMILY',
+  'LETTER_SPACING'
 ]
 // 다크 테마 — Color 컬렉션은 Light / Dark 두 모드. 다크에서 재정의하지 않는 토큰은 라이트 값을 그대로 쓴다.
 const dark = {}

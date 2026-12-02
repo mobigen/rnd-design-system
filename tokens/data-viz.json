@@ -2,44 +2,44 @@
   "selector": ":root, [data-theme]",
   "tokens": {
     "color-viz-1": {
-      "value": "#0d7dd4",
+      "value": "#1d6bf3",
       "group": "Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided)",
       "comment": "blue"
     },
     "color-viz-2": {
-      "value": "#8c5ad3",
+      "value": "#8b3ff0",
       "group": "Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided)",
       "comment": "violet"
     },
     "color-viz-3": {
-      "value": "#31983d",
+      "value": "#10a144",
       "group": "Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided)",
       "comment": "green"
     },
     "color-viz-4": {
-      "value": "#d78d00",
+      "value": "#d99400",
       "group": "Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided)",
       "comment": "amber"
     },
     "color-viz-5": {
-      "value": "#d44567",
+      "value": "#e6337f",
       "group": "Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided)",
-      "comment": "rose"
+      "comment": "pink"
     },
     "color-viz-6": {
-      "value": "#00919b",
+      "value": "#00a39e",
       "group": "Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided)",
       "comment": "teal"
     },
     "color-viz-7": {
-      "value": "#de6907",
+      "value": "#f4511e",
       "group": "Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided)",
       "comment": "orange"
     },
     "color-viz-8": {
-      "value": "#009ed8",
+      "value": "#0095e0",
       "group": "Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided)",
-      "comment": "cyan"
+      "comment": "sky"
     },
     "color-viz-axis": {
       "value": "{color-text-tertiary}",

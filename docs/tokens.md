@@ -2,7 +2,7 @@
 
 > 자동 생성 문서입니다. 직접 수정하지 말고 `tokens/*.json` 을 고친 뒤 `npm run build:tokens` 를 실행하세요.
 
-전체 273개. CSS 에서는 `var(--이름)` 으로 사용합니다.
+전체 274개. CSS 에서는 `var(--이름)` 으로 사용합니다.
 
 ## colors
 
@@ -49,11 +49,11 @@
 | `--color-red-600` | `#cc272e` |  | Primitive / Semantic state colors, 4 steps each |
 | `--color-red-700` | `#a50d1c` |  | Primitive / Semantic state colors, 4 steps each |
 | `--color-red-900` | `#5c0a12` |  | Primitive / Semantic state colors, 4 steps each · 다크 테마의 상태 배경용 |
-| `--color-info-50` | `#e4f5fb` |  | Primitive / Semantic state colors, 4 steps each |
-| `--color-info-100` | `#bae7f5` |  | Primitive / Semantic state colors, 4 steps each |
-| `--color-info-600` | `#0089ab` |  | Primitive / Semantic state colors, 4 steps each |
-| `--color-info-700` | `#006a88` |  | Primitive / Semantic state colors, 4 steps each |
-| `--color-info-900` | `#003c4d` |  | Primitive / Semantic state colors, 4 steps each · 다크 테마의 상태 배경용 |
+| `--color-cyan-50` | `#e4f5fb` |  | Primitive / Semantic state colors, 4 steps each |
+| `--color-cyan-100` | `#bae7f5` |  | Primitive / Semantic state colors, 4 steps each |
+| `--color-cyan-600` | `#0089ab` |  | Primitive / Semantic state colors, 4 steps each |
+| `--color-cyan-700` | `#006a88` |  | Primitive / Semantic state colors, 4 steps each |
+| `--color-cyan-900` | `#003c4d` |  | Primitive / Semantic state colors, 4 steps each · 다크 테마의 상태 배경용 |
 | `--color-blue-50` | `#e7f2fe` |  | Primitive / Badge hues, 4 steps each |
 | `--color-blue-100` | `#c8e1fe` |  | Primitive / Badge hues, 4 steps each |
 | `--color-blue-700` | `#015093` |  | Primitive / Badge hues, 4 steps each |
@@ -139,12 +139,12 @@
 | `--color-status-warning-text` | → `color-amber-700` | `#a45f00` | Semantic / status |
 | `--color-status-danger-bg` | → `color-red-50` | `#ffedeb` | Semantic / status |
 | `--color-status-danger-text` | → `color-red-700` | `#a50d1c` | Semantic / status |
-| `--color-status-info-bg` | → `color-info-50` | `#e4f5fb` | Semantic / status |
-| `--color-status-info-text` | → `color-info-700` | `#006a88` | Semantic / status |
+| `--color-status-info-bg` | → `color-cyan-50` | `#e4f5fb` | Semantic / status |
+| `--color-status-info-text` | → `color-cyan-700` | `#006a88` | Semantic / status |
 | `--color-status-success-border` | → `color-green-100` | `#c9edc9` | Semantic / status |
 | `--color-status-warning-border` | → `color-amber-100` | `#ffdfb1` | Semantic / status |
 | `--color-status-danger-border` | → `color-red-100` | `#fed2cd` | Semantic / status |
-| `--color-status-info-border` | → `color-info-100` | `#bae7f5` | Semantic / status |
+| `--color-status-info-border` | → `color-cyan-100` | `#bae7f5` | Semantic / status |
 | `--color-tone-neutral-bg` | → `color-slate-100` | `#eceff2` | Semantic / tone (배지 등 분류용 색) |
 | `--color-tone-neutral-text` | → `color-slate-700` | `#43484e` | Semantic / tone (배지 등 분류용 색) |
 | `--color-tone-primary-bg` | → `color-primary-50` | `#e9f4ff` | Semantic / tone (배지 등 분류용 색) |
@@ -206,15 +206,15 @@
 | `--color-status-warning-text` | → `color-amber-100` | `#ffdfb1` |
 | `--color-status-danger-bg` | → `color-red-900` | `#5c0a12` |
 | `--color-status-danger-text` | → `color-red-100` | `#fed2cd` |
-| `--color-status-info-bg` | → `color-info-900` | `#003c4d` |
-| `--color-status-info-text` | → `color-info-100` | `#bae7f5` |
+| `--color-status-info-bg` | → `color-cyan-900` | `#003c4d` |
+| `--color-status-info-text` | → `color-cyan-100` | `#bae7f5` |
 | `--color-bg-inverse` | → `color-slate-700` | `#43484e` |
 | `--color-bg-inverse-strong` | → `color-slate-800` | `#292e34` |
 | `--color-border-inverse` | → `color-slate-600` | `#5f646a` |
 | `--color-status-success-border` | → `color-green-700` | `#186a23` |
 | `--color-status-warning-border` | → `color-amber-700` | `#a45f00` |
 | `--color-status-danger-border` | → `color-red-700` | `#a50d1c` |
-| `--color-status-info-border` | → `color-info-700` | `#006a88` |
+| `--color-status-info-border` | → `color-cyan-700` | `#006a88` |
 | `--color-bg-surface-hover-strong` | → `color-slate-700` | `#43484e` |
 | `--color-bg-control-off` | → `color-slate-600` | `#5f646a` |
 | `--color-action-danger` | → `color-red-600` | `#cc272e` |
@@ -244,11 +244,12 @@
 
 ## typography
 
-원본: `tokens/typography.json` · 28개
+원본: `tokens/typography.json` · 29개
 
 | 토큰 | 값 | 실제 값 | 비고 |
 |---|---|---|---|
 | `--font-family-sans` | `'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif` |  |  |
+| `--font-letter-spacing` | `-0.1px` |  |  |
 | `--text-2xs-size` | `11px` |  |  |
 | `--text-2xs-line` | `1.4` |  |  |
 | `--text-2xs-weight` | `400` |  |  |
@@ -411,14 +412,14 @@
 
 | 토큰 | 값 | 실제 값 | 비고 |
 |---|---|---|---|
-| `--color-viz-1` | `#0d7dd4` |  | Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided) · blue |
-| `--color-viz-2` | `#8c5ad3` |  | Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided) · violet |
-| `--color-viz-3` | `#31983d` |  | Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided) · green |
-| `--color-viz-4` | `#d78d00` |  | Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided) · amber |
-| `--color-viz-5` | `#d44567` |  | Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided) · rose |
-| `--color-viz-6` | `#00919b` |  | Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided) · teal |
-| `--color-viz-7` | `#de6907` |  | Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided) · orange |
-| `--color-viz-8` | `#009ed8` |  | Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided) · cyan |
+| `--color-viz-1` | `#1d6bf3` |  | Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided) · blue |
+| `--color-viz-2` | `#8b3ff0` |  | Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided) · violet |
+| `--color-viz-3` | `#10a144` |  | Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided) · green |
+| `--color-viz-4` | `#d99400` |  | Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided) · amber |
+| `--color-viz-5` | `#e6337f` |  | Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided) · pink |
+| `--color-viz-6` | `#00a39e` |  | Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided) · teal |
+| `--color-viz-7` | `#f4511e` |  | Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided) · orange |
+| `--color-viz-8` | `#0095e0` |  | Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided) · sky |
 | `--color-viz-axis` | → `color-text-tertiary` | `#7c8186` | Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided) |
 | `--color-viz-gridline` | → `color-border-default` | `#dbdee2` | Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided) |
 | `--color-viz-null` | → `color-border-strong` | `#c1c4c9` | Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided) |

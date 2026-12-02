@@ -45,11 +45,11 @@
   --color-red-600: #cc272e;
   --color-red-700: #a50d1c;
   --color-red-900: #5c0a12; /* 다크 테마의 상태 배경용 */
-  --color-info-50: #e4f5fb;
-  --color-info-100: #bae7f5;
-  --color-info-600: #0089ab;
-  --color-info-700: #006a88;
-  --color-info-900: #003c4d; /* 다크 테마의 상태 배경용 */
+  --color-cyan-50: #e4f5fb;
+  --color-cyan-100: #bae7f5;
+  --color-cyan-600: #0089ab;
+  --color-cyan-700: #006a88;
+  --color-cyan-900: #003c4d; /* 다크 테마의 상태 배경용 */
 
   /* Primitive / Badge hues, 4 steps each */
   --color-blue-50: #e7f2fe;
@@ -153,12 +153,12 @@
   --color-status-warning-text: var(--color-amber-700);
   --color-status-danger-bg: var(--color-red-50);
   --color-status-danger-text: var(--color-red-700);
-  --color-status-info-bg: var(--color-info-50);
-  --color-status-info-text: var(--color-info-700);
+  --color-status-info-bg: var(--color-cyan-50);
+  --color-status-info-text: var(--color-cyan-700);
   --color-status-success-border: var(--color-green-100);
   --color-status-warning-border: var(--color-amber-100);
   --color-status-danger-border: var(--color-red-100);
-  --color-status-info-border: var(--color-info-100);
+  --color-status-info-border: var(--color-cyan-100);
 
   /* Semantic / tone (배지 등 분류용 색) */
   --color-tone-neutral-bg: var(--color-slate-100);
@@ -219,15 +219,15 @@
   --color-status-warning-text: var(--color-amber-100);
   --color-status-danger-bg: var(--color-red-900);
   --color-status-danger-text: var(--color-red-100);
-  --color-status-info-bg: var(--color-info-900);
-  --color-status-info-text: var(--color-info-100);
+  --color-status-info-bg: var(--color-cyan-900);
+  --color-status-info-text: var(--color-cyan-100);
   --color-bg-inverse: var(--color-slate-700);
   --color-bg-inverse-strong: var(--color-slate-800);
   --color-border-inverse: var(--color-slate-600);
   --color-status-success-border: var(--color-green-700);
   --color-status-warning-border: var(--color-amber-700);
   --color-status-danger-border: var(--color-red-700);
-  --color-status-info-border: var(--color-info-700);
+  --color-status-info-border: var(--color-cyan-700);
   --color-bg-surface-hover-strong: var(--color-slate-700);
   --color-bg-control-off: var(--color-slate-600);
   --color-action-danger: var(--color-red-600);
@@ -258,6 +258,7 @@
 /* ===== typography ===== */
 :root {
   --font-family-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-letter-spacing: -0.1px;
   --text-2xs-size: 11px;
   --text-2xs-line: 1.4;
   --text-2xs-weight: 400;
@@ -380,14 +381,14 @@
 /* ===== data-viz ===== */
 :root, [data-theme] {
   /* Categorical / approximated within spec chroma range 0.14–0.22 (exact source values not provided) */
-  --color-viz-1: #0d7dd4; /* blue */
-  --color-viz-2: #8c5ad3; /* violet */
-  --color-viz-3: #31983d; /* green */
-  --color-viz-4: #d78d00; /* amber */
-  --color-viz-5: #d44567; /* rose */
-  --color-viz-6: #00919b; /* teal */
-  --color-viz-7: #de6907; /* orange */
-  --color-viz-8: #009ed8; /* cyan */
+  --color-viz-1: #1d6bf3; /* blue */
+  --color-viz-2: #8b3ff0; /* violet */
+  --color-viz-3: #10a144; /* green */
+  --color-viz-4: #d99400; /* amber */
+  --color-viz-5: #e6337f; /* pink */
+  --color-viz-6: #00a39e; /* teal */
+  --color-viz-7: #f4511e; /* orange */
+  --color-viz-8: #0095e0; /* sky */
   --color-viz-axis: var(--color-text-tertiary);
   --color-viz-gridline: var(--color-border-default);
   --color-viz-null: var(--color-border-strong);

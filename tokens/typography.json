@@ -3,6 +3,9 @@
     "font-family-sans": {
       "value": "'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif"
     },
+    "font-letter-spacing": {
+      "value": "-0.1px"
+    },
     "text-2xs-size": {
       "value": "11px"
     },

@@ -160,23 +160,23 @@
       "group": "Primitive / Semantic state colors, 4 steps each",
       "comment": "다크 테마의 상태 배경용"
     },
-    "color-info-50": {
+    "color-cyan-50": {
       "value": "#e4f5fb",
       "group": "Primitive / Semantic state colors, 4 steps each"
     },
-    "color-info-100": {
+    "color-cyan-100": {
       "value": "#bae7f5",
       "group": "Primitive / Semantic state colors, 4 steps each"
     },
-    "color-info-600": {
+    "color-cyan-600": {
       "value": "#0089ab",
       "group": "Primitive / Semantic state colors, 4 steps each"
     },
-    "color-info-700": {
+    "color-cyan-700": {
       "value": "#006a88",
       "group": "Primitive / Semantic state colors, 4 steps each"
     },
-    "color-info-900": {
+    "color-cyan-900": {
       "value": "#003c4d",
       "group": "Primitive / Semantic state colors, 4 steps each",
       "comment": "다크 테마의 상태 배경용"
@@ -533,11 +533,11 @@
       "group": "Semantic / status"
     },
     "color-status-info-bg": {
-      "value": "{color-info-50}",
+      "value": "{color-cyan-50}",
       "group": "Semantic / status"
     },
     "color-status-info-text": {
-      "value": "{color-info-700}",
+      "value": "{color-cyan-700}",
       "group": "Semantic / status"
     },
     "color-status-success-border": {
@@ -553,7 +553,7 @@
       "group": "Semantic / status"
     },
     "color-status-info-border": {
-      "value": "{color-info-100}",
+      "value": "{color-cyan-100}",
       "group": "Semantic / status"
     },
     "color-tone-neutral-bg": {
@@ -753,10 +753,10 @@
           "value": "{color-red-100}"
         },
         "color-status-info-bg": {
-          "value": "{color-info-900}"
+          "value": "{color-cyan-900}"
         },
         "color-status-info-text": {
-          "value": "{color-info-100}"
+          "value": "{color-cyan-100}"
         },
         "color-bg-inverse": {
           "value": "{color-slate-700}"
@@ -777,7 +777,7 @@
           "value": "{color-red-700}"
         },
         "color-status-info-border": {
-          "value": "{color-info-700}"
+          "value": "{color-cyan-700}"
         },
         "color-bg-surface-hover-strong": {
           "value": "{color-slate-700}"

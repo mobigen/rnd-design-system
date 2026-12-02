@@ -19,7 +19,7 @@
         <a
           v-else-if="entry.item.href"
           :href="entry.item.href"
-          class="truncate rounded-sm text-text-tertiary no-underline transition-colors duration-(--duration-fast) ease-standard hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus-ring"
+          class="truncate rounded-sm text-text-tertiary no-underline underline-offset-2 transition-colors duration-(--duration-fast) ease-standard hover:text-text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus-ring"
           @click="$emit('select', entry.item, $event)"
           >{{ entry.item.label }}</a
         >

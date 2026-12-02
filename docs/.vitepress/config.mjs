@@ -58,6 +58,7 @@ export default defineConfig({
           { text: 'Colors', link: '/foundations/colors' },
           { text: 'Typography', link: '/foundations/typography' },
           { text: 'Spacing & Sizing', link: '/foundations/spacing' },
+          { text: 'Icons', link: '/foundations/icons' },
           { text: 'Token Guide', link: '/tokens-guide' },
           { text: 'Token Reference', link: '/tokens' }
         ]

@@ -10,14 +10,14 @@
 패키지는 npm 레지스트리가 아니라 GitHub 저장소의 버전 태그로 설치합니다. 토큰이나 `.npmrc` 설정은 필요 없습니다.
 
 ```bash
-npm install github:mobigen/rnd-design-system#v0.1.0
+npm install github:mobigen/rnd-design-system#v0.2.0
 ```
 
 `package.json` 에는 아래처럼 기록되고, 설치 위치와 import 경로는 일반 npm 패키지와 같습니다(`node_modules/@mobigen/rnd-design-system`).
 
 ```json
 "dependencies": {
-  "@mobigen/rnd-design-system": "github:mobigen/rnd-design-system#v0.1.0"
+  "@mobigen/rnd-design-system": "github:mobigen/rnd-design-system#v0.2.0"
 }
 ```
 
@@ -32,7 +32,7 @@ CI 도 저장소를 읽을 수 있어야 합니다. CI 에 GitHub 접근 권한�
 `package.json` 의 태그를 새 버전으로 바꿔 다시 설치합니다.
 
 ```bash
-npm install github:mobigen/rnd-design-system#v0.2.0
+npm install github:mobigen/rnd-design-system#v0.3.0
 ```
 
 변경 내용은 `node_modules/@mobigen/rnd-design-system/CHANGELOG.md` 에서 확인합니다.
@@ -43,14 +43,14 @@ npm install github:mobigen/rnd-design-system#v0.2.0
 폐쇄망처럼 GitHub 에 접속할 수 없는 과제는 패키지 파일(`.tgz`)로 설치합니다. 접속할 수 있는 PC 에서 디자인 시스템 저장소를 해당 태그로 받은 뒤 `npm pack` 으로 파일을 만듭니다.
 
 ```bash
-git clone --branch v0.1.0 --depth 1 https://github.com/mobigen/rnd-design-system.git
+git clone --branch v0.2.0 --depth 1 https://github.com/mobigen/rnd-design-system.git
 cd rnd-design-system && npm pack
 ```
 
-만든 `mobigen-rnd-design-system-0.1.0.tgz` 를 과제 저장소의 `vendor/` 에 넣고 설치합니다.
+만든 `mobigen-rnd-design-system-0.2.0.tgz` 를 과제 저장소의 `vendor/` 에 넣고 설치합니다.
 
 ```bash
-npm install ./vendor/mobigen-rnd-design-system-0.1.0.tgz
+npm install ./vendor/mobigen-rnd-design-system-0.2.0.tgz
 ```
 
 ## 2. 스타일 불러오기

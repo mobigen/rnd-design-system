@@ -9,6 +9,8 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-02
+
 ### 추가
 
 - `AInput`: `clearable` prop. 값이 있을 때 지우기 버튼을 보여 주고, 누르면 값을 비운 뒤 `clear` 이벤트를 보낸다. 버튼 이름은 `clearLabel`로 바꾼다.

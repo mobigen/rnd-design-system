@@ -4,7 +4,7 @@ title: Overview
 hero:
   title: RND Design System
   text: 국책 과제 화면의 공통 기준이 되는 디자인 토큰, 스타일, 컴포넌트입니다. 코드와 Figma 가 같은 토큰에서 나옵니다.
-  version: 0.1.0
+  version: 0.2.0
 sections:
   - title: 가이드와 도구
     cards:

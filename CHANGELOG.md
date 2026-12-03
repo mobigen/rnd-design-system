@@ -25,7 +25,7 @@
 - `ATreeView`: 지연 로딩. 노드의 `hasChildren`, `loading` 과 `expand` 이벤트로 펼칠 때 하위 항목을 불러온다.
 - `ATagInput`: `maxReachedLabel`. 최대 개수에 닿으면 입력칸을 읽기 전용으로 바꾸고 알린다.
 - `AFileUpload`: `ariaLabel`, `requiredLabel`. 여러 파일을 받을 때 같은 이름의 파일은 `reject`(사유 `duplicate`)로 거절한다.
-- 문서 사이트를 GitHub Pages(https://mobigen.github.io/rnd-design-system/)에 올리는 워크플로 `.github/workflows/docs.yml`. 하위 경로는 빌드할 때 `DOCS_BASE` 로 준다.
+- 문서 사이트를 https://rnd-design-system.pages.dev/ (Cloudflare Pages)에 공개한다. GitHub Pages 용 워크플로 `.github/workflows/docs.yml` 도 두며, 하위 경로는 빌드할 때 `DOCS_BASE` 로 준다.
 
 ### 변경
 

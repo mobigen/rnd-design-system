@@ -59,8 +59,9 @@
 - 상단의 해·달 버튼으로 라이트·다크 테마를 전환합니다. 선택은 브라우저에 저장되고, 저장값이 없으면 시스템 설정을 따릅니다.
 - 검색은 빌드 때 만드는 로컬 색인으로 브라우저 안에서 동작합니다(서버 불필요). 상단 검색 버튼, `⌘K` / `Ctrl+K`, `/` 로 엽니다.
 - 색상·타이포·간격 페이지는 `tokens/*.json` 을 직접 읽어 그리므로 토큰을 고치면 함께 바뀝니다.
-- 공개 주소는 https://mobigen.github.io/rnd-design-system/ 입니다. `main` 에 push 하면 `.github/workflows/docs.yml` 이 빌드해서 GitHub Pages 에 올립니다.
-- 하위 경로로 빌드할 때는 `DOCS_BASE=/rnd-design-system/ npm run docs:build` 처럼 `DOCS_BASE` 를 줍니다. 주지 않으면 루트(`/`) 기준으로 빌드합니다.
+- 공개 주소는 https://rnd-design-system.pages.dev/ 입니다. Cloudflare Pages 의 `rnd-design-system` 프로젝트에 올립니다.
+- 지금은 직접 올립니다. `npm run docs:build` 로 만든 `docs/.vitepress/dist` 의 내용을 zip 으로 묶어 Cloudflare 대시보드의 Workers & Pages > `rnd-design-system` > Create deployment 에 올립니다. Cloudflare GitHub 앱이 저장소에 설치되면 `main` push 마다 자동 배포로 바꿀 예정입니다(확인 필요).
+- 하위 경로로 빌드할 때는 `DOCS_BASE=/rnd-design-system/ npm run docs:build` 처럼 `DOCS_BASE` 를 줍니다. 주지 않으면 루트(`/`) 기준으로 빌드합니다. `.github/workflows/docs.yml` 은 GitHub Pages 용이며, 조직 요금제에서 Actions 를 쓸 수 없어 지금은 실행되지 않습니다.
 
 ## TypeScript 선언
 

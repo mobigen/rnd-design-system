@@ -28,7 +28,7 @@
             "
             @click="select(item)"
           >
-            <component :is="item.icon" v-if="item.icon" aria-hidden="true" class="shrink-0" :size="13" :stroke-width="2.5" />
+            <component :is="item.icon" v-if="item.icon" aria-hidden="true" class="shrink-0" :size="16" :stroke-width="2" />
             {{ item.label }}
             <span v-if="item.kbd" class="ml-auto text-xs text-text-tertiary">{{ item.kbd }}</span>
           </button>

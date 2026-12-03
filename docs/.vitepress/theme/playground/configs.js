@@ -315,7 +315,7 @@ export default {
     props: (v) => ({ options: v.many ? cities : fruits }),
     controls: [
       { prop: 'many', label: '옵션 40개', type: 'switch', virtual: true, default: false },
-      { prop: 'placeholder', type: 'text', default: 'Select...', initial: '선택하세요' },
+      { prop: 'placeholder', type: 'text', default: '선택하세요' },
       { prop: 'width', type: 'select', options: ['160px', '200px', '280px'], default: '200px' },
       { prop: 'disabled', type: 'switch', default: false }
     ]
@@ -470,7 +470,7 @@ export default {
     controls: [
       { prop: 'photo', label: '사진', type: 'radio', virtual: true, options: ['없음', '있음'], default: '없음' },
       { prop: 'initials', type: 'text', default: '', initial: '김지' },
-      { prop: 'size', type: 'radio', options: ['sm', 'md', 'lg'], default: 'lg' },
+      { prop: 'size', type: 'radio', options: ['sm', 'md', 'lg', 'xl', '2xl'], default: 'lg' },
       { prop: 'tone', type: 'select', options: ['auto', ...TONES], default: 'auto' }
     ]
   },
@@ -484,13 +484,15 @@ export default {
           state('100%', { value: 100 }),
           state('진행 중', { indeterminate: true })
         ]
-      }
+      },
+      { title: '색', cols: pick('tone', ['primary', 'success', 'warning', 'danger', 'info']), rows: [state('60%', { value: 60 })] }
     ],
     width: 'w-64',
     fixed: { ariaLabel: '진행률' },
     fixedCode: 'aria-label="진행률"',
     controls: [
       { prop: 'value', type: 'number', min: 0, max: 100, default: 0, initial: 60 },
+      { prop: 'tone', type: 'radio', options: ['primary', 'success', 'warning', 'danger', 'info'], default: 'primary' },
       { prop: 'indeterminate', type: 'switch', default: false }
     ]
   },
@@ -646,13 +648,26 @@ export default {
           }
         : {},
     slotCode: (v) => (v.body ? '  <ul>\n    <li>문서 128개</li>\n    <li>공유 링크 12개</li>\n  </ul>' : ''),
+    note: 'closeOnConfirm 을 끄고 확인을 누르면 2초 동안 처리 중(loading)으로 표시한 뒤 닫힙니다.',
+    /* closeOnConfirm 이 false 일 때 호출부가 할 일(처리 중 표시, 끝나면 닫기)을 흉내 낸다 */
+    on: {
+      confirm: ({ values, models }) => {
+        if (values.closeOnConfirm) return
+        values.loading = true
+        setTimeout(() => {
+          values.loading = false
+          models.modelValue = false
+        }, 2000)
+      }
+    },
     controls: [
       { prop: 'body', label: '본문 슬롯', type: 'switch', virtual: true, default: false },
-      { prop: 'title', type: 'text', default: 'Are you absolutely sure?', initial: '정말 삭제할까요?' },
-      { prop: 'description', type: 'text', default: 'This action cannot be undone.', initial: '삭제한 항목은 되돌릴 수 없습니다.' },
-      { prop: 'cancelText', type: 'text', default: 'Cancel', initial: '취소' },
-      { prop: 'confirmText', type: 'text', default: 'Continue', initial: '삭제' },
-      { prop: 'confirmVariant', type: 'radio', options: ['primary', 'danger'], default: 'primary', initial: 'danger' }
+      { prop: 'title', type: 'text', default: '정말 진행할까요?', initial: '정말 삭제할까요?' },
+      { prop: 'description', type: 'text', default: '이 작업은 되돌릴 수 없습니다.', initial: '삭제한 항목은 되돌릴 수 없습니다.' },
+      { prop: 'cancelText', type: 'text', default: '취소' },
+      { prop: 'confirmText', type: 'text', default: '계속', initial: '삭제' },
+      { prop: 'confirmVariant', type: 'radio', options: ['primary', 'danger'], default: 'primary', initial: 'danger' },
+      { prop: 'closeOnConfirm', type: 'switch', default: true }
     ]
   },
   ADropdownMenu: {
@@ -663,6 +678,7 @@ export default {
       ICONS,
       { prop: 'label', type: 'text', default: '', initial: '메뉴 열기' },
       { prop: 'heading', type: 'text', default: '', initial: '내 계정' },
+      { prop: 'size', type: 'radio', options: ['sm', 'md', 'lg', 'xl'], default: 'xl' },
       { prop: 'align', type: 'radio', options: ['start', 'end'], default: 'start' },
       { prop: 'width', type: 'select', options: ['180px', '240px', '300px'], default: '240px' },
       { prop: 'disabled', type: 'switch', default: false }
@@ -694,7 +710,7 @@ export default {
     controls: [
       ICONS,
       { prop: 'maxHeight', type: 'select', options: ['120px', '200px', '320px'], default: '320px' },
-      { prop: 'placeholder', type: 'text', default: 'Type a command or search...', initial: '명령을 입력하거나 검색하세요' },
+      { prop: 'placeholder', type: 'text', default: '명령이나 검색어를 입력하세요' },
       { prop: 'groupLabel', type: 'text', default: '', initial: '추천' },
       { prop: 'limit', type: 'number', min: 0, max: 5, default: 0 },
       { prop: 'width', type: 'select', options: ['280px', '340px', '400px'], default: '340px' }
@@ -750,14 +766,16 @@ export default {
     fixedCode: ':per-page-text="(n) => `${n}개씩 보기`" :page-text="(p, c) => `${c}쪽 중 ${p}쪽`"',
     controls: [
       { prop: 'total', type: 'number', min: 0, max: 500, default: undefined, initial: 95 },
-      { prop: 'prevLabel', type: 'text', default: 'Previous', initial: '이전' },
-      { prop: 'nextLabel', type: 'text', default: 'Next', initial: '다음' }
+      { prop: 'prevLabel', type: 'text', default: '이전' },
+      { prop: 'nextLabel', type: 'text', default: '다음' }
     ]
   },
   ADataTable: {
     component: ADataTable,
     gallery: [{ rows: [...pick('density', ['compact', 'comfortable', 'spacious']), state('빈 상태', { empty: true })] }],
     model: 2,
+    /* multiple 이면 v-model 이 id 배열이라 옵션을 바꿀 때 값 형태를 맞춘다 */
+    modelFor: (v) => (v.multiple ? [2] : 2),
     width: 'w-full max-w-md',
     fixed: {
       columns: [
@@ -776,6 +794,7 @@ export default {
       { prop: 'empty', label: '빈 상태', type: 'switch', virtual: true, default: false },
       { prop: 'density', type: 'radio', options: ['compact', 'comfortable', 'spacious'], default: 'comfortable' },
       { prop: 'selectable', type: 'switch', default: true },
+      { prop: 'multiple', type: 'switch', default: false },
       { prop: 'deselectable', type: 'switch', default: false }
     ]
   },
@@ -1041,7 +1060,7 @@ export default {
                     class:
                       'inline-flex items-center justify-center w-6 h-6 p-0 border-none rounded-sm bg-transparent text-icon-default cursor-pointer hover:bg-bg-surface-hover focus-visible:outline-2 focus-visible:outline-focus-ring'
                   },
-                  h(icon, { size: 14, 'stroke-width': 2, 'aria-hidden': 'true' })
+                  h(icon, { size: 16, 'stroke-width': 2, 'aria-hidden': 'true' })
                 )
               )
           }

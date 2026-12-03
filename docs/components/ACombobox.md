@@ -17,7 +17,7 @@ const value = ref('')
 </script>
 
 <template>
-  <ACombobox v-model="value" placeholder="Select a framework.." :options="['Apple', 'Banana']" />
+  <ACombobox v-model="value" placeholder="과일을 선택하세요" :options="['Apple', 'Banana']" />
 </template>
 ```
 

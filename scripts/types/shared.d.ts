@@ -96,6 +96,8 @@ export interface RndTableColumn {
   /** grid 트랙 값 ('120px', '2fr') */
   width?: string
   align?: 'left' | 'right' | 'center'
+  /** true 면 긴 글을 말줄임하지 않고 여러 줄로 줄바꿈한다 */
+  wrap?: boolean
 }
 
 /** Data Table 행. id 는 선택 상태를 구분하는 키다 */
@@ -116,6 +118,10 @@ export interface RndTreeNode {
   id: RndValue
   label: string
   children?: RndTreeNode[]
+  /** 참이면 children 이 비어 있어도 펼침 화살표를 보인다. 펼칠 때 하위 항목을 불러오는 노드에 쓴다 */
+  hasChildren?: boolean
+  /** 참이면 펼침 화살표 자리에 스피너를 보인다 */
+  loading?: boolean
   icon?: Component
   count?: number | string
   disabled?: boolean
@@ -125,5 +131,5 @@ export interface RndTreeNode {
 /** File Upload 에서 받지 않은 파일과 이유 */
 export interface RndRejectedFile {
   file: File
-  reason: 'type' | 'size' | 'count'
+  reason: 'type' | 'size' | 'count' | 'duplicate'
 }

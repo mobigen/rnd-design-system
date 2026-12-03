@@ -2,11 +2,11 @@
 
 > 자동 생성 문서입니다. 직접 수정하지 말고 `tokens/*.json` 을 고친 뒤 `npm run build:tokens` 를 실행하세요.
 
-전체 274개. CSS 에서는 `var(--이름)` 으로 사용합니다.
+전체 278개. CSS 에서는 `var(--이름)` 으로 사용합니다.
 
 ## colors
 
-원본: `tokens/colors.json` · 157개
+원본: `tokens/colors.json` · 161개
 
 | 토큰 | 값 | 실제 값 | 비고 |
 |---|---|---|---|
@@ -145,6 +145,10 @@
 | `--color-status-warning-border` | → `color-amber-100` | `#ffdfb1` | Semantic / status |
 | `--color-status-danger-border` | → `color-red-100` | `#fed2cd` | Semantic / status |
 | `--color-status-info-border` | → `color-cyan-100` | `#bae7f5` | Semantic / status |
+| `--color-status-success-solid` | → `color-green-600` | `#308639` | Semantic / status · 진행 막대, 상태 점, 차트처럼 면을 채우는 상태 색. 글자색(-text)은 채움용으로 쓰지 않는다 |
+| `--color-status-warning-solid` | → `color-amber-600` | `#da950b` | Semantic / status · 진행 막대, 상태 점, 차트처럼 면을 채우는 상태 색. 글자색(-text)은 채움용으로 쓰지 않는다 |
+| `--color-status-danger-solid` | → `color-red-600` | `#cc272e` | Semantic / status · 진행 막대, 상태 점, 차트처럼 면을 채우는 상태 색. 글자색(-text)은 채움용으로 쓰지 않는다 |
+| `--color-status-info-solid` | → `color-cyan-600` | `#0089ab` | Semantic / status · 진행 막대, 상태 점, 차트처럼 면을 채우는 상태 색. 글자색(-text)은 채움용으로 쓰지 않는다 |
 | `--color-tone-neutral-bg` | → `color-slate-100` | `#eceff2` | Semantic / tone (배지 등 분류용 색) |
 | `--color-tone-neutral-text` | → `color-slate-700` | `#43484e` | Semantic / tone (배지 등 분류용 색) |
 | `--color-tone-primary-bg` | → `color-primary-50` | `#e9f4ff` | Semantic / tone (배지 등 분류용 색) |

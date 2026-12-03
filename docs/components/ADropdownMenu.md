@@ -39,6 +39,8 @@ function onSelect(item) {
 | `heading` | String |
 | `sections` | `Array` (`{ label, kbd, disabled, icon }[][]`) (필수) |
 | `disabled` | true, false |
+| `size` | sm, md, lg, xl (기본 xl) |
+| `ariaLabel` | String |
 | `width` | String |
 | `align` | start, end |
 
@@ -53,3 +55,9 @@ function onSelect(item) {
 | 슬롯 | 전달 값 |
 | --- | --- |
 | `trigger` | 없음 |
+
+## Notes
+
+- `size` 는 트리거 높이, 좌우 여백, 글자 크기를 같은 값의 AButton `size` 와 맞춘다. 툴바에서 AButton 과 나란히 놓을 때 같은 값을 준다.
+- `ariaLabel` 은 트리거 버튼의 접근성 이름이다. `trigger` 슬롯에 글자 없이 아이콘만 넣을 때 준다.
+- 아이콘만 넣어도 트리거는 좌우 여백이 있는 버튼 모양이다. 정사각형 아이콘 버튼 모양은 지원하지 않는다.

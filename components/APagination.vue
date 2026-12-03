@@ -50,12 +50,12 @@ const props = defineProps({
   perPage: { type: Number, default: 10 },
   perPageOptions: { type: Array, default: () => [10, 20, 50] },
   /* 페이지당 개수 선택 상자의 접근성 이름 */
-  perPageLabel: { type: String, default: 'Rows per page' },
-  prevLabel: { type: String, default: 'Previous' },
-  nextLabel: { type: String, default: 'Next' },
-  /* 문구를 만드는 함수 — 다른 언어로 바꿀 때 넘긴다 */
-  perPageText: { type: Function, default: (n) => `${n} per page` },
-  pageText: { type: Function, default: (page, pageCount) => `Page ${page} of ${pageCount}` }
+  perPageLabel: { type: String, default: '페이지당 개수' },
+  prevLabel: { type: String, default: '이전' },
+  nextLabel: { type: String, default: '다음' },
+  /* 문구를 만드는 함수. 다른 언어로 바꿀 때 넘긴다 */
+  perPageText: { type: Function, default: (n) => `${n}개씩 보기` },
+  pageText: { type: Function, default: (page, pageCount) => `${pageCount}쪽 중 ${page}쪽` }
 })
 
 const emit = defineEmits(['update:page', 'update:perPage'])

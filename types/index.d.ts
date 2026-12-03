@@ -98,6 +98,8 @@ export interface RndTableColumn {
   /** grid 트랙 값 ('120px', '2fr') */
   width?: string
   align?: 'left' | 'right' | 'center'
+  /** true 면 긴 글을 말줄임하지 않고 여러 줄로 줄바꿈한다 */
+  wrap?: boolean
 }
 
 /** Data Table 행. id 는 선택 상태를 구분하는 키다 */
@@ -118,6 +120,10 @@ export interface RndTreeNode {
   id: RndValue
   label: string
   children?: RndTreeNode[]
+  /** 참이면 children 이 비어 있어도 펼침 화살표를 보인다. 펼칠 때 하위 항목을 불러오는 노드에 쓴다 */
+  hasChildren?: boolean
+  /** 참이면 펼침 화살표 자리에 스피너를 보인다 */
+  loading?: boolean
   icon?: Component
   count?: number | string
   disabled?: boolean
@@ -127,7 +133,7 @@ export interface RndTreeNode {
 /** File Upload 에서 받지 않은 파일과 이유 */
 export interface RndRejectedFile {
   file: File
-  reason: 'type' | 'size' | 'count'
+  reason: 'type' | 'size' | 'count' | 'duplicate'
 }
 
 export interface AAccordionProps {
@@ -188,6 +194,10 @@ export interface AAlertDialogProps {
   width?: string
   /** 확인 버튼의 AButton variant. 삭제처럼 위험한 동작에는 danger */
   confirmVariant?: 'primary' | 'danger'
+  /** 참이면 확인 버튼이 처리 중 모양이 되고 취소 버튼과 Escape 닫기를 막는다. 처리가 끝날 때까지 창을 열어 두려는 것 */
+  loading?: boolean
+  /** false 면 확인 시 confirm 만 보내고 닫지 않는다. 비동기 처리가 끝난 뒤 호출부가 v-model 을 false 로 바꿔 닫는다 */
+  closeOnConfirm?: boolean
 }
 
 export interface AAlertDialogEmits {
@@ -212,8 +222,8 @@ export interface AAvatarProps {
   initials?: string
   /** 이니셜 배경색. auto 는 이름(initials, 없으면 alt)에서 색을 정해 같은 사람은 늘 같은 색이 된다 */
   tone?: 'auto' | 'neutral' | 'primary' | 'blue' | 'indigo' | 'purple' | 'pink' | 'orange' | 'yellow' | 'lime' | 'teal' | 'brown'
-  /** 기본 lg 는 size prop 이 없던 때의 크기(40px)와 같다 */
-  size?: 'sm' | 'md' | 'lg'
+  /** sm 28 · md 32 · lg 40 · xl 56 · 2xl 80px. xl 이상은 프로필 화면처럼 사람을 크게 보여 줄 때 쓴다 */
+  size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl'
 }
 
 export interface AAvatarEmits {
@@ -306,6 +316,8 @@ export interface ACalendarProps {
   /** 이전·다음 달 버튼의 접근성 이름 */
   prevLabel?: string
   nextLabel?: string
+  /** 월·요일 이름과 날짜 읽기에 쓸 BCP 47 언어 코드(예: 'ko', 'en-US'). 비우면 html lang, 그것도 없으면 'ko' 를 쓴다 */
+  locale?: string
 }
 
 export interface ACalendarEmits {
@@ -486,17 +498,24 @@ export declare const AContextMenu: RndComponent<AContextMenuProps, AContextMenuE
 export interface ADataTableProps {
   columns: RndTableColumn[]
   rows: RndTableRow[]
-  modelValue?: string | number | null
+  /** 선택된 행의 id. multiple 이면 id 배열이다 */
+  modelValue?: string | number | (string | number)[] | null
+  /** 켜면 여러 행을 고른다. 맨 앞에 체크박스 열이 생기고 v-model 은 id 배열이 된다. selectable 이 false 면 무시한다 */
+  multiple?: boolean
+  /** 헤더의 전체 선택 체크박스 접근성 이름 */
+  selectAllLabel?: string
+  /** 행 체크박스 접근성 이름. 함수면 행을 받아 문구를 돌려준다 */
+  rowSelectLabel?: string | ((row: RndTableRow) => string)
   density?: 'compact' | 'comfortable' | 'spacious'
   /** false 면 읽기 전용 표 — 행이 클릭·포커스 대상이 아니다 */
   selectable?: boolean
-  /** 선택된 행을 다시 누르면 선택을 푼다(null 을 내보낸다) */
+  /** 선택된 행을 다시 누르면 선택을 푼다(null 을 내보낸다). multiple 에서는 늘 토글이라 쓰이지 않는다 */
   deselectable?: boolean
   emptyText?: string
 }
 
 export interface ADataTableEmits {
-  'update:modelValue': (value: string | number | null) => void
+  'update:modelValue': (value: string | number | (string | number)[] | null) => void
 }
 
 export interface ADataTableSlots {
@@ -532,6 +551,8 @@ export interface ADatePickerProps {
   clearLabel?: string
   /** 날짜를 글자로 바꾸는 함수. 기본은 2026-11-27 형식 */
   format?: (date: Date) => string | null
+  /** 달력의 월·요일 이름에 쓸 언어 코드. ACalendar 의 locale 로 그대로 넘긴다 */
+  locale?: string
   size?: 'sm' | 'md' | 'lg' | 'xl'
 }
 
@@ -588,6 +609,10 @@ export interface ADropdownMenuProps {
   disabled?: boolean
   /** 메뉴 너비(CSS 값) */
   width?: string
+  /** 트리거 크기. AButton 의 size 와 같은 값이며 기본 xl 은 size prop 이 없던 때의 모양과 같다 */
+  size?: 'sm' | 'md' | 'lg' | 'xl'
+  /** 트리거 버튼의 접근성 이름. 트리거에 글자 없이 아이콘만 넣을 때 쓴다 */
+  ariaLabel?: string
   /** 메뉴를 트리거의 어느 쪽 끝에 맞출지 */
   align?: 'start' | 'end'
 }
@@ -641,6 +666,8 @@ export interface AFileUploadProps {
   /** 파일 이름별 오류 메시지 */
   errors?: Record<string, string>
   label?: string
+  /** 화면에 label 을 보이지 않을 때 파일 선택 버튼 이름 앞에 붙일 접근성 이름 */
+  ariaLabel?: string
   name?: string
   /** 영역 안에 보이는 안내 (허용 형식, 크기 등) */
   description?: string
@@ -652,6 +679,8 @@ export interface AFileUploadProps {
   browseText?: string
   removeLabel?: string
   uploadingLabel?: string
+  /** required 일 때 보조기기에 읽히는 필수 표시 글 */
+  requiredLabel?: string
 }
 
 export interface AFileUploadEmits {
@@ -673,7 +702,7 @@ export interface AFilterChipProps {
   count?: number | null
   active?: boolean
   disabled?: boolean
-  /** true 면 다중 선택군(단일 그룹 안 상호배타)을 나타내는 role="radio" */
+  /** true 면 한 묶음에서 하나만 고르는 칩으로 보고 role="radio" 와 aria-checked 를 쓴다. 다른 칩을 끄는 일과 radiogroup 으로 감싸는 일은 호출부가 한다 */
   radio?: boolean
 }
 
@@ -803,6 +832,8 @@ export interface ALineTabsProps {
   tabs: RndTabItem[]
   /** 선택된 탭의 value. value 가 없는 탭은 label 을 쓴다 */
   modelValue?: string | null
+  /** 탭 목록의 접근성 이름. 화면에 탭 목록 제목이 따로 없을 때 준다 */
+  ariaLabel?: string
 }
 
 export interface ALineTabsEmits {
@@ -810,6 +841,7 @@ export interface ALineTabsEmits {
 }
 
 export interface ALineTabsSlots {
+  default?: (props: { value: string | null }) => any
 }
 
 export interface ALineTabsExposed {
@@ -821,6 +853,8 @@ export interface AMenubarProps {
   items: RndTabItem[]
   /** 활성 항목의 value. value 가 없는 항목은 label 을 쓴다 */
   modelValue?: string | null
+  /** 메뉴 막대의 접근성 이름. 화면 낭독기가 무엇을 고르는 묶음인지 읽는다 */
+  ariaLabel?: string
 }
 
 export interface AMenubarEmits {
@@ -906,7 +940,7 @@ export interface APaginationProps {
   perPageLabel?: string
   prevLabel?: string
   nextLabel?: string
-  /** 문구를 만드는 함수 — 다른 언어로 바꿀 때 넘긴다 */
+  /** 문구를 만드는 함수. 다른 언어로 바꿀 때 넘긴다 */
   perPageText?: (perPage: number) => string
   pageText?: (page: number, pageCount: number) => string
 }
@@ -958,6 +992,8 @@ export interface AProgressProps {
   ariaLabel?: string
   /** 진행률을 알 수 없는 상태. 참이면 value 를 무시한다 */
   indeterminate?: boolean
+  /** 막대 색. 용량 경고처럼 상태를 알릴 때 success, warning, danger, info 를 쓴다 */
+  tone?: 'primary' | 'success' | 'warning' | 'danger' | 'info'
 }
 
 export interface AProgressEmits {
@@ -1139,7 +1175,7 @@ export interface ASliderProps {
   ariaLabel?: string
   /** 참이면 오른쪽에 현재 값을 숫자로 보여준다 */
   showValue?: boolean
-  /** 표시할 문자열을 만드는 함수(단위·자릿수 등). showValue 일 때만 쓰인다 */
+  /** 표시할 문자열을 만드는 함수(단위·자릿수 등). showValue 일 때만 쓰이며, 같은 글을 보조기기에도 읽어 준다 */
   formatValue?: (value: number) => string
 }
 
@@ -1225,7 +1261,7 @@ export declare const ASwitch: RndComponent<ASwitchProps, ASwitchEmits, ASwitchSl
 
 export interface ATagInputProps {
   modelValue?: string[]
-  /** 0 이면 제한하지 않는다. 다 차면 입력칸이 비활성으로 바뀐다 */
+  /** 0 이면 제한하지 않는다. 다 차면 입력칸이 읽기 전용으로 바뀐다 */
   maxTags?: number
   /** 입력하면 태그로 끊는 글자. Enter 는 항상 끊는다 */
   separators?: string[]
@@ -1240,6 +1276,8 @@ export interface ATagInputProps {
   required?: boolean
   disabled?: boolean
   removeLabel?: string
+  /** maxTags 만큼 차서 더 넣을 수 없을 때 보조기기에 알리는 글 */
+  maxReachedLabel?: string
   size?: 'sm' | 'md' | 'lg' | 'xl'
 }
 
@@ -1336,7 +1374,7 @@ export interface ATooltipExposed {
 export declare const ATooltip: RndComponent<ATooltipProps, ATooltipEmits, ATooltipSlots, ATooltipExposed>
 
 export interface ATreeViewProps {
-  /** [{ id, label, children, icon, count, disabled }] */
+  /** [{ id, label, children, hasChildren, loading, icon, count, disabled }] */
   items?: RndTreeNode[]
   /** 선택된 노드의 id */
   modelValue?: string | number | null
@@ -1351,6 +1389,8 @@ export interface ATreeViewProps {
   /** 한 단계 들여쓰기 폭(px) */
   indent?: number
   ariaLabel?: string
+  /** 노드의 loading 이 참일 때 스피너가 보조기기에 읽어 주는 글 */
+  loadingLabel?: string
 }
 
 export interface ATreeViewEmits {
@@ -1358,6 +1398,7 @@ export interface ATreeViewEmits {
   'update:expanded': (value: RndValue[]) => void
   'update:checked': (value: RndValue[]) => void
   select: (node: RndTreeNode) => void
+  expand: (node: RndTreeNode) => void
 }
 
 export interface ATreeViewSlots {

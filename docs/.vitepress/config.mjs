@@ -21,6 +21,9 @@ function componentItems() {
 const componentList = componentItems()
 
 export default defineConfig({
+  /* 사이트를 올리는 경로. GitHub Pages(https://mobigen.github.io/rnd-design-system/)처럼 하위 경로에 올릴 때 배포 워크플로가 DOCS_BASE 로 넘긴다.
+     로컬 개발과 미리 보기는 루트(/)다 */
+  base: process.env.DOCS_BASE || '/',
   lang: 'ko-KR',
   title: 'RND Design System',
   description: '국책 과제 화면의 공통 기준이 되는 디자인 토큰, 스타일, 컴포넌트',

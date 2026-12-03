@@ -49,20 +49,22 @@ const props = defineProps({
     default: 'auto',
     validator: (v) => v === 'auto' || v in TONE_CLASS
   },
-  /* 기본 lg 는 size prop 이 없던 때의 크기(40px)와 같다 */
+  /* sm 28 · md 32 · lg 40 · xl 56 · 2xl 80px. xl 이상은 프로필 화면처럼 사람을 크게 보여 줄 때 쓴다 */
   size: {
     type: String,
     default: 'lg',
-    validator: (v) => ['sm', 'md', 'lg'].includes(v)
+    validator: (v) => ['sm', 'md', 'lg', 'xl', '2xl'].includes(v)
   }
 })
 
 const SIZE_CLASS = {
   sm: 'w-control-sm h-control-sm text-2xs',
   md: 'w-control-md h-control-md text-xs',
-  lg: 'w-control-xl h-control-xl text-sm'
+  lg: 'w-control-xl h-control-xl text-sm',
+  xl: 'w-14 h-14 text-lg',
+  '2xl': 'w-20 h-20 text-2xl'
 }
-const ICON_SIZE = { sm: 14, md: 16, lg: 20 }
+const ICON_SIZE = { sm: 14, md: 16, lg: 20, xl: 28, '2xl': 40 }
 
 const sizeClass = computed(() => SIZE_CLASS[props.size] || SIZE_CLASS.lg)
 const iconSize = computed(() => ICON_SIZE[props.size] || ICON_SIZE.lg)

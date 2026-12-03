@@ -83,12 +83,15 @@ const props = defineProps({
   width: { type: String, default: '280px' },
   /* 이전·다음 달 버튼의 접근성 이름 */
   prevLabel: { type: String, default: '이전 달' },
-  nextLabel: { type: String, default: '다음 달' }
+  nextLabel: { type: String, default: '다음 달' },
+  /* 월·요일 이름과 날짜 읽기에 쓸 BCP 47 언어 코드(예: 'ko', 'en-US'). 비우면 html lang, 그것도 없으면 'ko' 를 쓴다 */
+  locale: { type: String, default: '' }
 })
 
 const emit = defineEmits(['update:modelValue', 'update:start', 'update:end'])
 
-const locale = (typeof document !== 'undefined' && document.documentElement.lang) || 'en'
+/* 과제 화면은 한국어가 기본이라 prop 과 html lang 이 모두 비어 있으면 'ko' 로 그린다 */
+const locale = computed(() => props.locale || (typeof document !== 'undefined' && document.documentElement.lang) || 'ko')
 
 const viewDate = ref(new Date(props.modelValue || props.start || new Date()))
 const hovered = ref(null)
@@ -107,11 +110,11 @@ watch(() => props.start, follow)
 watch(() => props.end, follow)
 
 /* 날짜 버튼의 접근성 이름 — 숫자만으로는 어느 달인지 알 수 없어 연·월·일을 모두 읽게 한다 */
-const fullFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'long' })
+const fullFormat = computed(() => new Intl.DateTimeFormat(locale.value, { dateStyle: 'long' }))
 
-const label = computed(() => new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long' }).format(viewDate.value))
+const label = computed(() => new Intl.DateTimeFormat(locale.value, { year: 'numeric', month: 'long' }).format(viewDate.value))
 const weekdays = computed(() => {
-  const fmt = new Intl.DateTimeFormat(locale, { weekday: 'short' })
+  const fmt = new Intl.DateTimeFormat(locale.value, { weekday: 'short' })
   /* 2024-09-01 은 일요일 — 요일 이름만 뽑기 위한 기준일 */
   return Array.from({ length: 7 }, (_, i) => fmt.format(new Date(2024, 8, 1 + i)))
 })

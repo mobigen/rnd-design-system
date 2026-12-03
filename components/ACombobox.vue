@@ -68,7 +68,7 @@ const props = defineProps({
     required: true
     // string[] or [{ value, label, disabled }]
   },
-  placeholder: { type: String, default: 'Select...' },
+  placeholder: { type: String, default: '선택하세요' },
   disabled: { type: Boolean, default: false },
   /* 트리거 너비(CSS 값). 목록은 트리거 너비를 따른다 */
   width: { type: String, default: '200px' },

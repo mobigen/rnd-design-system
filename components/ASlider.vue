@@ -15,6 +15,7 @@
         :value="modelValue"
         :disabled="disabled"
         :aria-label="ariaLabel || undefined"
+        :aria-valuetext="showValue ? formatValue(modelValue) : undefined"
         @input="$emit('update:modelValue', Number($event.target.value))"
       />
       <span
@@ -24,7 +25,7 @@
         :style="{ left: `calc(${percent}% - ${(percent / 100) * 20}px)` }"
       />
     </div>
-    <!-- 값은 range 가 보조기기에 이미 전달하므로 화면 표시용으로만 둔다 -->
+    <!-- 같은 글을 range 의 aria-valuetext 로 넘기므로, 두 번 읽히지 않게 화면 표시용으로만 둔다 -->
     <span
       v-if="showValue"
       aria-hidden="true"
@@ -50,7 +51,7 @@ const props = defineProps({
   ariaLabel: { type: String, default: '' },
   /* 참이면 오른쪽에 현재 값을 숫자로 보여준다 */
   showValue: { type: Boolean, default: false },
-  /* 표시할 문자열을 만드는 함수(단위·자릿수 등). showValue 일 때만 쓰인다 */
+  /* 표시할 문자열을 만드는 함수(단위·자릿수 등). showValue 일 때만 쓰이며, 같은 글을 보조기기에도 읽어 준다 */
   formatValue: { type: Function, default: (v) => String(v) }
 })
 

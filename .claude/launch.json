@@ -22,6 +22,22 @@
         "--strictPort"
       ],
       "port": 5180
+    },
+    {
+      "name": "docs-pages-preview",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "DOCS_BASE=/rnd-design-system/",
+        "npx",
+        "vitepress",
+        "preview",
+        "docs",
+        "--port",
+        "5190",
+        "--strictPort"
+      ],
+      "port": 5190,
+      "url": "http://localhost:5190"
     }
   ]
 }

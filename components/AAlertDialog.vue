@@ -26,8 +26,9 @@
           </div>
         </div>
         <div class="flex justify-end gap-2 shrink-0">
-          <AButton variant="secondary" @click="cancel">{{ cancelText }}</AButton>
-          <AButton :variant="confirmVariant" @click="confirm">{{ confirmText }}</AButton>
+          <!-- 처리 중에는 취소로 닫혀 결과를 놓치지 않게 취소 버튼을 막는다 -->
+          <AButton variant="secondary" :disabled="loading" @click="cancel">{{ cancelText }}</AButton>
+          <AButton :variant="confirmVariant" :loading="loading" @click="confirm">{{ confirmText }}</AButton>
         </div>
       </div>
     </div>
@@ -41,10 +42,10 @@ import { useModalFocus } from './utils/focus.js'
 
 const props = defineProps({
   modelValue: { type: Boolean, default: false },
-  title: { type: String, default: 'Are you absolutely sure?' },
-  description: { type: String, default: 'This action cannot be undone.' },
-  cancelText: { type: String, default: 'Cancel' },
-  confirmText: { type: String, default: 'Continue' },
+  title: { type: String, default: '정말 진행할까요?' },
+  description: { type: String, default: '이 작업은 되돌릴 수 없습니다.' },
+  cancelText: { type: String, default: '취소' },
+  confirmText: { type: String, default: '계속' },
   /* 대화상자 너비(CSS 값) */
   width: { type: String, default: '380px' },
   /* 확인 버튼의 AButton variant. 삭제처럼 위험한 동작에는 danger */
@@ -52,7 +53,11 @@ const props = defineProps({
     type: String,
     default: 'primary',
     validator: (v) => ['primary', 'danger'].includes(v)
-  }
+  },
+  /* 참이면 확인 버튼이 처리 중 모양이 되고 취소 버튼과 Escape 닫기를 막는다. 처리가 끝날 때까지 창을 열어 두려는 것 */
+  loading: { type: Boolean, default: false },
+  /* false 면 확인 시 confirm 만 보내고 닫지 않는다. 비동기 처리가 끝난 뒤 호출부가 v-model 을 false 로 바꿔 닫는다 */
+  closeOnConfirm: { type: Boolean, default: true }
 })
 
 const emit = defineEmits(['update:modelValue', 'cancel', 'confirm'])
@@ -62,14 +67,17 @@ const titleId = useId()
 const descId = useId()
 
 function cancel() {
+  if (props.loading) return
   emit('update:modelValue', false)
   emit('cancel')
 }
 function confirm() {
-  emit('update:modelValue', false)
+  /* AButton 이 로딩 중 클릭을 버려 보통은 여기 오지 않는다. 그 동작에만 기대지 않고 처리가 두 번 시작되지 않게 막는다 */
+  if (props.loading) return
+  if (props.closeOnConfirm) emit('update:modelValue', false)
   emit('confirm')
 }
 
-/* 첫 포커스는 취소 버튼(파괴적 동작이 기본 선택이 되지 않게), Escape 는 취소로 처리한다 */
+/* 첫 포커스는 취소 버튼(파괴적 동작이 기본 선택이 되지 않게), Escape 는 취소로 처리한다(처리 중에는 cancel 이 무시한다) */
 useModalFocus(() => props.modelValue, panel, cancel)
 </script>

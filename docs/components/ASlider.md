@@ -41,3 +41,7 @@ const volume = ref(50)
 | 이벤트 | 전달 값 |
 | --- | --- |
 | `update:modelValue` | Number |
+
+## Notes
+
+- `showValue`를 켜면 `formatValue`로 만든 글이 화면 표시와 함께 보조기기에도 값으로 읽힌다(`aria-valuetext`).

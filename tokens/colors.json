@@ -556,6 +556,26 @@
       "value": "{color-cyan-100}",
       "group": "Semantic / status"
     },
+    "color-status-success-solid": {
+      "value": "{color-green-600}",
+      "group": "Semantic / status",
+      "comment": "진행 막대, 상태 점, 차트처럼 면을 채우는 상태 색. 글자색(-text)은 채움용으로 쓰지 않는다"
+    },
+    "color-status-warning-solid": {
+      "value": "{color-amber-600}",
+      "group": "Semantic / status",
+      "comment": "진행 막대, 상태 점, 차트처럼 면을 채우는 상태 색. 글자색(-text)은 채움용으로 쓰지 않는다"
+    },
+    "color-status-danger-solid": {
+      "value": "{color-red-600}",
+      "group": "Semantic / status",
+      "comment": "진행 막대, 상태 점, 차트처럼 면을 채우는 상태 색. 글자색(-text)은 채움용으로 쓰지 않는다"
+    },
+    "color-status-info-solid": {
+      "value": "{color-cyan-600}",
+      "group": "Semantic / status",
+      "comment": "진행 막대, 상태 점, 차트처럼 면을 채우는 상태 색. 글자색(-text)은 채움용으로 쓰지 않는다"
+    },
     "color-tone-neutral-bg": {
       "value": "{color-slate-100}",
       "group": "Semantic / tone (배지 등 분류용 색)"

@@ -47,4 +47,4 @@ const perPage = ref(10)
 ## Notes
 
 - `pageCount`와 `total`을 모두 넘기면 `pageCount`가 우선한다.
-- 문구 기본값이 영어다(`Previous`, `Next`, `n per page`, `Page x of y`, `Rows per page`). 한국어 화면에서는 문구 prop 5개를 모두 넘겨야 한다.
+- 문구 기본값은 한국어다(`이전`, `다음`, `n개씩 보기`, `y쪽 중 x쪽`, `페이지당 개수`). 다른 언어 화면에서는 문구 prop 5개를 넘긴다.

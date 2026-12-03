@@ -9,7 +9,7 @@
       :aria-label="ariaLabel || placeholder"
       :aria-controls="listId"
       :aria-activedescendant="filtered[highlighted] ? `${listId}-${highlighted}` : undefined"
-      class="block box-border w-full p-4 border-b border-border-default text-2xs text-text-primary outline-none placeholder:text-text-tertiary"
+      class="block box-border w-full p-4 border-b border-border-default text-sm text-text-primary outline-none placeholder:text-text-tertiary"
       :placeholder="placeholder"
       @keydown.down.prevent="move(1)"
       @keydown.up.prevent="move(-1)"
@@ -60,7 +60,7 @@
 import { ref, computed, watch, nextTick, useId } from 'vue'
 
 const props = defineProps({
-  placeholder: { type: String, default: 'Type a command or search...' },
+  placeholder: { type: String, default: '명령이나 검색어를 입력하세요' },
   groupLabel: { type: String, default: '' },
   items: {
     type: Array,

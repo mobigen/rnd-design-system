@@ -73,7 +73,7 @@
  * MiniSearch 로 검색한다. 서버 없이 브라우저 안에서만 동작한다.
  */
 import { ref, shallowRef, computed, watch, nextTick, useId } from 'vue'
-import { useRouter, withBase } from 'vitepress'
+import { useRouter } from 'vitepress'
 import { Search } from '@lucide/vue'
 import MiniSearch from 'minisearch'
 import { useModalFocus } from '../../../../components/utils/focus.js'
@@ -150,6 +150,7 @@ function move(delta) {
 function go(result) {
   if (!result) return
   close()
-  router.go(withBase(result.id))
+  /* 검색 색인의 id 에 이미 base 경로가 들어 있어 withBase 를 다시 붙이지 않는다 */
+  router.go(result.id)
 }
 </script>

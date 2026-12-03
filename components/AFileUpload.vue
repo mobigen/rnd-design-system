@@ -3,6 +3,8 @@
     <span v-if="label" :id="labelId" class="text-base font-medium" :class="disabled ? 'text-text-disabled' : 'text-text-primary'">
       {{ label }}
       <span v-if="required" aria-hidden="true" :class="disabled ? 'text-text-disabled' : 'text-status-danger-text'">*</span>
+      <!-- 버튼에는 aria-required 를 쓸 수 없어, 필수라는 사실을 버튼 이름에 들어가는 라벨 글로 알린다 -->
+      <span v-if="required" class="sr-only">{{ requiredLabel }}</span>
     </span>
 
     <!-- 끌어다 놓는 영역. 누르면 파일 선택 창이 열린다 -->
@@ -35,6 +37,7 @@
           type="button"
           :disabled="disabled"
           :aria-labelledby="label ? `${labelId} ${buttonId}` : undefined"
+          :aria-label="!label && ariaLabel ? buttonAriaLabel : undefined"
           :aria-describedby="describedBy"
           :id="buttonId"
           class="p-0 border-none bg-transparent font-medium text-link underline underline-offset-2 cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:text-text-disabled disabled:no-underline disabled:cursor-not-allowed"
@@ -131,6 +134,8 @@ const props = defineProps({
   /* 파일 이름별 오류 메시지 */
   errors: { type: Object, default: () => ({}) },
   label: { type: String, default: '' },
+  /* 화면에 label 을 보이지 않을 때 파일 선택 버튼 이름 앞에 붙일 접근성 이름 */
+  ariaLabel: { type: String, default: '' },
   name: { type: String, default: '' },
   /* 영역 안에 보이는 안내 (허용 형식, 크기 등) */
   description: { type: String, default: '' },
@@ -141,7 +146,9 @@ const props = defineProps({
   dropText: { type: String, default: '파일을 끌어다 놓거나' },
   browseText: { type: String, default: '파일 선택' },
   removeLabel: { type: String, default: '삭제' },
-  uploadingLabel: { type: String, default: '업로드 중' }
+  uploadingLabel: { type: String, default: '업로드 중' },
+  /* required 일 때 보조기기에 읽히는 필수 표시 글 */
+  requiredLabel: { type: String, default: '필수' }
 })
 
 const emit = defineEmits(['update:modelValue', 'reject'])
@@ -151,6 +158,10 @@ const labelId = `${autoId}-label`
 const buttonId = `${autoId}-button`
 const messageId = `${autoId}-message`
 const describedBy = computed(() => (props.error || props.hint ? messageId : undefined))
+/* label 이 있을 때 읽히는 "라벨 (필수) 파일 선택" 과 같은 순서로 이름을 만든다 */
+const buttonAriaLabel = computed(() =>
+  [props.ariaLabel, props.required ? props.requiredLabel : '', props.browseText].filter(Boolean).join(' ')
+)
 
 const input = ref(null)
 const dragging = ref(false)
@@ -185,10 +196,17 @@ function addFiles(list) {
   const incoming = [...list]
   const accepted = []
   const rejected = []
+  /* progress·errors 를 파일 이름으로 찾으므로, 여러 파일을 받을 때 같은 이름이 두 번 들어오지 않게 막는다.
+     파일 하나만 받을 때는 새 파일이 기존 파일을 바꾸므로 확인하지 않는다 */
+  const names = new Set(props.multiple ? props.modelValue.map((f) => f.name) : [])
   for (const file of incoming) {
     if (!matchesAccept(file)) rejected.push({ file, reason: 'type' })
     else if (props.maxSize && file.size > props.maxSize) rejected.push({ file, reason: 'size' })
-    else accepted.push(file)
+    else if (props.multiple && names.has(file.name)) rejected.push({ file, reason: 'duplicate' })
+    else {
+      names.add(file.name)
+      accepted.push(file)
+    }
   }
   let next = props.multiple ? [...props.modelValue, ...accepted] : accepted.slice(0, 1)
   if (!props.multiple && accepted.length > 1) accepted.slice(1).forEach((file) => rejected.push({ file, reason: 'count' }))

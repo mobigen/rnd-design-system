@@ -159,6 +159,10 @@
   --color-status-warning-border: var(--color-amber-100);
   --color-status-danger-border: var(--color-red-100);
   --color-status-info-border: var(--color-cyan-100);
+  --color-status-success-solid: var(--color-green-600); /* 진행 막대, 상태 점, 차트처럼 면을 채우는 상태 색. 글자색(-text)은 채움용으로 쓰지 않는다 */
+  --color-status-warning-solid: var(--color-amber-600); /* 진행 막대, 상태 점, 차트처럼 면을 채우는 상태 색. 글자색(-text)은 채움용으로 쓰지 않는다 */
+  --color-status-danger-solid: var(--color-red-600); /* 진행 막대, 상태 점, 차트처럼 면을 채우는 상태 색. 글자색(-text)은 채움용으로 쓰지 않는다 */
+  --color-status-info-solid: var(--color-cyan-600); /* 진행 막대, 상태 점, 차트처럼 면을 채우는 상태 색. 글자색(-text)은 채움용으로 쓰지 않는다 */
 
   /* Semantic / tone (배지 등 분류용 색) */
   --color-tone-neutral-bg: var(--color-slate-100);

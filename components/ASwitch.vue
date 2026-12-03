@@ -1,10 +1,13 @@
 <template>
   <label
     class="flex items-center gap-2 font-sans text-base"
-    :class="disabled ? 'cursor-not-allowed text-text-disabled' : 'cursor-pointer text-text-primary'"
+    :class="[attrs.class, disabled ? 'cursor-not-allowed text-text-disabled' : 'cursor-pointer text-text-primary']"
+    :style="attrs.style"
   >
     <!-- 트랙을 실제 버튼으로 둔다 — 키보드 포커스·Space/Enter 전환이 되고, label 안에 있어 라벨 문구를 눌러도 전환된다 -->
+    <!-- aria-label, id, data-* 같은 속성은 바깥 label 이 아니라 실제 스위치인 버튼에 붙인다 -->
     <button
+      v-bind="buttonAttrs"
       type="button"
       role="switch"
       :aria-checked="modelValue"
@@ -32,6 +35,16 @@
 </template>
 
 <script setup>
+import { computed, useAttrs } from 'vue'
+
+/* 스타일(class, style)만 바깥 label 에 두고 나머지 속성은 버튼으로 보낸다 */
+defineOptions({ inheritAttrs: false })
+const attrs = useAttrs()
+const buttonAttrs = computed(() => {
+  const { class: _c, style: _s, ...rest } = attrs
+  return rest
+})
+
 defineProps({
   modelValue: { type: Boolean, default: false },
   disabled: { type: Boolean, default: false },

@@ -15,6 +15,7 @@
     "tokens",
     "figma",
     "types",
+    "ai",
     "CHANGELOG.md"
   ],
   "exports": {
@@ -33,6 +34,8 @@
     "build:figma": "node scripts/build-figma-data.mjs",
     "build:types": "node scripts/build-types.mjs",
     "check:types": "node scripts/build-types.mjs --check",
+    "build:ai": "node scripts/build-ai.mjs",
+    "check:ai": "node scripts/build-ai.mjs --check",
     "dev": "npm run build:tokens && vite",
     "build": "npm run check:tokens && vite build",
     "preview": "vite preview",
@@ -41,7 +44,7 @@
     "docs:preview": "vitepress preview docs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "release:check": "npm run format:check:code && npm run check:tokens && npm run check:types && npm pack --dry-run",
+    "release:check": "npm run format:check:code && npm run check:tokens && npm run check:types && npm run check:ai && npm pack --dry-run",
     "format:check:code": "prettier --check \"**/*.{js,mjs,vue,css}\""
   },
   "peerDependencies": {

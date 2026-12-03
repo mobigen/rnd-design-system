@@ -17,8 +17,8 @@ import { AFormField, ACheckbox } from '@mobigen/rnd-design-system'
   <AFormField label="알림 받을 방법" hint="하나 이상 고릅니다." required>
     <template #default="{ attrs }">
       <div role="group" v-bind="attrs" :aria-labelledby="`${attrs.id}-label`">
-        <ACheckbox label="이메일" />
-        <ACheckbox label="문자 메시지" />
+        <ACheckbox>이메일</ACheckbox>
+        <ACheckbox>문자 메시지</ACheckbox>
       </div>
     </template>
   </AFormField>

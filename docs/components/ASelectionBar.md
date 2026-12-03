@@ -17,8 +17,7 @@ const selectedCount = ref(2)
 </script>
 
 <template>
-  <ASelectionBar :count="selectedCount">
-    <button type="button" @click="selectedCount = 0">선택 해제</button>
+  <ASelectionBar :count="selectedCount" clear-label="선택 해제" @clear="selectedCount = 0">
     <AButton variant="primary">다운로드</AButton>
   </ASelectionBar>
 </template>

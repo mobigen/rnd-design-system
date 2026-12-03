@@ -159,6 +159,8 @@ function readable(hex, mode) {
 
 function usageOf(short) {
   if (USAGE[short]) return USAGE[short]
+  const solid = short.match(/^status-(\w+)-solid$/)
+  if (solid) return `${STATUS_NAME[solid[1]]} 상태의 진행 막대, 상태 점 등 채움`
   const s = short.match(/^status-(\w+)-(bg|text|border)$/)
   if (s) return `${STATUS_NAME[s[1]]} 상태 알림·배지의 ${PART_NAME[s[2]]}`
   const t = short.match(/^tone-(\w+)-(bg|text)$/)
@@ -167,7 +169,14 @@ function usageOf(short) {
 }
 
 function utilityOf(short, prefix) {
-  const p = short.endsWith('-bg') ? 'bg' : short.endsWith('-border') ? 'border' : short.endsWith('-text') ? 'text' : (prefix ?? 'text')
+  const p =
+    short.endsWith('-bg') || short.endsWith('-solid')
+      ? 'bg'
+      : short.endsWith('-border')
+        ? 'border'
+        : short.endsWith('-text')
+          ? 'text'
+          : (prefix ?? 'text')
   return `${p}-${short}`
 }
 

@@ -21,6 +21,7 @@
       :aria-current="checkable && row.node.id === modelValue ? 'true' : undefined"
       :aria-checked="checkable ? ariaChecked(checkState(row.node)) : undefined"
       :aria-disabled="row.node.disabled || undefined"
+      :aria-busy="row.node.loading || undefined"
       :tabindex="row.node.id === focusId ? 0 : -1"
       class="group flex items-center gap-1 h-row-compact pr-2 rounded-md text-sm outline-none select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring"
       :class="
@@ -33,14 +34,15 @@
       :style="{ paddingLeft: `${row.level * indent + 4}px` }"
       @click="onRowClick(row)"
     >
-      <!-- 펼침 화살표. 자식이 없으면 같은 폭의 빈칸으로 줄을 맞춘다 -->
+      <!-- 펼침 화살표. 자식이 없으면 같은 폭의 빈칸으로 줄을 맞춘다. 하위 항목을 불러오는 동안에는 같은 자리에 스피너를 보인다 -->
       <span
         class="inline-flex items-center justify-center w-5 h-5 shrink-0 rounded-sm"
         :class="row.hasChildren && !row.node.disabled ? 'hover:bg-bg-surface-hover' : ''"
-        @click.stop="row.hasChildren && !row.node.disabled && toggle(row.node.id)"
+        @click.stop="row.hasChildren && !row.node.disabled && toggle(row.node)"
       >
+        <ASpinner v-if="row.node.loading" size="sm" :label="loadingLabel" />
         <ChevronRight
-          v-if="row.hasChildren"
+          v-else-if="row.hasChildren"
           aria-hidden="true"
           class="text-icon-muted transition-transform duration-(--duration-fast) ease-standard"
           :class="{ 'rotate-90': isExpanded(row.node.id) }"
@@ -96,9 +98,10 @@
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue'
 import { Check, ChevronRight, File, Folder, FolderOpen, Minus } from '@lucide/vue'
+import ASpinner from './ASpinner.vue'
 
 const props = defineProps({
-  /* [{ id, label, children, icon, count, disabled }] */
+  /* [{ id, label, children, hasChildren, loading, icon, count, disabled }] */
   items: { type: Array, default: () => [] },
   /* 선택된 노드의 id */
   modelValue: { type: [String, Number], default: null },
@@ -112,10 +115,12 @@ const props = defineProps({
   checked: { type: Array, default: () => [] },
   /* 한 단계 들여쓰기 폭(px) */
   indent: { type: Number, default: 20 },
-  ariaLabel: { type: String, default: '' }
+  ariaLabel: { type: String, default: '' },
+  /* 노드의 loading 이 참일 때 스피너가 보조기기에 읽어 주는 글 */
+  loadingLabel: { type: String, default: '하위 항목 불러오는 중' }
 })
 
-const emit = defineEmits(['update:modelValue', 'update:expanded', 'update:checked', 'select'])
+const emit = defineEmits(['update:modelValue', 'update:expanded', 'update:checked', 'select', 'expand'])
 
 const isExpanded = (id) => props.expanded.includes(id)
 
@@ -124,9 +129,10 @@ const rows = computed(() => {
   const out = []
   const walk = (nodes, level, parent) => {
     nodes.forEach((node, i) => {
-      const hasChildren = Array.isArray(node.children) && node.children.length > 0
+      /* 하위 항목을 펼칠 때 불러오는 노드는 children 이 아직 비어 있어도 hasChildren 으로 펼침 화살표를 보인다 */
+      const hasChildren = node.hasChildren ?? (Array.isArray(node.children) && node.children.length > 0)
       out.push({ node, level, parent, hasChildren, setSize: nodes.length, posInSet: i + 1 })
-      if (hasChildren && isExpanded(node.id)) walk(node.children, level + 1, node.id)
+      if (hasChildren && isExpanded(node.id) && node.children?.length) walk(node.children, level + 1, node.id)
     })
   }
   walk(props.items, 0, null)
@@ -171,8 +177,18 @@ function onCheckClick(row) {
   toggleCheck(row.node)
 }
 
-function toggle(id) {
-  emit('update:expanded', isExpanded(id) ? props.expanded.filter((x) => x !== id) : [...props.expanded, id])
+/* 펼칠 때만 expand 를 보내 호출부가 그 시점에 하위 항목을 불러올 수 있게 한다 */
+function toggle(node) {
+  const id = node.id
+  if (isExpanded(id)) {
+    emit(
+      'update:expanded',
+      props.expanded.filter((x) => x !== id)
+    )
+    return
+  }
+  emit('update:expanded', [...props.expanded, id])
+  emit('expand', node)
 }
 
 function select(row) {
@@ -211,12 +227,13 @@ function onKeydown(e) {
     case 'ArrowRight':
       handled()
       if (!row.hasChildren || row.node.disabled) break
-      if (!isExpanded(row.node.id)) toggle(row.node.id)
-      else focusRow(list[i + 1].node.id)
+      if (!isExpanded(row.node.id)) toggle(row.node)
+      /* 아직 불러오지 않아 하위 줄이 없으면 다음 형제로 넘어가지 않고 그 자리에 머문다 */
+      else if (list[i + 1]?.parent === row.node.id) focusRow(list[i + 1].node.id)
       break
     case 'ArrowLeft':
       handled()
-      if (row.hasChildren && isExpanded(row.node.id)) toggle(row.node.id)
+      if (row.hasChildren && isExpanded(row.node.id)) toggle(row.node)
       else if (row.parent != null) focusRow(row.parent)
       break
     case 'Home':

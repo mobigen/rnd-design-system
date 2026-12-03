@@ -41,7 +41,7 @@ const items = [
   >
     <template #actions="{ node }">
       <button v-if="node.children" type="button" :aria-label="`${node.label} 하위 항목 추가`">
-        <Plus :size="14" />
+        <Plus :size="16" />
       </button>
     </template>
   </ATreeView>
@@ -52,7 +52,7 @@ const items = [
 
 | 속성 | 값 |
 | --- | --- |
-| `items` | `[{ id, label, children, icon, count, disabled }]` |
+| `items` | `[{ id, label, children, hasChildren, loading, icon, count, disabled }]` |
 | `modelValue` | String, Number |
 | `expanded` | Array |
 | `checkable` | true, false |
@@ -60,6 +60,7 @@ const items = [
 | `showIcons` | true, false |
 | `indent` | Number |
 | `ariaLabel` | String |
+| `loadingLabel` | String |
 
 ## Events
 
@@ -69,6 +70,7 @@ const items = [
 | `update:expanded` | id[] |
 | `update:checked` | id[] |
 | `select` | node |
+| `expand` | node |
 
 ## Slots
 
@@ -83,3 +85,6 @@ const items = [
 - `actions` 슬롯의 버튼은 마우스를 올리거나 포커스가 있거나 선택된 줄에서만 보인다. 터치 화면에서는 항상 보인다.
 - `id`는 전체 트리에서 겹치지 않아야 한다.
 - 항목이 수천 개를 넘으면 화면이 느려질 수 있다. 하위 항목은 펼칠 때 불러오는 방식을 권장한다.
+- 펼칠 때 불러오려면 노드에 `hasChildren: true`를 주고 `children`은 비워 둔다. 펼치는 순간 `expand` 이벤트가 노드와 함께 발생하므로, 그때 `loading`을 켜고 불러온 뒤 `children`을 채우고 `loading`을 끈다.
+- `hasChildren`을 주지 않으면 `children`에 항목이 하나 이상 있을 때만 펼칠 수 있는 노드로 본다.
+- `expand` 는 펼칠 때만 발생하고 접을 때는 발생하지 않는다. 이미 불러온 노드인지는 호출부가 확인한다.

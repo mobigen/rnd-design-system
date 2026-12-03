@@ -176,6 +176,10 @@
   --color-status-warning-border: var(--color-amber-100);
   --color-status-danger-border: var(--color-red-100);
   --color-status-info-border: var(--color-cyan-100);
+  --color-status-success-solid: var(--color-green-600);
+  --color-status-warning-solid: var(--color-amber-600);
+  --color-status-danger-solid: var(--color-red-600);
+  --color-status-info-solid: var(--color-cyan-600);
   --color-tone-neutral-bg: var(--color-slate-100);
   --color-tone-neutral-text: var(--color-slate-700);
   --color-tone-primary-bg: var(--color-primary-50);

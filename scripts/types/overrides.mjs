@@ -31,7 +31,13 @@ export const OVERRIDES = {
     emits: { select: '(item: RndMenuItem) => void' }
   },
   ADataTable: {
-    props: { columns: 'RndTableColumn[]', rows: 'RndTableRow[]' },
+    props: {
+      columns: 'RndTableColumn[]',
+      rows: 'RndTableRow[]',
+      modelValue: 'string | number | (string | number)[] | null',
+      rowSelectLabel: 'string | ((row: RndTableRow) => string)'
+    },
+    emits: { 'update:modelValue': '(value: string | number | (string | number)[] | null) => void' },
     slots: {
       '`header-${string}`': '{ column: RndTableColumn }',
       '`cell-${string}`': '{ row: RndTableRow; value: any }'
@@ -61,7 +67,7 @@ export const OVERRIDES = {
   },
   AHoverCard: { slots: { trigger: '{ open: boolean }' } },
   AInput: { emits: { clear: '() => void' } },
-  ALineTabs: { props: { tabs: 'RndTabItem[]' } },
+  ALineTabs: { props: { tabs: 'RndTabItem[]' }, slots: { default: '{ value: string | null }' } },
   AMenubar: { props: { items: 'RndTabItem[]' } },
   ANavigationMenu: {
     props: { items: 'RndNavItem[]' },
@@ -95,7 +101,7 @@ export const OVERRIDES = {
   AToast: { emits: { action: '() => void', close: '() => void' } },
   ATreeView: {
     props: { items: 'RndTreeNode[]', expanded: 'RndValue[]', checked: 'RndValue[]' },
-    emits: { select: '(node: RndTreeNode) => void' },
+    emits: { select: '(node: RndTreeNode) => void', expand: '(node: RndTreeNode) => void' },
     slots: { actions: '{ node: RndTreeNode; level: number }' }
   }
 }

@@ -30,3 +30,4 @@ const uploaded = ref(60)
 | `max` | Number |
 | `ariaLabel` | String |
 | `indeterminate` | true, false |
+| `tone` | primary, success, warning, danger, info |

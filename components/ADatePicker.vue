@@ -79,6 +79,7 @@
           :end="draftEnd"
           :min="min"
           :max="max"
+          :locale="locale"
           @update:model-value="onPickSingle"
           @update:start="onPickStart"
           @update:end="onPickEnd"
@@ -119,6 +120,8 @@ const props = defineProps({
   clearLabel: { type: String, default: '날짜 지우기' },
   /* 날짜를 글자로 바꾸는 함수. 기본은 2026-11-27 형식 */
   format: { type: Function, default: null },
+  /* 달력의 월·요일 이름에 쓸 언어 코드. ACalendar 의 locale 로 그대로 넘긴다 */
+  locale: { type: String, default: '' },
   size: {
     type: String,
     default: 'xl',

@@ -1,0 +1,20 @@
+category: 겹쳐 띄우기
+related: AButton, APopover, AHoverCard
+
+## 쓰는 경우
+- 아이콘만 있는 버튼처럼 이름이 화면에 보이지 않는 요소의 이름 보여 주기
+- 잘린 글자나 약어처럼 짧은 보충 설명이 필요한 요소
+
+## 쓰지 않는 경우
+- 작업에 꼭 필요한 정보, 오류 문구 → 화면에 글로 보인다 (`hint`, `error`, AAlert)
+- 버튼, 링크, 입력처럼 조작할 내용을 담는 경우 → APopover
+- 이름, 링크에 올렸을 때 내용 미리 보기 → AHoverCard
+- 라벨이 이미 보이는 버튼 → 쓰지 않는다
+
+## 규칙
+- `text` 는 필수 문자열이다. 짧은 한 줄로 쓰고, 길어지면 `maxWidth` 를 준다.
+- 기본 슬롯에는 대상 요소 하나만 넣는다. 말풍선은 슬롯의 첫 요소를 기준으로 위치를 잡는다.
+- 대상은 버튼, 링크처럼 포커스를 받는 요소로 둔다. 키보드 사용자는 포커스할 때만 말풍선을 본다.
+- AButton `iconOnly` 와 쓸 때는 버튼의 `aria-label` 과 `text` 를 같은 문구로 둔다. 이때 `tooltipId` 는 연결하지 않는다.
+- `text` 가 이름과 다른 보충 설명이면 슬롯 값 `tooltipId` 를 대상의 `aria-describedby` 에 넣는다(`<template #default="{ tooltipId }">`).
+- 위치는 `placement` 로 정한다. 기본은 `top` 이고 자리가 없으면 반대쪽으로 뒤집힌다.

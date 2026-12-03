@@ -113,6 +113,22 @@ input.value?.focus()
 
 필요한 값이 토큰에 없으면 임의 값을 쓰기 전에 [토큰 추가 절차](tokens-guide.md#토큰-추가변경-절차)를 따르세요.
 
+## LLM으로 화면 만들기
+
+패키지에는 LLM이 읽는 안내 문서(`ai/`)가 들어 있습니다. 지켜야 할 규칙과 상황별 컴포넌트 선택표가 있어, LLM이 컴포넌트를 새로 만들거나 임의 값을 쓰는 일을 줄여 줍니다.
+
+과제 저장소의 `CLAUDE.md`(또는 `AGENTS.md`)에 아래 내용을 붙여 넣으면 LLM이 화면 작업 전에 안내를 읽습니다. 자세한 내용은 패키지 안의 `ai/setup.md` 에 있습니다.
+
+```markdown
+## UI 작업
+
+이 프로젝트의 화면은 디자인 시스템 `@mobigen/rnd-design-system` 으로 만든다.
+
+- 화면, 컴포넌트, 스타일을 만들거나 고치기 전에 `node_modules/@mobigen/rnd-design-system/ai/README.md` 를 읽고 안내된 순서를 따른다.
+- 디자인 시스템 컴포넌트와 토큰으로 안 되는 것을 직접 만들었으면 `docs/DS_GAPS.md` 에 기록한다. 형식은 `ai/rules.md` 의 "시스템에 없는 것" 에 있다.
+- 디자인 시스템을 바꾸려고 `node_modules` 를 고치지 않는다.
+```
+
 ## 다크 테마
 
 `<html>` 에 `data-theme="dark"` 를 붙이면 다크 테마로 바뀝니다. 자세한 내용은 [Token Guide](tokens-guide.md#다크-테마)를 참고하세요.

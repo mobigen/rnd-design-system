@@ -45,7 +45,7 @@ defineProps({
   count: { type: Number, default: null },
   active: { type: Boolean, default: false },
   disabled: { type: Boolean, default: false },
-  /* true 면 다중 선택군(단일 그룹 안 상호배타)을 나타내는 role="radio" */
+  /* true 면 한 묶음에서 하나만 고르는 칩으로 보고 role="radio" 와 aria-checked 를 쓴다. 다른 칩을 끄는 일과 radiogroup 으로 감싸는 일은 호출부가 한다 */
   radio: { type: Boolean, default: false }
 })
 defineEmits(['click'])

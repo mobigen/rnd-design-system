@@ -20,6 +20,8 @@
 | `scripts/build-tokens.mjs` | 토큰 빌드·검증 스크립트                                                     | 직접 수정            |
 | `types/index.d.ts`         | 컴포넌트 TypeScript 선언 (`npm run build:types`)                            | 자동 생성(수정 금지) |
 | `scripts/types/`           | 타입 생성에 쓰는 공통 항목 타입(`shared.d.ts`)과 보강 목록(`overrides.mjs`) | 직접 수정            |
+| `ai/`                      | 과제 프로젝트의 LLM이 읽는 안내 (규칙, 컴포넌트 선택표). 패키지에 포함      | 직접 수정            |
+| `AGENTS.md`                | 이 저장소를 고치는 LLM이 읽는 안내 (`CLAUDE.md` 는 이 파일을 불러온다)      | 직접 수정            |
 
 ## 사용 환경
 
@@ -57,7 +59,8 @@
 - 상단의 해·달 버튼으로 라이트·다크 테마를 전환합니다. 선택은 브라우저에 저장되고, 저장값이 없으면 시스템 설정을 따릅니다.
 - 검색은 빌드 때 만드는 로컬 색인으로 브라우저 안에서 동작합니다(서버 불필요). 상단 검색 버튼, `⌘K` / `Ctrl+K`, `/` 로 엽니다.
 - 색상·타이포·간격 페이지는 `tokens/*.json` 을 직접 읽어 그리므로 토큰을 고치면 함께 바뀝니다.
-- 배포 위치는 정해지지 않았습니다. 하위 경로에 올릴 때는 `docs/.vitepress/config.mjs` 에 `base` 를 지정해야 합니다.
+- 공개 주소는 https://mobigen.github.io/rnd-design-system/ 입니다. `main` 에 push 하면 `.github/workflows/docs.yml` 이 빌드해서 GitHub Pages 에 올립니다.
+- 하위 경로로 빌드할 때는 `DOCS_BASE=/rnd-design-system/ npm run docs:build` 처럼 `DOCS_BASE` 를 줍니다. 주지 않으면 루트(`/`) 기준으로 빌드합니다.
 
 ## TypeScript 선언
 
@@ -95,6 +98,7 @@ git push origin v0.3.0
 ## 문서
 
 - [시작하기](docs/getting-started.md): 서비스에 설치하고 쓰는 방법
+- [LLM 작업 안내](ai/README.md): 과제 프로젝트에서 LLM으로 화면을 만들 때 읽는 규칙과 컴포넌트 선택표
 - [변경 이력](CHANGELOG.md): 버전별 변경 사항
 - [토큰 가이드](docs/tokens-guide.md): 토큰 구조, 사용 규칙, 추가·변경 절차
 - [토큰 레퍼런스](docs/tokens.md): 전체 토큰 값 (자동 생성)

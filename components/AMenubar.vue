@@ -1,6 +1,13 @@
 <template>
+  <!--
+    항목 하나를 골라 강조하는 버튼 묶음이다. 동작을 실행하는 메뉴가 아니라 role="menubar" 를 쓰지 않고,
+    연결된 패널이 없어 tablist 도 맞지 않는다. 방향키로 항목 사이를 옮기는 버튼 묶음이라 toolbar 로 두고
+    선택 상태는 각 버튼의 aria-pressed 로 알린다.
+  -->
   <div
     ref="root"
+    role="toolbar"
+    :aria-label="ariaLabel || undefined"
     class="inline-flex items-center gap-1 p-1 rounded-lg border border-border-default bg-bg-surface shadow-elevation-1 font-sans"
     @keydown="moveFocus($event, root, 'button', { horizontal: true })"
   >
@@ -27,7 +34,7 @@
 </template>
 
 <script setup>
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import { moveFocus } from './utils/focus.js'
 
 const props = defineProps({
@@ -37,7 +44,9 @@ const props = defineProps({
     // [{ label, value, disabled }]
   },
   /* 활성 항목의 value. value 가 없는 항목은 label 을 쓴다 */
-  modelValue: { type: String, default: null }
+  modelValue: { type: String, default: null },
+  /* 메뉴 막대의 접근성 이름. 화면 낭독기가 무엇을 고르는 묶음인지 읽는다 */
+  ariaLabel: { type: String, default: '' }
 })
 
 const emit = defineEmits(['update:modelValue'])
@@ -63,6 +72,14 @@ watch(
     if (value != null) active.value = value
   }
 )
+
+/*
+ * 초기값 없이 쓰면 화면은 첫 활성 항목을 강조하지만 호출부 값은 null 로 남는다.
+ * 값에 따라 화면을 바꾸는 호출부가 빈 화면을 보이지 않도록 강조된 값을 한 번 알려 맞춘다.
+ */
+onMounted(() => {
+  if (props.modelValue == null && active.value != null) emit('update:modelValue', active.value)
+})
 
 function select(item) {
   if (item.disabled) return

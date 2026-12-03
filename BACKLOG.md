@@ -8,7 +8,7 @@
 | ACommand | `groupLabel`은 목록(`listbox`)과 ARIA로 연결되어 있지 않다. |
 | ACommand | 입력창 자체에는 포커스 스타일 클래스가 없다(`outline-none`). 포커스 표시는 `styles/base.css`의 `input:focus` 테두리 색 규칙에 의존하며, 입력창 테두리는 아래쪽(`border-b`)뿐이다. |
 | AContextMenu | 키보드로 열었는지는 `contextmenu` 이벤트의 좌표·버튼 값으로 추정한다. 브라우저가 키보드 입력에 `button: 2`와 0이 아닌 좌표를 넘기면 그 좌표에 그대로 뜬다. |
-| ADropdownMenu | 트리거 버튼은 `AButton`을 재사용하지 않고 같은 모양의 스타일을 따로 정의한다. `AButton`의 모양이 바뀌면 함께 고쳐야 한다. |
+| ADropdownMenu | 트리거 버튼은 `AButton`을 재사용하지 않고 같은 모양의 스타일과 `size`별 높이·여백·글자 크기를 따로 정의한다. `AButton`의 모양이 바뀌면 함께 고쳐야 한다. |
 | AFilterChip | 활성 상태의 개수 글자색이 Semantic 토큰이 아닌 팔레트 값 `text-[var(--color-primary-100)]`이라 테마가 바뀌어도 따라 바뀌지 않는다. |
 | APagination | `<select>`는 `styles/base.css`의 `select:focus` 규칙도 받아 포커스 중 테두리 색이 `focus-ring`으로 바뀐다. 이전/다음 버튼은 테두리 색이 그대로라 링 안쪽 모양이 조금 다르다. 마우스로 클릭해 포커스한 경우 `<select>`는 테두리 색만 바뀌고 링은 표시되지 않을 수 있다. |
 | ASlider | 그려진 손잡이(20px)와 브라우저 네이티브 손잡이의 크기가 달라, 클릭한 위치와 손잡이 위치가 몇 픽셀 어긋날 수 있다(확인 필요). |

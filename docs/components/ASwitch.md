@@ -51,5 +51,6 @@ const on = ref(true)
 
 ## Notes
 
+- `class`, `style`은 바깥 label에, `aria-label`, `id` 같은 나머지 속성은 실제 스위치 버튼에 전달된다. 라벨 문구 없이 쓸 때는 `aria-label`을 준다.
 - `name`이 있으면 숨은 `<input type="hidden">`으로 값을 제출한다. 켜져 있으면 `value`를, 꺼져 있으면 `offValue`가 지정된 경우에만 `offValue`를 싣는다. `offValue`가 없으면 네이티브 checkbox처럼 꺼졌을 때 아무 값도 제출되지 않는다.
 - 폼 값은 숨은 input으로 제출한다. 네이티브 checkbox가 아니므로 `required` 검증이나 `<form>` reset에는 반응하지 않는다.

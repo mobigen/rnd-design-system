@@ -6,7 +6,9 @@
       aria-haspopup="menu"
       :aria-expanded="open"
       :aria-controls="open ? menuId : undefined"
-      class="h-control-xl px-4 rounded-md bg-action-secondary-bg text-action-secondary-text border border-action-secondary-border text-base box-border cursor-pointer hover:bg-bg-surface-hover focus-visible:outline-none focus-visible:ring-2! focus-visible:ring-focus-ring disabled:cursor-not-allowed disabled:bg-bg-disabled disabled:text-text-disabled disabled:border-border-disabled disabled:hover:bg-bg-disabled"
+      :aria-label="ariaLabel || undefined"
+      class="inline-flex items-center justify-center gap-2 rounded-md bg-action-secondary-bg text-action-secondary-text border border-action-secondary-border box-border cursor-pointer hover:bg-bg-surface-hover focus-visible:outline-none focus-visible:ring-2! focus-visible:ring-focus-ring disabled:cursor-not-allowed disabled:bg-bg-disabled disabled:text-text-disabled disabled:border-border-disabled disabled:hover:bg-bg-disabled"
+      :class="sizeClass"
       :disabled="disabled"
       @click="toggle"
       @keydown.down.prevent="openMenu"
@@ -57,7 +59,7 @@
 </template>
 
 <script setup>
-import { ref, nextTick, useId, onMounted, onUnmounted } from 'vue'
+import { ref, computed, nextTick, useId, onMounted, onUnmounted } from 'vue'
 import { moveFocus } from './utils/focus.js'
 import { useFloating } from './utils/floating.js'
 
@@ -72,6 +74,14 @@ const props = defineProps({
   disabled: { type: Boolean, default: false },
   /* 메뉴 너비(CSS 값) */
   width: { type: String, default: '240px' },
+  /* 트리거 크기. AButton 의 size 와 같은 값이며 기본 xl 은 size prop 이 없던 때의 모양과 같다 */
+  size: {
+    type: String,
+    default: 'xl',
+    validator: (v) => ['sm', 'md', 'lg', 'xl'].includes(v)
+  },
+  /* 트리거 버튼의 접근성 이름. 트리거에 글자 없이 아이콘만 넣을 때 쓴다 */
+  ariaLabel: { type: String, default: '' },
   /* 메뉴를 트리거의 어느 쪽 끝에 맞출지 */
   align: {
     type: String,
@@ -81,6 +91,15 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['select'])
+
+/* 트리거 높이를 옆에 놓인 AButton 과 맞추려고 AButton 의 SIZE 표와 같은 값을 둔다. 중복 정의라 AButton 이 바뀌면 함께 고친다(BACKLOG.md) */
+const SIZE = {
+  sm: 'h-control-sm px-3 text-sm',
+  md: 'h-control-md px-3 text-sm',
+  lg: 'h-control-lg px-4 text-base',
+  xl: 'h-control-xl px-4 text-base'
+}
+const sizeClass = computed(() => SIZE[props.size] || SIZE.xl)
 
 const open = ref(false)
 const root = ref(null)

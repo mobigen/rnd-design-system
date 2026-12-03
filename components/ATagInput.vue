@@ -18,7 +18,7 @@
     >
       <span
         v-for="(tag, i) in modelValue"
-        :key="tag"
+        :key="tagKeys[i]"
         class="inline-flex items-center gap-0.5 max-w-full h-6 pl-2 rounded-sm border border-border-default bg-bg-surface text-xs"
         :class="disabled ? 'pr-2 text-text-disabled' : 'pr-0.5 text-text-primary'"
       >
@@ -45,6 +45,7 @@
         :aria-required="required || undefined"
         :placeholder="modelValue.length ? '' : placeholder"
         :disabled="disabled"
+        :readonly="isFull && !draft"
         :value="draft"
         class="flex-1 min-w-20 h-6 px-1 border-0! bg-transparent text-text-primary outline-none placeholder:text-text-tertiary disabled:cursor-not-allowed"
         @input="onInput"
@@ -70,7 +71,7 @@ defineOptions({ inheritAttrs: false })
 
 const props = defineProps({
   modelValue: { type: Array, default: () => [] },
-  /* 0 이면 제한하지 않는다. 다 차면 입력칸이 비활성으로 바뀐다 */
+  /* 0 이면 제한하지 않는다. 다 차면 입력칸이 읽기 전용으로 바뀐다 */
   maxTags: { type: Number, default: 0 },
   /* 입력하면 태그로 끊는 글자. Enter 는 항상 끊는다 */
   separators: { type: Array, default: () => [','] },
@@ -85,6 +86,8 @@ const props = defineProps({
   required: { type: Boolean, default: false },
   disabled: { type: Boolean, default: false },
   removeLabel: { type: String, default: '삭제' },
+  /* maxTags 만큼 차서 더 넣을 수 없을 때 보조기기에 알리는 글 */
+  maxReachedLabel: { type: String, default: '최대 개수에 도달해 더 추가할 수 없음' },
   size: {
     type: String,
     default: 'xl',
@@ -120,6 +123,20 @@ const inputEl = ref(null)
 const draft = ref('')
 const announcement = ref('')
 
+/* disabled 로 바꾸면 포커스가 빠져 Backspace 로 지울 수 없으므로 읽기 전용으로 막는다.
+   입력 중이던 글이 남아 있으면 고치거나 지울 수 있게 그때는 막지 않는다 */
+const isFull = computed(() => props.maxTags > 0 && props.modelValue.length >= props.maxTags)
+
+/* allowDuplicates 로 같은 글이 여러 번 들어와도 key 가 겹치지 않게, 같은 글이 몇 번째로 나왔는지를 붙인다 */
+const tagKeys = computed(() => {
+  const seen = new Map()
+  return props.modelValue.map((tag) => {
+    const n = seen.get(tag) ?? 0
+    seen.set(tag, n + 1)
+    return `${tag}\u0000${n}`
+  })
+})
+
 function addTags(texts) {
   const next = [...props.modelValue]
   const added = []
@@ -133,7 +150,8 @@ function addTags(texts) {
   }
   if (added.length) {
     emit('update:modelValue', next)
-    announcement.value = `${added.join(', ')} 추가됨`
+    const full = props.maxTags && next.length >= props.maxTags
+    announcement.value = `${added.join(', ')} 추가됨${full ? `. ${props.maxReachedLabel}` : ''}`
   }
 }
 

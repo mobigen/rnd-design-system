@@ -8,3 +8,4 @@ package-lock.json
 figma/variables.json
 docs/.vitepress/cache
 docs/.vitepress/dist
+ai/components

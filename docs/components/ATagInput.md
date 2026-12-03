@@ -38,6 +38,7 @@ const keywords = ref(['대기질', '미세먼지'])
 | `required` | true, false |
 | `disabled` | true, false |
 | `removeLabel` | String |
+| `maxReachedLabel` | String |
 | `size` | sm, md, lg, xl |
 
 ## Events
@@ -57,3 +58,4 @@ const keywords = ref(['대기질', '미세먼지'])
 - 입력칸이 비어 있을 때 Backspace를 누르면 마지막 태그가 지워진다.
 - 같은 태그는 한 번만 들어간다. 중복을 허용하려면 `allowDuplicates`를 켠다.
 - `maxTags`를 넘는 태그는 추가되지 않는다. 도움말 자리에 현재 개수가 함께 표시된다.
+- `maxTags`만큼 차면 입력칸이 읽기 전용이 되고, 보조기기에 `maxReachedLabel`을 알린다. 포커스는 남아 있어 Backspace로 마지막 태그를 지울 수 있다.

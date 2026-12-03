@@ -9,6 +9,43 @@
 
 ## [Unreleased]
 
+### 추가
+
+- LLM 작업 안내 `ai/` 를 패키지에 넣는다. 지켜야 할 규칙(`rules.md`), 상황별 컴포넌트 선택표(`choosing.md`), 과제 프로젝트 연결 방법(`setup.md`), 컴포넌트별 문서(`components/`)가 있다. 컴포넌트별 문서는 쓰는 경우, 쓰지 않는 경우, 규칙, 타입, 예시, 알려진 한계를 한 파일에 모은 것이다.
+- 상태 채움 색 토큰 `color-status-{success,warning,danger,info}-solid`. 진행 막대, 상태 점처럼 면을 채울 때 쓴다. 글자색 토큰(`-text`)을 채움에 대신 쓰지 않는다.
+- `AProgress`: `tone` prop(primary, success, warning, danger, info).
+- `AAvatar`: `size`에 `xl`(56px), `2xl`(80px) 추가.
+- `ADataTable`: 열 옵션 `wrap`. 긴 글을 말줄임하지 않고 줄바꿈한다.
+- `ADataTable`: `multiple` prop 으로 여러 행을 고른다. 맨 앞에 체크박스 열과 전체 선택이 생기고 `v-model` 은 id 배열이 된다. 문구는 `selectAllLabel`, `rowSelectLabel` 로 바꾼다. `ASelectionBar` 와 함께 쓴다.
+- `AAlertDialog`: `loading`, `closeOnConfirm` prop. `closeOnConfirm` 을 끄면 확인을 눌러도 닫히지 않아 처리 중 표시를 창 안에 보여 줄 수 있다.
+- `ADropdownMenu`: 트리거 `size`(sm, md, lg, xl), 트리거 접근성 이름 `ariaLabel`.
+- `ALineTabs`: 패널 슬롯. 슬롯을 주면 `role="tabpanel"` 패널을 그리고 탭과 연결한다. 접근성 이름 `ariaLabel`.
+- `AMenubar`: 접근성 이름 `ariaLabel`. 루트에 `role="toolbar"` 를 붙인다.
+- `ACalendar`, `ADatePicker`: `locale` prop.
+- `ATreeView`: 지연 로딩. 노드의 `hasChildren`, `loading` 과 `expand` 이벤트로 펼칠 때 하위 항목을 불러온다.
+- `ATagInput`: `maxReachedLabel`. 최대 개수에 닿으면 입력칸을 읽기 전용으로 바꾸고 알린다.
+- `AFileUpload`: `ariaLabel`, `requiredLabel`. 여러 파일을 받을 때 같은 이름의 파일은 `reject`(사유 `duplicate`)로 거절한다.
+- 문서 사이트를 GitHub Pages(https://mobigen.github.io/rnd-design-system/)에 올리는 워크플로 `.github/workflows/docs.yml`. 하위 경로는 빌드할 때 `DOCS_BASE` 로 준다.
+
+### 변경
+
+- `ADataTable`: 밀도별 행 높이를 최소 높이로 바꾼다. 한 줄 행은 높이가 그대로이고, 두 줄 셀은 행이 늘어난다.
+- `ALineTabs`: 탭이 폭을 넘치면 잘리지 않고 가로로 스크롤한다. 선택된 탭은 보이는 위치로 옮긴다.
+- `ACommand`: 입력창 글자를 11px에서 목록 항목과 같은 13px로 키운다.
+- 기본 문구를 한국어로 바꾼다: `AAlertDialog`(제목, 설명, 버튼), `APagination`(이전, 다음, 페이지당 개수 문구), `ACommand`, `ACombobox`(placeholder). 문구 prop 을 넘기던 곳은 영향이 없다.
+- `ACalendar`: `<html lang>` 이 없을 때 월과 요일 이름을 영어 대신 한국어로 표시한다.
+- `ALineTabs`, `AMenubar`: `v-model` 초기값이 없으면 처음 화면에 표시된 항목 값을 `update:modelValue` 로 한 번 보낸다.
+- `AContextMenu`: 메뉴 아이콘을 13px 에서 `ADropdownMenu` 와 같은 16px 로 키운다.
+
+### 수정
+
+- `ADataTable`: 셀 슬롯 안의 `ACheckbox` 라벨을 눌러도 행이 함께 선택되지 않는다.
+- `ATagInput`: `allowDuplicates` 에서 같은 태그가 둘 이상일 때 화면이 어긋나던 문제.
+- `ASlider`: `showValue` 의 표시 값(단위 포함)을 보조기기에도 `aria-valuetext` 로 알린다.
+- `ADropdownMenu`: 트리거 안의 아이콘과 글자를 세로 가운데로 맞춘다.
+- 문서: `AFormField` 예시가 `ACheckbox` 에 없는 `label` prop 을 쓰던 것을 슬롯으로 고친다.
+- `ASwitch`: `aria-label`, `id` 등 속성이 바깥 label 대신 실제 스위치 버튼에 전달된다. `class`, `style`은 이전처럼 label에 붙는다.
+
 ## [0.2.0] - 2026-12-02
 
 ### 추가

@@ -86,6 +86,61 @@ function extractJsonl(text) {
 }
 ````
 
+Python 서버도 같은 파일을 읽는다. 서버 저장소에 `node_modules`가 없으면 배포할 때 `system-prompt.md`를 서버로 복사하고 경로를 `A2UI_SYSTEM_PROMPT`로 준다. 패키지를 올릴 때마다 복사본도 바꿔야 평가한 프롬프트와 어긋나지 않는다.
+
+````python
+import json
+import os
+import re
+from pathlib import Path
+
+# 프론트 저장소의 node_modules 에서 읽거나, 배포할 때 서버로 복사한 파일 경로를 환경 변수로 준다
+PROMPT_PATH = Path(
+    os.environ.get(
+        "A2UI_SYSTEM_PROMPT",
+        "node_modules/@mobigen/rnd-design-system/a2ui/catalog/system-prompt.md",
+    )
+)
+SYSTEM_PROMPT = PROMPT_PATH.read_text(encoding="utf-8")
+
+MESSAGE_KINDS = {"createSurface", "updateComponents", "updateDataModel", "deleteSurface"}
+JSONL_BLOCK = re.compile(r"```(?:jsonl|json)?\s*\n([\s\S]*?)```")
+
+
+def extract_messages(text: str) -> list:
+    """LLM 답에서 jsonl 블록을 꺼내 메시지 목록으로 바꾼다. 형식이 틀리면 ValueError."""
+    match = JSONL_BLOCK.search(text)
+    body = match.group(1) if match else text
+    messages = []
+    for number, line in enumerate(body.splitlines(), start=1):
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            message = json.loads(line)
+        except json.JSONDecodeError as error:
+            raise ValueError(f"{number}번째 줄을 읽을 수 없습니다: {error}") from error
+        # 최소 검사만 한다. 전체 스키마 검사는 프론트 렌더러가 한다
+        if message.get("version") != "1.0" or not MESSAGE_KINDS & message.keys():
+            raise ValueError(f"{number}번째 줄이 A2UI v1.0 메시지가 아닙니다")
+        messages.append(message)
+    return messages
+
+
+def handle_renderer_message(message: dict) -> None:
+    """프론트에서 온 메시지를 처리한다. action 은 버튼, error 는 렌더러 오류다."""
+    if "action" in message:
+        action = message["action"]
+        name, context = action["name"], action.get("context", {})
+        if name == "submit_room_booking":
+            ...  # context["date"] 등으로 예약을 저장하고, 결과를 LLM 에 넘겨 화면 수정 메시지를 받는다
+    elif "error" in message:
+        ...  # code, message 를 기록한다. 필요하면 LLM 에 알려 화면을 다시 만들게 한다
+````
+
+- Python 예시는 3.9 이상에서 동작한다. 외부 패키지가 필요 없다.
+- `extract_messages`는 버전과 메시지 종류만 본다. 속성까지 보는 v1.0 스키마 검사는 Node(`@a2ui/web_core/v1_0`)에만 있다. Python 에서 같은 검사를 하려면 A2UI 저장소의 JSON Schema 를 쓰는 방법을 따로 확인해야 한다(**확인 필요**).
+
 - 시스템 프롬프트는 약 4만 자(1만 토큰 안팎)로 요청마다 같다. 쓰는 LLM API 가 프롬프트 캐시를 지원하면 켠다.
 - 기존 화면을 고치게 할 때는 지금 보이는 메시지(또는 surfaceId 와 데이터 모델)를 사용자 메시지에 함께 넣는다. 평가 시나리오 10번(`eval/a2ui/scenarios.mjs`)이 예시다.
 - 렌더러는 `host.capabilities()`로 지원 카탈로그 ID 를 알린다. 전달 위치(A2A metadata 등)는 전송 방식에 따라 다르다.

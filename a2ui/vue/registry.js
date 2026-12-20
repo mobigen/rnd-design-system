@@ -1,0 +1,157 @@
+import { h } from 'vue'
+import { isComponentNode } from '@a2ui/web_core'
+import {
+  AAlert,
+  ABadge,
+  AButton,
+  ACard,
+  ACheckbox,
+  AFormField,
+  AInput,
+  ALineTabs,
+  ARadioGroup,
+  ASelect,
+  ATextarea
+} from '../../components/index.js'
+import A2uiText from './primitives/A2uiText.vue'
+import A2uiStack from './primitives/A2uiStack.vue'
+import A2uiDivider from './primitives/A2uiDivider.vue'
+import { unwrap, setterOf } from './signals.js'
+
+// A2UI 컴포넌트 타입 → 디자인 시스템 컴포넌트 변환표. a2ui/core/catalog.js 의 목록과 항상 같아야 한다.
+//
+// 각 항목은 (p, ctx) 를 받아 VNode 를 돌려준다.
+// - p: web_core 가 해석한 props. 바인딩은 ResolvedBinding, action 은 함수, 자식은 노드, 검증 결과는 isValid/validationErrors
+// - ctx.renderChild(node): 자식 노드 그리기
+// - ctx.key: 이 노드의 화면 상태 키 (surfaceState.stateKey)
+// - ctx.state: surface 화면 상태 (touched, ui)
+
+const BUTTON_VARIANT = { primary: 'primary', default: 'secondary', borderless: 'ghost' }
+
+function renderChildren(list, ctx) {
+  return (list ?? []).filter(isComponentNode).map(ctx.renderChild)
+}
+
+function renderOne(child, ctx) {
+  return isComponentNode(child) ? ctx.renderChild(child) : null
+}
+
+// 만진 입력에만 첫 번째 검증 오류를 보여 준다
+function visibleError(p, ctx) {
+  if (p.isValid !== false || !ctx.state?.touched.has(ctx.key)) return undefined
+  return p.validationErrors?.[0]
+}
+
+function touch(ctx) {
+  ctx.state?.touched.add(ctx.key)
+}
+
+export const registry = {
+  Column: (p, ctx) => h(A2uiStack, { direction: 'column', justify: p.justify, align: p.align }, () => renderChildren(p.children, ctx)),
+
+  Row: (p, ctx) => h(A2uiStack, { direction: 'row', justify: p.justify, align: p.align }, () => renderChildren(p.children, ctx)),
+
+  Text: (p) => h(A2uiText, { text: String(unwrap(p.text) ?? ''), variant: p.variant }),
+
+  Divider: (p) => h(A2uiDivider, { axis: p.axis }),
+
+  Card: (p, ctx) => h(ACard, { width: '100%' }, { default: () => renderOne(p.child, ctx) }),
+
+  // 버튼 자신의 @checks 가 실패하면 누를 수 없다(스펙). 라벨은 자식 Text 가 그린다.
+  Button: (p, ctx) =>
+    h(
+      AButton,
+      {
+        variant: BUTTON_VARIANT[p.variant] ?? 'secondary',
+        disabled: p.isValid === false,
+        onClick: () => p.action?.()
+      },
+      { default: () => renderOne(p.child, ctx) }
+    ),
+
+  // 입력 칸을 벗어날 때 touched 로 표시한다. 그 전에는 오류를 보여 주지 않는다.
+  TextField: (p, ctx) => {
+    const common = {
+      label: unwrap(p.label),
+      placeholder: unwrap(p.placeholder),
+      modelValue: String(unwrap(p.value) ?? ''),
+      error: visibleError(p, ctx),
+      'onUpdate:modelValue': setterOf(p.value)
+    }
+    const field =
+      p.variant === 'longText'
+        ? h(ATextarea, common)
+        : h(AInput, { ...common, type: p.variant === 'number' ? 'number' : p.variant === 'obscured' ? 'password' : 'text' })
+    return h('div', { class: 'contents', onFocusout: () => touch(ctx) }, [field])
+  },
+
+  CheckBox: (p, ctx) =>
+    h(
+      ACheckbox,
+      {
+        modelValue: Boolean(unwrap(p.value)),
+        'onUpdate:modelValue': (v) => {
+          touch(ctx)
+          setterOf(p.value)(v)
+        }
+      },
+      { default: () => unwrap(p.label) }
+    ),
+
+  // 단일 선택이고 선택지가 5개 이하면 ARadioGroup, 그 밖은 ASelect (ai/choosing.md 기준)
+  ChoicePicker: (p, ctx) => {
+    const options = (p.options ?? []).map((o) => ({ value: o.value, label: String(unwrap(o.label) ?? o.value) }))
+    const selected = unwrap(p.value) ?? []
+    const set = (next) => {
+      touch(ctx)
+      setterOf(p.value)(next)
+    }
+    const label = unwrap(p.label)
+    if (p.variant !== 'multipleSelection' && options.length <= 5) {
+      // ARadioGroup 에는 label, error prop 이 없다(디자인 시스템 공백). 직접 빨간 글자를 그리지 않도록
+      // AFormField 로 감싸고, 슬롯 attrs 와 aria-labelledby 를 radiogroup 에 붙인다(ai/components/AFormField.md 규칙).
+      return h(
+        AFormField,
+        { label, error: visibleError(p, ctx) },
+        {
+          default: ({ attrs, labelId }) =>
+            h(ARadioGroup, {
+              ...attrs,
+              'aria-labelledby': label ? labelId : undefined,
+              options,
+              modelValue: selected[0] ?? null,
+              'onUpdate:modelValue': (v) => set(v == null ? [] : [v])
+            })
+        }
+      )
+    }
+    const multiple = p.variant === 'multipleSelection'
+    return h(ASelect, {
+      label,
+      options,
+      multiple,
+      error: visibleError(p, ctx),
+      modelValue: multiple ? selected : (selected[0] ?? ''),
+      'onUpdate:modelValue': (v) => set(Array.isArray(v) ? v : [v])
+    })
+  },
+
+  // 탭 패널은 렌더러가 그린다. 선택 상태는 화면 상태라 데이터 모델에 두지 않고 surface 화면 상태에 둔다.
+  Tabs: (p, ctx) => {
+    const tabs = (p.tabs ?? []).map((t, i) => ({ label: String(unwrap(t.title) ?? ''), value: String(i), child: t.child }))
+    const current = ctx.state?.ui.get(ctx.key) ?? '0'
+    const active = tabs.find((t) => t.value === current) ?? tabs[0]
+    return h('div', { class: 'flex flex-col gap-4' }, [
+      h(ALineTabs, {
+        tabs: tabs.map(({ label, value }) => ({ label, value })),
+        modelValue: active?.value ?? null,
+        'onUpdate:modelValue': (v) => ctx.state?.ui.set(ctx.key, v)
+      }),
+      active ? renderOne(active.child, ctx) : null
+    ])
+  },
+
+  Alert: (p) => h(AAlert, { variant: p.variant ?? 'info', title: unwrap(p.title), description: unwrap(p.description) }),
+
+  Badge: (p) => h(ABadge, { tone: p.tone ?? 'default' }, { default: () => unwrap(p.text) })
+}

@@ -25,6 +25,7 @@
 - `ATreeView`: 지연 로딩. 노드의 `hasChildren`, `loading` 과 `expand` 이벤트로 펼칠 때 하위 항목을 불러온다.
 - `ATagInput`: `maxReachedLabel`. 최대 개수에 닿으면 입력칸을 읽기 전용으로 바꾸고 알린다.
 - `AFileUpload`: `ariaLabel`, `requiredLabel`. 여러 파일을 받을 때 같은 이름의 파일은 `reject`(사유 `duplicate`)로 거절한다.
+- A2UI 렌더러 PoC `a2ui/`(배포 패키지에는 넣지 않는다). 에이전트가 보낸 A2UI v1.0 메시지를 디자인 시스템 컴포넌트로 그린다. 카탈로그 개발 서버의 `/a2ui.html`에서 확인하고, `npm run check:a2ui`(`release:check`에 포함)로 검사한다. 설계와 진행 상황은 `A2UI_POC_DESIGN.md`에 있다.
 - 문서 사이트를 https://rnd-design-system.pages.dev/ (Cloudflare Pages)에 공개한다. GitHub Pages 용 워크플로 `.github/workflows/docs.yml` 도 두며, 하위 경로는 빌드할 때 `DOCS_BASE` 로 준다.
 
 ### 변경

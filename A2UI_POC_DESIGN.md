@@ -1,7 +1,7 @@
 # A2UI 접목 PoC 설계 초안
 
 - 작성일: 2026-12-20
-- 상태: 초안 (검토 전)
+- 상태: 1단계 완료, 2단계 일부 선반영 (17절)
 - 대상: `@mobigen/rnd-design-system` v0.2.0
 
 ---
@@ -213,6 +213,7 @@ playground/a2ui/    JSONL 붙여넣기 → 렌더링 → 송신 메시지 로그
 ```
 
 - 저장소 관례(JS + `.d.ts`, 생성 파일 수정 금지)를 따른다.
+- 1단계에서 실제로 만든 구성은 17.1절에 있다. `catalog/`, `build-a2ui-catalog.mjs`는 3단계에서 만든다.
 - 배포 진입점은 `@mobigen/rnd-design-system/a2ui`로 하고, `@a2ui/web_core`는 이 진입점에만 의존한다. 코어 패키지 사용자에게는 영향이 없다.
 
 ## 9. 단계별 계획 (예상)
@@ -336,14 +337,66 @@ playground/a2ui/    JSONL 붙여넣기 → 렌더링 → 송신 메시지 로그
 | 5 | 기본 `email` 검사는 빈 값도 실패로 본다 | 선택 입력은 `or(not(required), email)` 형태로 쓰도록 카탈로그 `instructions`에 적는다 |
 | 6 | 부모가 교체되면 자식 노드도 새로 만들어져, 탭 선택 같은 **렌더러 로컬 상태가 초기화**된다 | 유지가 필요한 화면 상태는 `componentId` 기준 저장소에 둔다 (1단계) |
 | 7 | 기본 카탈로그 `Text`는 `caption`, `body` 두 가지뿐이라 제목을 표현할 수 없다 | rnd 카탈로그 `Text`에 `variant: heading` 등을 추가하거나 `Heading`을 따로 둔다 |
-| 8 | 접근성 트리에서 렌더링한 체크박스의 이름이 "on"으로, 라디오 이름이 value로 읽혔다 | 렌더러 문제인지, 디자인 시스템 컴포넌트 문제인지, 도구 표시 문제인지 **확인 필요** |
+| 8 | 접근성 트리에서 렌더링한 체크박스의 이름이 "on"으로, 라디오 이름이 value로 읽혔다 | 렌더러 문제가 아니다. A2UI 없이 디자인 시스템 카탈로그 페이지의 `ACheckbox`에서도 같게 보이고, `input.labels[0].textContent`에는 라벨 글자가 들어 있다. 검사 도구의 표시 방식으로 판단한다. 실제 스크린 리더 확인은 **확인 필요** |
 
 ### 16.6 다음 단계로 넘길 것
 
 - 1단계 범위는 그대로 둔다. 위 1~3번은 스파이크에서 이미 해결했으므로 1단계 골격에 그대로 가져간다.
 - 4, 6, 7번은 1단계 작업 항목에 추가한다.
 - 동적 import 분리는 3단계(패키지 진입점 구성)에서 처리한다.
-- 8번은 1단계 시작 전에 원인을 확인한다.
+- 8번은 1단계 시작 전에 확인했다(16.5 표).
+
+## 17. 1단계 결과 (2026-12-20)
+
+### 17.1 구성
+
+```
+a2ui/
+  core/catalog.js      rnd 카탈로그 (기본 카탈로그 스키마 재사용 + Text, Alert, Badge)
+  core/host.js         createA2uiHost: MessageProcessor 래퍼, 송신 통로 하나(send), 오류 중복 제거
+  vue/signals.js       useSignal, unwrap, setterOf
+  vue/surfaceState.js  surface 단위 화면 상태 (touched, ui)
+  vue/A2uiSurface.vue  NodeResolver 로 트리를 풀고 루트를 그린다
+  vue/A2uiNode.js      노드 하나. 상태별 분기(unknown-type, pending, resolved)
+  vue/registry.js      타입 → 디자인 시스템 컴포넌트 변환표 (12종)
+  vue/primitives/      A2uiStack(Row, Column), A2uiText, A2uiDivider
+  vue/useA2uiHost.js   Vue 용 래퍼 (surface 목록을 ref 로)
+  fixtures/index.js    시나리오 5종 (플레이그라운드와 검사 스크립트가 함께 쓴다)
+playground/a2ui.html   목 에이전트 → 렌더링 → 송신 메시지, 데이터 모델 확인 화면
+scripts/check-a2ui.mjs 브라우저 없는 검사 11건 (`npm run check:a2ui`, `release:check`에 포함)
+```
+
+- `@a2ui/web_core`(0.18.0 고정)와 `zod`는 `devDependencies`에만 둔다. `a2ui/`는 `package.json`의 `files`, `exports`에 넣지 않아 배포 패키지에 들어가지 않는다(`npm pack --dry-run`으로 확인). 배포 진입점은 3단계에서 정한다.
+- 플레이그라운드는 카탈로그 개발 서버(`npm run dev`)의 `/a2ui.html`에서 연다.
+- `spike/a2ui/`는 이 구성으로 옮겼으므로 지운다. 기록은 Git 이력과 16절에 남는다.
+
+### 17.2 16.5절 발견 반영
+
+| # | 반영 결과 |
+|---|---|
+| 1~3 | 스파이크 해결 방식을 그대로 옮겼다 |
+| 4 | 입력 칸을 벗어나거나(focusout) 값을 바꾼 뒤에만 오류를 보인다. 제출 버튼은 `@checks`가 실패하면 비활성이라 "제출 시도 뒤 표시"는 생기지 않는다 |
+| 5 | fixture 의 선택 이메일을 `or(not(required), email)`로 썼고 빈 값 통과를 검사 스크립트로 확인한다. 카탈로그 `instructions` 문구는 3단계 |
+| 6 | 화면 상태를 surface 단위 저장소에 `componentId@dataPath` 키로 둔다. 루트 교체 뒤에도 탭 선택이 유지됨을 확인했다 |
+| 7 | rnd `Text`에 `variant: title, heading, body, caption`을 두었다. 기본 카탈로그와 이름이 같은 `Text`를 rnd 스키마로 바꾼 것이다 |
+
+### 17.3 1단계에서 새로 발견한 것
+
+| # | 발견 | 반영 |
+|---|---|---|
+| 9 | 메시지 처리 오류(`VALIDATION_FAILED`, `INTEGRITY_ERROR`)는 `outboundListener`, `surface.onError`, `processMessagesWithErrors` 반환값 **세 곳에 모두** 나온다 | 호스트가 같은 작업 단위 안에서 `code`, `surfaceId`, `message`가 같은 오류를 한 번만 보낸다 |
+| 10 | `UNKNOWN_COMPONENT_TYPE`은 메시지를 처리할 때가 아니라 **노드를 해석할 때**(화면에 그릴 때) 나온다. 화면이 없으면 에이전트도 모른다 | 3단계에서 카탈로그 검증을 메시지 처리 단계로 당길지 검토한다 (**확인 필요**: web_core 설정으로 가능한지) |
+| 11 | `ARadioGroup`에는 `label`, `error` prop 이 없다 | `AFormField`로 감싸고 슬롯 `attrs`, `aria-labelledby`를 붙였다(`ai/components/AFormField.md` 규칙). 디자인 시스템에 prop 을 더할지는 따로 정한다 |
+
+### 17.4 2단계 범위 조정
+
+- 계획상 2단계였던 `@checks`, action 송신, error 송신, fixture 5종은 1단계에서 함께 끝냈다.
+- 2단계에 남은 것
+  - 6.2절 13종 중 `Switch`, `DataTable`
+  - 6.2절과 다르게 둔 것: `Row`, `Column` 간격은 고정값(가로 12px, 세로 16px)이고 에이전트가 정하지 않는다. `Card`의 `title`, `description`, `elevation`과 `Button`의 `size`, `loading`은 아직 받지 않는다(기본 카탈로그 스키마를 그대로 쓰기 때문). 넣을지는 3단계 카탈로그 설계와 함께 정한다
+  - 송신 메시지의 v1.0 JSON Schema 검증
+  - 대기 중 표시(스켈레톤) 크기를 컴포넌트 종류에 맞추기
+- Vue 화면 자동 검사는 여전히 없다. 테스트 러너 도입 여부(15절)는 결정이 필요하다.
 
 ## 참고 자료
 

@@ -129,6 +129,8 @@ input.value?.focus()
 - 디자인 시스템을 바꾸려고 `node_modules` 를 고치지 않는다.
 ```
 
+LLM 이 실행 중에 화면 구성을 정하는 서비스라면 [A2UI](a2ui.md) 도 참고하세요.
+
 ## 다크 테마
 
 `<html>` 에 `data-theme="dark"` 를 붙이면 다크 테마로 바뀝니다. 자세한 내용은 [Token Guide](tokens-guide.md#다크-테마)를 참고하세요.

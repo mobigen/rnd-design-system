@@ -18,6 +18,7 @@ import {
 import A2uiText from './primitives/A2uiText.vue'
 import A2uiStack from './primitives/A2uiStack.vue'
 import A2uiDivider from './primitives/A2uiDivider.vue'
+import A2uiButtonLabel from './primitives/A2uiButtonLabel.vue'
 import { unwrap, setterOf } from './signals.js'
 
 // A2UI 컴포넌트 타입 → 디자인 시스템 컴포넌트 변환표. a2ui/core/catalog.js 의 목록과 항상 같아야 한다.
@@ -70,7 +71,7 @@ export const registry = {
         loading: Boolean(unwrap(p.loading)),
         onClick: () => p.action?.()
       },
-      { default: () => renderOne(p.child, ctx) }
+      { default: () => h(A2uiButtonLabel, null, () => renderOne(p.child, ctx)) }
     ),
 
   // 입력 칸을 벗어날 때 touched 로 표시한다. 그 전에는 오류를 보여 주지 않는다.

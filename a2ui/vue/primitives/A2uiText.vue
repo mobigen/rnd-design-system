@@ -1,5 +1,6 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, inject } from 'vue'
+import { IN_BUTTON } from './keys.js'
 
 // A2UI Text. 글자 크기, 굵기, 색은 디자인 시스템 토큰 유틸리티만 쓴다.
 const props = defineProps({
@@ -14,7 +15,9 @@ const VARIANTS = {
   body: { tag: 'p', class: 'text-base text-text-primary' },
   caption: { tag: 'p', class: 'text-sm text-text-tertiary' }
 }
-const variant = computed(() => VARIANTS[props.variant] ?? VARIANTS.body)
+// 버튼 라벨이면 버튼이 정한 글자색, 크기, 굵기를 그대로 따른다(A2uiButtonLabel)
+const inButton = inject(IN_BUTTON, false)
+const variant = computed(() => (inButton ? { tag: 'span', class: '' } : (VARIANTS[props.variant] ?? VARIANTS.body)))
 </script>
 
 <template>

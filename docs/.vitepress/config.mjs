@@ -55,6 +55,7 @@ export default defineConfig({
           { text: 'Figma Library', link: '/figma' }
         ]
       },
+      { text: 'AI', items: [{ text: 'A2UI', link: '/a2ui' }] },
       {
         text: 'Foundations',
         items: [

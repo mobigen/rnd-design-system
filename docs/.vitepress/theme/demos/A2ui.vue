@@ -4,13 +4,17 @@ import AButton from '../../../../components/AButton.vue'
 import ACodeBlock from '../../../../components/ACodeBlock.vue'
 import { A2uiSurface, useA2uiHost } from '../../../../a2ui/vue/index.js'
 import { fixtures } from '../../../../a2ui/fixtures/index.js'
+import { examples as promptExamples } from '../../../../a2ui/catalog/examples.js'
 
 // A2UI 문서의 라이브 예시. 에이전트 서버 대신 확인용 메시지(fixtures)를 넣어,
 // 같은 JSON 이 디자인 시스템 컴포넌트로 그려지고 버튼을 누르면 어떤 메시지가 나가는지 보여 준다.
 // 메시지가 여러 단계로 나뉜 시나리오는 첫 화면만으로 뜻이 통하는 1번(입력 폼)과 6번(표와 설정)만 쓴다.
+// 삭제는 시스템 프롬프트의 작성 예시를 그대로 써서, 에이전트에게 보여 주는 예시와 문서의 예시가 어긋나지 않게 한다.
+const deleteExample = promptExamples.find((e) => e.title === '되돌릴 수 없는 동작')
 const examples = [
   { key: 'form', label: '입력 폼', fixture: fixtures[0] },
-  { key: 'table', label: '표와 설정', fixture: fixtures[5] }
+  { key: 'table', label: '표와 설정', fixture: fixtures[5] },
+  { key: 'delete', label: '삭제 확인', fixture: { messages: deleteExample.turns[0].output } }
 ]
 
 const current = ref(examples[0])

@@ -1,0 +1,12 @@
+{
+  "name": "a2ui-vue-spike",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5195 --strictPort",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@a2ui/web_core": "0.18.0"
+  }
+}

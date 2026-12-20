@@ -1,0 +1,356 @@
+# A2UI 접목 PoC 설계 초안
+
+- 작성일: 2026-12-20
+- 상태: 초안 (검토 전)
+- 대상: `@mobigen/rnd-design-system` v0.2.0
+
+---
+
+## 1. 목적
+
+에이전트(LLM)가 A2UI 메시지로 화면을 기술하면, 이 디자인 시스템의 `A*` 컴포넌트로 그려지는 **Vue 3 렌더러**를 만들 수 있는지 검증한다.
+
+PoC로 확인할 것은 세 가지다.
+
+1. A2UI v1.0 메시지를 받아 `A*` 컴포넌트 트리로 렌더링할 수 있는가
+2. 입력값 양방향 바인딩과 사용자 액션 전송이 스펙대로 동작하는가
+3. 디자인 시스템 타입(`types/index.d.ts`)에서 A2UI 카탈로그를 자동 생성하고, LLM이 그 카탈로그로 쓸 만한 화면을 만드는가
+
+## 2. 전제
+
+| 항목 | 내용 |
+|---|---|
+| 대상 스펙 | **A2UI v1.0** (`specification/versions.json` 기준 `current`. v0.9.1은 `previous`, v0.8은 `deprecated`) |
+| 렌더러 프레임워크 | Vue 3.5 이상 (디자인 시스템 peerDependency와 같음) |
+| 스타일 | 디자인 시스템 토큰만 사용한다. 에이전트는 스타일을 지정할 수 없다 |
+| 라이선스 | A2UI 저장소와 `@a2ui/web_core` 모두 Apache-2.0 |
+| 범위 밖 | 실제 서비스 에이전트 연동, A2A·MCP 전송 확장, 오버레이 컴포넌트, 모바일 렌더러 |
+
+## 3. 조사 결과 요약
+
+### 3.1 공식 구현 현황
+
+| 구분 | 내용 |
+|---|---|
+| 공식 렌더러 | React(`@a2ui/react`), Lit(`@a2ui/lit`), Angular(`@a2ui/angular`), Flutter, SwiftUI, Jetpack Compose |
+| 공식 Vue 렌더러 | **없음** (`typescript/renderers` 아래에 vue 디렉터리 없음) |
+| 공유 코어 | **`@a2ui/web_core`** (v0.18.0, TypeScript, ESM). 공식 설명상 framework-agnostic이며 React·Lit·Angular 렌더러의 기반 |
+| 커뮤니티 Vue 렌더러 | `a2ui-vue` (v0.8·v0.9.x 지원), `@agnosticui/a2ui-vue` (v1.0 지원, 컴포넌트 25개). 둘 다 공식 SDK가 아님 |
+
+### 3.2 `@a2ui/web_core`가 제공하는 것
+
+| 기능 | API | 진입점 |
+|---|---|---|
+| 메시지 검증·적용 | `MessageProcessor` (카탈로그 목록, `outboundListener` 옵션) | `./processing` |
+| surface 상태 | `SurfaceGroupModel`, `SurfaceModel` | `./state` |
+| 반응형 데이터 모델 | `DataModel`, `DataContext` (바인딩·함수 평가) | `./state`, `./reactivity` |
+| 카탈로그 | `Catalog.fromJson`, `toJson`, `validationSchema`, `derive` | `./catalog` |
+| 버전별 스키마 | v0.8 / v0.9 / v1.0 | `./v1_0` 등 |
+| 프레임워크용 진입점 | "Lit-free entry point for framework renderers" | `./universal/host` |
+
+**주의:** dependencies에 `lit`, `@preact/signals-core`, `zod`가 들어 있다. Vue에서 쓸 때 번들 크기와 시그널 연동 방식은 **확인 필요**다.
+
+### 3.3 v1.0 메시지 요약
+
+| 방향 | 메시지 |
+|---|---|
+| 에이전트 → 렌더러 | `createSurface`, `updateComponents`, `updateDataModel`, `deleteSurface`, `callRendererFunction`, `agentFunctionResponse` |
+| 렌더러 → 에이전트 | `action`, `error`, `callAgentFunction`, `rendererFunctionResponse` |
+
+구조와 규칙은 다음과 같다.
+- **컴포넌트 트리:** 평면 배열(`components[]`)이고, `id`로 서로 참조한다. 루트 id는 `root`다. 자식은 `child`(하나) 또는 `children`(배열, 또는 `{componentId, path}` 템플릿)으로 지정한다.
+- **바인딩:** `{"@path": "/form/name"}` 형태이고 JSON Pointer를 쓴다. 템플릿 안에서는 상대 경로를 쓴다.
+- **양방향 입력:** 입력하면 즉시 로컬 데이터 모델에 반영된다. 네트워크 전송은 `action` 시점에만 일어난다.
+- **검증:** `@checks`(`CheckRule`)로 지정하고, 실패하면 Button이 비활성화된다.
+- **기본 카탈로그 18종:** Text, Image, Icon, Video, AudioPlayer, Row, Column, List, Card, Tabs, Divider, Modal, Button, CheckBox, TextField, DateTimeInput, ChoicePicker, Slider
+
+## 4. 접근 방식 비교
+
+| 안 | 내용 | 장점 | 단점 |
+|---|---|---|---|
+| **A. web_core + 자체 Vue 바인딩 (추천)** | 메시지 처리·상태·검증은 `@a2ui/web_core`가 맡고, Vue 쪽은 컴포넌트 매핑과 바인딩만 만든다 | 스펙 변경을 공식 코어가 흡수한다. 직접 짜는 코드가 가장 적다 | web_core의 Vue 호환성이 검증되지 않았다 |
+| B. 커뮤니티 Vue 렌더러 포크 | `@agnosticui/a2ui-vue`를 기반으로 컴포넌트만 `A*`로 교체한다 | 빠르게 시작할 수 있다 | 외부 유지보수에 의존한다. 자체 컴포넌트 체계와 구조가 다를 수 있다 |
+| C. 전부 자체 구현 | 파서·상태·검증까지 직접 만든다 | 의존성이 없고 완전히 통제할 수 있다 | 작업량이 가장 크다. 스펙 변경을 직접 따라가야 한다 |
+
+**결정안:** A로 진행한다. 0단계 스파이크에서 web_core를 Vue에서 쓸 수 없다고 판단되면 C로 전환하고, 이때 B의 구현을 참고 자료로 쓴다.
+
+### 4.1 렌더러 프레임워크: React가 아니라 Vue로 하는 이유
+
+공식 React 렌더러(`@a2ui/react`)가 있지만, 렌더러는 Vue 3로 만든다.
+
+| 근거 | 내용 |
+|---|---|
+| 렌더러는 디자인 시스템과 같은 프레임워크여야 한다 | 렌더러는 `A*` 컴포넌트를 실제로 그린다. 48개 컴포넌트가 모두 Vue 3 SFC이므로, React 렌더러를 쓰면 컴포넌트를 다시 만들거나 Vue 컴포넌트를 React 안에 끼워 넣어야 한다 |
+| 사용하는 앱도 Vue다 | 첫 과제 프런트엔드(`web` 저장소)에서 분리한 패키지이고, peerDependency가 Vue 3.5다 |
+| 공식 렌더러의 이점은 대부분 코어에 있다 | 메시지 파싱, 상태, 데이터 모델, 검증은 `@a2ui/web_core`가 맡는다. React 렌더러도 그 위에 얹힌 구조다 |
+| v1.0 Vue 사례가 있다 | `@agnosticui/a2ui-vue`가 v1.0을 지원한다. 막히면 참고할 수 있다 |
+
+**감수할 것과 대응**
+
+| 항목 | 대응 |
+|---|---|
+| Vue 바인딩 층은 공식 지원이 없어 직접 유지보수한다 | 직접 만드는 범위를 컴포넌트 매핑과 바인딩으로 한정한다 |
+| web_core의 `lit`, `@preact/signals-core` 의존 | 0단계 스파이크에서 Vue 연동과 번들 크기를 확인한다 |
+| 에이전트 채팅 UI 도구(CopilotKit 등)가 React 중심이다(확인 필요) | 채팅 UI와 렌더러를 분리하고, 전송 프로토콜(AG-UI, SSE)로 연결한다 |
+
+**React를 다시 검토하는 조건**
+
+- 과제 프런트엔드를 React로 바꾸기로 결정한 경우
+- React 전용 에이전트 UI 도구를 반드시 써야 하는 경우
+- 스파이크에서 web_core를 Vue에서 쓸 수 없고, 직접 구현할 여력도 없는 경우
+
+프레임워크 판단은 0단계 스파이크 결과를 보고 확정한다.
+
+## 5. 아키텍처
+
+```
+┌──────────── 에이전트 (PoC: 목 에이전트 / JSONL 재생) ────────────┐
+│  createSurface · updateComponents · updateDataModel ...         │
+└───────────────────────────────┬──────────────────────────────────┘
+                                │ 전송 (PoC: 메모리 / fetch+SSE)
+┌───────────────────────────────▼──────────────────────────────────┐
+│ a2ui/core  (프레임워크 중립)                                       │
+│  - transport 어댑터 (JSONL 파싱, 송신 큐)                          │
+│  - @a2ui/web_core MessageProcessor · SurfaceModel · DataModel     │
+│  - rnd 카탈로그 로드 및 검증                                       │
+├───────────────────────────────────────────────────────────────────┤
+│ a2ui/vue   (Vue 3 바인딩)                                          │
+│  - <A2uiSurface surface-id>  : 루트 렌더링                         │
+│  - registry  : 컴포넌트 타입 → A* 컴포넌트 + props 변환             │
+│  - useBinding: @path ↔ modelValue / update:modelValue             │
+│  - useAction : 클릭 → context 해석 → action 송신                   │
+│  - primitives: Row · Column · Text · Divider (토큰 기반, 신규)      │
+└───────────────────────────────┬──────────────────────────────────┘
+                                │
+                    @mobigen/rnd-design-system  A* 컴포넌트
+```
+
+### 5.1 처리 흐름
+
+1. 렌더러가 `a2uiRendererCapabilities.supportedCatalogIds`로 rnd 카탈로그 ID를 알린다.
+2. 에이전트가 `createSurface`(catalogId, dataModel, components)를 보낸다.
+3. core가 스키마를 검증하고 SurfaceModel을 만든다. 실패하면 `error`(`VALIDATION_FAILED` 등)를 송신한다.
+4. Vue 바인딩이 `root`부터 재귀적으로 렌더링한다. 아직 오지 않은 자식 id는 `ASkeleton`으로 표시한다.
+5. 사용자가 입력하면 `useBinding`이 DataModel의 해당 경로를 갱신한다. 같은 경로를 쓰는 다른 컴포넌트도 즉시 갱신된다.
+6. 버튼을 누르면 `@checks`를 통과했는지 확인한다. 통과했으면 `context`를 해석해 `action`을 송신한다.
+7. 에이전트가 `updateDataModel` / `updateComponents`로 화면을 갱신한다.
+
+## 6. rnd 카탈로그 설계
+
+### 6.1 원칙
+
+- **카탈로그 ID:** `https://<배포 도메인>/a2ui/rnd/v1/catalog.json` (도메인은 결정 필요). 조회 가능할 필요는 없다.
+- **이름:** 컴포넌트 타입명은 `A` 접두사를 뺀 이름(`Button`, `Card`)으로 한다. 기본 카탈로그와 이름이 겹치는 것은 의미도 맞춘다.
+- **props:** 디자인 시스템 props를 그대로 노출한다. 단, 다음은 노출하지 않는다.
+  - 스타일·레이아웃 미세 조정용: `width`, `id`
+  - 렌더러가 대신 처리하는 것: `type`, `ariaLabel` 자동 보정
+- **에이전트 안내:** `instructions` 필드에는 `ai/rules.md`와 `ai/choosing.md`를 요약해 넣는다.
+- **자동 생성:** 카탈로그는 `scripts/build-a2ui-catalog.mjs`가 `types/index.d.ts`와 허용 목록·보강 파일(`a2ui/catalog/overrides.mjs`)을 읽어 만든다. 기존 `build:types`의 `overrides.mjs` 방식을 따른다.
+
+### 6.2 PoC 컴포넌트 매핑 (13종)
+
+| A2UI 타입 | 구현 | 바인딩 / 자식 | 비고 |
+|---|---|---|---|
+| `Column`, `Row` | **신규 primitive** | `children` | `gap`은 spacing 토큰 이름만 허용한다 |
+| `Text` | **신규 primitive** | `text`(Dynamic) | `variant`는 typography 토큰(`heading`, `body`, `caption` 등)만 허용한다 |
+| `Divider` | **신규 primitive** | 없음 | border 토큰 사용 |
+| `Card` | `ACard` | `child` → default 슬롯 | `title`, `description`, `elevation` |
+| `Button` | `AButton` | `child`(Text) → default 슬롯, `action` | `variant`, `size`, `loading`(Dynamic) |
+| `TextField` | `AInput` / `ATextarea` | `value` ↔ `modelValue` | `multiline: true`이면 `ATextarea` |
+| `CheckBox` | `ACheckbox` | `value` ↔ `modelValue` | 라벨은 default 슬롯 |
+| `Switch` | `ASwitch` | `value` ↔ `modelValue` | 기본 카탈로그에 없는 rnd 전용 |
+| `ChoicePicker` | `ARadioGroup` / `ASelect` | `value` ↔ `modelValue`, `options` | 선택지 5개 이하면 RadioGroup (`ai/choosing.md` 기준) |
+| `Alert` | `AAlert` | 없음 | rnd 전용 |
+| `Badge` | `ABadge` | `text` → default 슬롯 | rnd 전용 |
+| `DataTable` | `ADataTable` | `rows`(Dynamic 배열), `selection` ↔ `modelValue` | **읽기 전용·셀 슬롯 없음**으로 제한 |
+| `Tabs` | `ALineTabs` | `tabs[]` + 탭별 `child` | 패널 렌더링은 렌더러가 담당한다 |
+
+**2단계 후보:** `Slider`(`ASlider`), `DateTimeInput`(`ADatePicker`), `Stepper`(`AStepper`), `Modal`(`ADialog`), `Icon`(lucide 허용 목록)
+
+**제외:** `ACommand`, `AMenubar`, `AContextMenu`, `AHoverCard`, `APopover`, `ASheet`, `AToast`. 오버레이와 전역 상호작용이라, 에이전트가 생성하기보다 앱 셸이 소유하는 편이 맞다.
+
+### 6.3 디자인 시스템에 없는 것
+
+- **레이아웃·텍스트 primitive:** 디자인 시스템에는 레이아웃과 텍스트 전용 컴포넌트가 없다. A2UI는 `Row`, `Column`, `Text`가 필수라서 **새로 만들어야 한다.** 렌더러 내부 컴포넌트로 둘지, 디자인 시스템 정식 컴포넌트(`AStack`, `AText`)로 승격할지는 결정이 필요하다.
+- **슬롯 의존 컴포넌트:** `ADataTable` 셀 슬롯, `AFormField` 스코프드 슬롯은 A2UI의 ID 참조 모델로 옮기기 어렵다. PoC에서는 쓰지 않는다.
+
+## 7. 바인딩과 액션 상세
+
+```js
+// useBinding: v1.0 Dynamic 값 → Vue props
+// 리터럴이면 그대로, {"@path"}면 DataModel 구독, {"@call"}이면 함수 평가
+const value = useDynamic(props.node.value, dataContext)
+const onUpdate = (v) => dataContext.set(props.node.value['@path'], v)
+// <AInput :modelValue="value" @update:modelValue="onUpdate" />
+```
+
+```js
+// useAction: Button 클릭
+// 1) @checks 평가 → 하나라도 실패면 disabled
+// 2) action.event.context 의 Dynamic 값 해석
+// 3) { version:"1.0", action:{ name, surfaceId, sourceComponentId, timestamp, context } } 송신
+```
+
+- `requiresUserActivation` 함수(`openUrl` 등)는 클릭 핸들러 안에서만 실행한다.
+- `sendDataModel: true`인 surface는 action 송신 시 데이터 모델을 metadata에 붙인다. 정확한 위치는 전송 방식별로 **확인 필요**하다.
+
+## 8. 디렉터리 구성 (안)
+
+```
+a2ui/
+  core/            transport, processor 래퍼, 카탈로그 로더
+  vue/
+    A2uiSurface.vue
+    registry.js     타입 → 컴포넌트·props 변환표
+    composables/    useDynamic, useBinding, useAction
+    primitives/     A2uiRow, A2uiColumn, A2uiText, A2uiDivider
+  catalog/
+    overrides.mjs   허용 목록, 이름·props 보강
+    catalog.json    자동 생성 (수정 금지)
+  fixtures/         *.jsonl  재생용 시나리오
+scripts/build-a2ui-catalog.mjs
+playground/a2ui/    JSONL 붙여넣기 → 렌더링 → 송신 메시지 로그
+```
+
+- 저장소 관례(JS + `.d.ts`, 생성 파일 수정 금지)를 따른다.
+- 배포 진입점은 `@mobigen/rnd-design-system/a2ui`로 하고, `@a2ui/web_core`는 이 진입점에만 의존한다. 코어 패키지 사용자에게는 영향이 없다.
+
+## 9. 단계별 계획 (예상)
+
+| 단계 | 기간(예상) | 내용 | 완료 기준 |
+|---|---|---|---|
+| 0. 스파이크 | 2~3일 | Vue + Vite에서 `@a2ui/web_core`의 `./processing`, `./state`, `./v1_0` 로드. 시그널과 Vue 반응성 연결 확인 | 고정 JSONL 하나를 Text·Column으로 렌더링 / 번들 증가량 측정 |
+| 1. 렌더러 골격 | 1주 | `A2uiSurface`, registry, primitive 4종, Card·Button·TextField | 폼 시나리오 렌더링, 입력 → 데이터 모델 반영 |
+| 2. 매핑 확장 | 1주 | 나머지 PoC 컴포넌트, `@checks`, action 송신, error 송신 | fixture 5종 통과, 송신 메시지가 v1.0 스키마 검증 통과 |
+| 3. 카탈로그 자동 생성 | 3~4일 | `build:a2ui` / `check:a2ui` 스크립트, `instructions` 작성 | 카탈로그가 web_core `Catalog.fromJson` 검증 통과 |
+| 4. LLM 검증 | 3~4일 | 카탈로그와 `instructions`를 넣고 Claude로 화면 생성 시나리오 10개 실행 | 스키마 유효율, 규칙 위반 수, 사람 평가 결과 기록 |
+
+## 10. 검증 시나리오 (fixture)
+
+1. **조회 카드:** Card + Text + Badge 정적 표시
+2. **입력 폼:** TextField·ChoicePicker·CheckBox + 필수 검증(`@checks`) + 제출 action
+3. **데이터 갱신:** `updateDataModel`로 값 변경 → 화면 반영
+4. **목록:** DataTable 읽기 전용 + 템플릿 `children`
+5. **탭 전환:** Tabs + 탭별 패널, 점진 렌더링(자식 id가 늦게 도착)
+6. **오류 처리:** 카탈로그에 없는 타입, 잘못된 경로 → `error` 송신, 화면은 깨지지 않음
+
+## 11. 장점
+
+- 에이전트가 만든 화면도 토큰·다크 테마·접근성 규칙을 그대로 따른다.
+- `ai/` 문서와 자동 생성 타입을 재사용하므로, 카탈로그를 따로 관리하는 비용이 작다.
+- 공식 코어를 쓰면 스펙 변경 대응 비용을 줄일 수 있다.
+
+## 12. 한계와 리스크
+
+| 리스크 | 영향 | 대응 |
+|---|---|---|
+| web_core의 Vue 호환성 미검증 | 안 A 불가 | 0단계 스파이크에서 판단, 불가하면 안 C |
+| 스펙 변동 (v0.9.1 → v1.0에서 바인딩 표기, 메시지 변경) | 재작업 | 버전 처리를 core 층에 가둔다 |
+| 레이아웃 primitive 부재 | 디자인 일관성 | primitive도 토큰만 쓰게 제한하고, 이후 정식 컴포넌트로 승격 검토 |
+| 슬롯 기반 컴포넌트 표현 한계 | 표현력 제한 | PoC에서는 제외, 별도 규약 설계 |
+| LLM이 규칙을 어긴 화면 생성 | 품질 | 카탈로그 스키마로 1차 차단, `instructions`로 2차 유도 |
+
+## 13. 운영 고려사항
+
+- **보안:** 카탈로그 밖 컴포넌트, 임의 HTML, 임의 스타일, 임의 URL은 허용하지 않는다. `openUrl`은 허용 도메인 목록을 둔다. 에이전트 메시지 크기와 중첩 깊이에 상한을 둔다.
+- **버전 관리:** 카탈로그 ID에 메이저 버전을 넣고(`/rnd/v1/`), 디자인 시스템의 breaking change를 카탈로그 버전과 함께 `CHANGELOG.md`에 적는다.
+- **관측:** 수신·송신 메시지와 error 코드를 개발 모드에서 기록한다. 플레이그라운드의 로그 패널로 재현한다.
+- **테스트:** core는 Node 단위 테스트, Vue 바인딩은 fixture 기반 컴포넌트 테스트로 검증한다. 현재 저장소에는 테스트 러너가 없다(`package.json` scripts 기준). Vitest 등 도입 여부는 결정이 필요하다. 새 검사 스크립트(`check:a2ui`)는 `release:check`에 포함한다.
+
+## 14. 확인 필요 사항
+
+1. ~~`@a2ui/web_core`를 Vue에서 쓸 수 있는지, 번들 크기와 `lit` 의존 영향~~ → 0단계에서 확인 (16절)
+2. v1.0 `action`, `error`, `callAgentFunction`의 세부 필드 (스펙 원문 검증 필요)
+3. `a2uiRendererCapabilities`의 정확한 메시지 구조와 전송 방식별 metadata 위치
+4. `@agnosticui/a2ui-vue`의 구현 방식과 라이선스 (참고 자료로 쓸 경우)
+
+## 15. 결정 필요 사항
+
+| 항목 | 선택지 | 초안 제안 |
+|---|---|---|
+| 접근 방식 | A / B / C | A (불가 시 C) |
+| 대상 스펙 | v1.0 / v0.9.1 | v1.0 |
+| 레이아웃·텍스트 primitive 위치 | 렌더러 내부 / 디자인 시스템 정식 컴포넌트 | PoC는 렌더러 내부 |
+| 코드 위치 | 이 저장소 `/a2ui` 진입점 / 별도 저장소 | 이 저장소 (타입·카탈로그 자동 생성 연동 때문) |
+| 카탈로그 ID 도메인 | 문서 사이트 도메인 등 | 문서 사이트 공개 주소 기준 (결정 필요) |
+| PoC 에이전트 | JSONL 재생만 / 실제 LLM 연동 | 1~3단계는 재생, 4단계에서 LLM |
+
+## 16. 0단계 스파이크 결과 (2026-12-20)
+
+### 16.1 결론
+
+**`@a2ui/web_core`는 Vue 3에서 그대로 쓸 수 있다. 안 A(web_core + 자체 Vue 바인딩)와 Vue 렌더러로 확정한다.**
+
+- Vue 쪽에서 직접 짠 코드는 약 300줄이다: signal 연결, 노드 렌더러, surface, 컴포넌트 변환표.
+- 메시지 검증, 바인딩 해석, `@checks` 평가, action 조립은 모두 web_core가 처리했다.
+- 위치: `spike/a2ui/` (실행: `npm run dev`, 포트 5195). 패키지 배포 대상(`files`)에는 들어가지 않는다.
+
+### 16.2 구성
+
+| 파일 | 역할 |
+|---|---|
+| `src/a2ui/catalog.js` | 기본 카탈로그 API 10종 + rnd 전용 `Alert`, `Badge`(zod + `CommonSchemas`로 정의)로 rnd 카탈로그 생성 |
+| `src/a2ui/signals.js` | web_core `effect`로 signal을 구독해 Vue `shallowRef`로 옮김 |
+| `src/a2ui/A2uiSurface.js` | `NodeResolver`로 평면 컴포넌트 목록을 노드 트리로 풀고 루트를 그림 |
+| `src/a2ui/A2uiNode.js` | 노드 하나의 resolved props를 구독해 변환표로 그림. 대기 노드는 `ASkeleton` |
+| `src/a2ui/registry.js` | A2UI 타입 → `A*` 컴포넌트 변환표 (12종) |
+| `src/fixtures.js` | 목 에이전트 시나리오 5종 |
+
+**핵심 구조:** `NodeResolver`가 만드는 노드의 `props` signal에는 이미 해석된 값이 들어 있다. 바인딩은 `ResolvedBinding`(쓰기 가능하면 `set`), action은 호출 가능한 함수, 자식은 노드 객체, 검증 결과는 `isValid` / `validationErrors`다. 그래서 Vue 쪽은 "값 → prop, set → `update:modelValue`" 연결만 하면 된다. 공식 React 렌더러도 같은 구조(`NodeResolver` + `effect`)다.
+
+### 16.3 시나리오 검증
+
+| 시나리오 | 결과 |
+|---|---|
+| 1. 폼 생성 (`createSurface`) | 통과. `ACard`, `AInput`, `ARadioGroup`, `ACheckbox`, `AButton`, `ABadge`로 렌더링 |
+| 1-1. 양방향 바인딩 | 통과. 입력, 라디오, 체크박스가 데이터 모델(`/form/*`)에 즉시 반영 |
+| 1-2. `@checks` | 통과. 필드 오류가 `error` prop으로 표시되고, 버튼 `@checks` 실패 시 `disabled` |
+| 1-3. action 송신 | 통과. `{version:"1.0", action:{name, surfaceId, sourceComponentId, timestamp, context}}` 형식, context는 전송 시점 값 |
+| 2. `updateDataModel` + `updateComponents` | 통과. 루트 교체 후에도 입력 상태 유지, `Alert` 추가 |
+| 3. 늦게 도착하는 자식 | 통과(수정 후). 대기 중 `ASkeleton`, 도착 후 내용 표시 |
+| 4. 카탈로그에 없는 타입 | 통과(수정 후). 화면은 깨지지 않고 `UNKNOWN_COMPONENT_TYPE` error 송신 |
+
+### 16.4 번들 크기 (production build, minify)
+
+| 항목 | min | gzip |
+|---|---|---|
+| `@a2ui/web_core` | 343.3 KB | 92.6 KB |
+| `zod` | 56.1 KB | 12.9 KB |
+| `zod-to-json-schema` | 20.7 KB | 6.1 KB |
+| `@preact/signals-core` | 4.7 KB | 1.7 KB |
+| `lit`, `@lit/context`, `validate-color` | 0 KB | 0 KB |
+| **A2UI 추가분 합계** | **약 425 KB** | **약 113 KB** |
+| 참고: 같은 디자인 시스템 컴포넌트만 쓴 기준 빌드 | 116.8 KB | 39.9 KB |
+
+- `lit`은 dependencies에 있지만 production 빌드에서는 tree-shaking으로 전부 빠진다(`sideEffects: false`). 개발 서버에서만 "Lit is in dev mode" 경고가 나온다.
+- 추가분이 기준 빌드의 약 3.6배다. **A2UI 화면은 동적 import로 분리해, 에이전트 화면을 쓰지 않는 페이지는 비용을 내지 않게 한다.**
+
+### 16.5 발견한 것과 설계 반영
+
+| # | 발견 | 반영 |
+|---|---|---|
+| 1 | 대기 중이던 자식이 도착하면 web_core는 **instanceId는 같고 객체는 다른 노드**로 바꿔 끼운다. Vue는 같은 key라 컴포넌트를 재사용하므로, 처음 구독한 signal에 머물러 화면이 갱신되지 않았다 | `useSignal`이 노드 변경을 감시해 다시 구독하도록 수정. 1단계 composable 설계의 필수 조건 |
+| 2 | 카탈로그에 없는 타입의 노드는 `state: 'unknown-type'`이면서 `isPlaceholder`도 참이다 | 렌더링 분기에서 `unknown-type`을 대기 상태보다 먼저 확인 |
+| 3 | 렌더링 중 오류(`UNKNOWN_COMPONENT_TYPE` 등)는 `outboundListener`가 아니라 **`surface.onError`**로 나온다. `processMessagesWithErrors`도 이 경우 빈 배열을 돌려준다 | 호스트가 surface마다 `onError`를 구독해 v1.0 `error` 메시지로 보내야 한다. 전송 어댑터 설계에 넣는다 |
+| 4 | `@checks` 오류가 **입력 전부터** 표시된다 | 렌더러에 "만진 필드" 상태를 두고, blur 또는 제출 시도 뒤에만 `error`를 보여 준다 |
+| 5 | 기본 `email` 검사는 빈 값도 실패로 본다 | 선택 입력은 `or(not(required), email)` 형태로 쓰도록 카탈로그 `instructions`에 적는다 |
+| 6 | 부모가 교체되면 자식 노드도 새로 만들어져, 탭 선택 같은 **렌더러 로컬 상태가 초기화**된다 | 유지가 필요한 화면 상태는 `componentId` 기준 저장소에 둔다 (1단계) |
+| 7 | 기본 카탈로그 `Text`는 `caption`, `body` 두 가지뿐이라 제목을 표현할 수 없다 | rnd 카탈로그 `Text`에 `variant: heading` 등을 추가하거나 `Heading`을 따로 둔다 |
+| 8 | 접근성 트리에서 렌더링한 체크박스의 이름이 "on"으로, 라디오 이름이 value로 읽혔다 | 렌더러 문제인지, 디자인 시스템 컴포넌트 문제인지, 도구 표시 문제인지 **확인 필요** |
+
+### 16.6 다음 단계로 넘길 것
+
+- 1단계 범위는 그대로 둔다. 위 1~3번은 스파이크에서 이미 해결했으므로 1단계 골격에 그대로 가져간다.
+- 4, 6, 7번은 1단계 작업 항목에 추가한다.
+- 동적 import 분리는 3단계(패키지 진입점 구성)에서 처리한다.
+- 8번은 1단계 시작 전에 원인을 확인한다.
+
+## 참고 자료
+
+- A2UI v1.0 스펙: https://a2ui.org/specification/v1.0-a2ui/
+- A2UI v0.9.1 스펙: https://a2ui.org/specification/v0.9.1-a2ui/
+- 카탈로그 개념: https://a2ui.org/concepts/catalogs/
+- 렌더러 SDK 목록: https://a2ui.org/concepts/sdks/
+- 커뮤니티 렌더러 목록: https://a2ui.org/ecosystem/renderers/
+- 버전 상태: https://github.com/a2ui-project/a2ui/blob/main/specification/versions.json
+- web_core: https://github.com/a2ui-project/a2ui/tree/main/typescript/core/web_core

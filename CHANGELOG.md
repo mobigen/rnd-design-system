@@ -25,7 +25,7 @@
 - `ATreeView`: 지연 로딩. 노드의 `hasChildren`, `loading` 과 `expand` 이벤트로 펼칠 때 하위 항목을 불러온다.
 - `ATagInput`: `maxReachedLabel`. 최대 개수에 닿으면 입력칸을 읽기 전용으로 바꾸고 알린다.
 - `AFileUpload`: `ariaLabel`, `requiredLabel`. 여러 파일을 받을 때 같은 이름의 파일은 `reject`(사유 `duplicate`)로 거절한다.
-- A2UI 렌더러 PoC `a2ui/`(배포 패키지에는 넣지 않는다). 에이전트가 보낸 A2UI v1.0 메시지를 디자인 시스템 컴포넌트로 그린다. 카탈로그 개발 서버의 `/a2ui.html`에서 확인하고, `npm run check:a2ui`(`release:check`에 포함)로 검사한다. 카탈로그는 14종(`Switch`, `DataTable` 포함)이고, 송신 메시지를 v1.0 스키마로 검사하는 선택 기능이 있다. 설계와 진행 상황은 `A2UI_POC_DESIGN.md`에 있다.
+- A2UI 렌더러 PoC `@mobigen/rnd-design-system/a2ui`. 에이전트가 보낸 A2UI v1.0 메시지를 디자인 시스템 컴포넌트로 그린다. 카탈로그는 14종이고, 에이전트에 줄 카탈로그 문서 `a2ui/catalog.json`(작성 규칙 포함), 프레임워크와 무관한 `a2ui/core`, 확인용 `a2ui/fixtures`도 내보낸다. `@a2ui/web_core`(~0.18.0)와 `zod`는 선택 peer 의존성이라 A2UI를 쓰지 않는 과제는 설치하지 않아도 된다. 사용법은 `a2ui/README.md`, 설계와 한계는 `A2UI_POC_DESIGN.md`에 있다. 저장소에서는 `npm run build:a2ui`, `npm run check:a2ui`(`release:check`에 포함)를 쓰고, 카탈로그 개발 서버의 `/a2ui.html`에서 확인한다.
 - 문서 사이트를 https://rnd-design-system.pages.dev/ (Cloudflare Pages)에 공개한다. GitHub Pages 용 워크플로 `.github/workflows/docs.yml` 도 두며, 하위 경로는 빌드할 때 `DOCS_BASE` 로 준다.
 
 ### 변경

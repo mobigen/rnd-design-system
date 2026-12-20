@@ -9,3 +9,6 @@ figma/variables.json
 docs/.vitepress/cache
 docs/.vitepress/dist
 ai/components
+
+# A2UI 카탈로그: catalog.json 은 생성물, instructions.md 는 에이전트 프롬프트라 표 정렬 공백을 넣지 않는다
+a2ui/catalog/

@@ -13,3 +13,5 @@
 
 /* 컴포넌트가 쓰는 유틸리티 클래스를 Tailwind 가 찾도록 스캔 대상에 추가 (node_modules 는 기본 제외됨) */
 @source '../components';
+/* A2UI 렌더러(a2ui/vue)가 쓰는 클래스. 카탈로그 JSON 의 낱말이 클래스로 잡히지 않도록 vue 폴더만 넣는다 */
+@source '../a2ui/vue';

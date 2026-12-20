@@ -16,6 +16,7 @@
     "figma",
     "types",
     "ai",
+    "a2ui",
     "CHANGELOG.md"
   ],
   "exports": {
@@ -26,7 +27,17 @@
     "./components/*": "./components/*",
     "./styles/*": "./styles/*",
     "./tokens/*": "./tokens/*",
-    "./figma/tokens.json": "./figma/tokens.json"
+    "./figma/tokens.json": "./figma/tokens.json",
+    "./a2ui": {
+      "types": "./a2ui/index.d.ts",
+      "default": "./a2ui/vue/index.js"
+    },
+    "./a2ui/core": {
+      "types": "./a2ui/core/index.d.ts",
+      "default": "./a2ui/core/index.js"
+    },
+    "./a2ui/fixtures": "./a2ui/fixtures/index.js",
+    "./a2ui/catalog.json": "./a2ui/catalog/catalog.json"
   },
   "scripts": {
     "build:tokens": "node scripts/build-tokens.mjs",
@@ -46,11 +57,22 @@
     "format:check": "prettier --check .",
     "release:check": "npm run format:check:code && npm run check:tokens && npm run check:types && npm run check:ai && npm run check:a2ui && npm pack --dry-run",
     "format:check:code": "prettier --check \"**/*.{js,mjs,vue,css}\"",
-    "check:a2ui": "node scripts/check-a2ui.mjs"
+    "check:a2ui": "node scripts/build-a2ui-catalog.mjs --check && node scripts/check-a2ui.mjs",
+    "build:a2ui": "node scripts/build-a2ui-catalog.mjs"
   },
   "peerDependencies": {
     "tailwindcss": "^4.3.0",
-    "vue": "^3.5.0"
+    "vue": "^3.5.0",
+    "@a2ui/web_core": "~0.18.0",
+    "zod": "^3.25.76"
+  },
+  "peerDependenciesMeta": {
+    "@a2ui/web_core": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
   },
   "dependencies": {
     "@lucide/vue": "^1.44.0"

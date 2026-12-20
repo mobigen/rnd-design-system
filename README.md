@@ -21,6 +21,8 @@
 | `types/index.d.ts`         | 컴포넌트 TypeScript 선언 (`npm run build:types`)                            | 자동 생성(수정 금지) |
 | `scripts/types/`           | 타입 생성에 쓰는 공통 항목 타입(`shared.d.ts`)과 보강 목록(`overrides.mjs`) | 직접 수정            |
 | `ai/`                      | 과제 프로젝트의 LLM이 읽는 안내 (규칙, 컴포넌트 선택표). 패키지에 포함      | 직접 수정            |
+| `a2ui/`                    | A2UI 렌더러 (`…/a2ui`). 사용법은 `a2ui/README.md`                           | 직접 수정            |
+| `a2ui/catalog/*.json`      | 에이전트에 줄 A2UI 카탈로그 (`npm run build:a2ui`)                          | 자동 생성(수정 금지) |
 | `AGENTS.md`                | 이 저장소를 고치는 LLM이 읽는 안내 (`CLAUDE.md` 는 이 파일을 불러온다)      | 직접 수정            |
 
 ## 사용 환경
@@ -47,7 +49,9 @@
 | `npm run docs:build`    | 문서 사이트 정적 빌드 → `docs/.vitepress/dist/`                     |
 | `npm run docs:preview`  | 빌드한 문서 사이트 미리 보기                                        |
 | `npm run format`        | Prettier 적용                                                       |
-| `npm run release:check` | 태그 전 검사 (서식, 토큰, 타입 선언, 설치될 파일 목록)              |
+| `npm run build:a2ui`    | 에이전트용 카탈로그 생성 → `a2ui/catalog/catalog.json`              |
+| `npm run check:a2ui`    | A2UI 카탈로그 최신 여부와 렌더러 코어 검사                          |
+| `npm run release:check` | 태그 전 검사 (서식, 토큰, 타입, A2UI, 설치될 파일 목록)             |
 
 ## 문서 사이트
 

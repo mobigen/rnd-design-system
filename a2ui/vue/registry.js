@@ -57,7 +57,8 @@ export const registry = {
 
   Divider: (p) => h(A2uiDivider, { axis: p.axis }),
 
-  Card: (p, ctx) => h(ACard, { width: '100%' }, { default: () => renderOne(p.child, ctx) }),
+  Card: (p, ctx) =>
+    h(ACard, { width: '100%', title: unwrap(p.title), description: unwrap(p.description) }, { default: () => renderOne(p.child, ctx) }),
 
   // 버튼 자신의 @checks 가 실패하면 누를 수 없다(스펙). 라벨은 자식 Text 가 그린다.
   Button: (p, ctx) =>
@@ -66,6 +67,7 @@ export const registry = {
       {
         variant: BUTTON_VARIANT[p.variant] ?? 'secondary',
         disabled: p.isValid === false,
+        loading: Boolean(unwrap(p.loading)),
         onClick: () => p.action?.()
       },
       { default: () => renderOne(p.child, ctx) }

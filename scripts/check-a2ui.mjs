@@ -226,6 +226,42 @@ await check('DataTable: 화면을 그려도 오류 메시지가 나가지 않는
   open.resolver.dispose()
 })
 
+await check('rejectUnknownComponents: 카탈로그에 없는 컴포넌트가 든 메시지를 처리 단계에서 거절한다', async () => {
+  const sent = []
+  const host = createA2uiHost({ send: (m) => sent.push(m), rejectUnknownComponents: true })
+  for (const f of fixtures.slice(0, 5)) host.apply(f.messages)
+  await tick()
+  assert.deepEqual(
+    sent.map((m) => m.error?.code),
+    ['VALIDATION_FAILED']
+  )
+  assert.match(sent[0].error.message, /Chart/)
+  assert.ok(validateOutboundMessage(sent[0]).ok)
+})
+
+await check('Card title, Button loading 이 해석된다', () => {
+  const { host, surface } = setup()
+  host.apply({
+    version: '1.0',
+    createSurface: {
+      surfaceId: 'x',
+      catalogId: RND_CATALOG_ID,
+      dataModel: { busy: true },
+      components: [
+        { id: 'root', component: 'Card', title: '제목', description: '설명', child: 'b' },
+        { id: 'b', component: 'Button', child: 't', loading: { '@path': '/busy' }, action: { event: { name: 'go' } } },
+        { id: 't', component: 'Text', text: '저장' }
+      ]
+    }
+  })
+  const card = findProps(surface('x'), 'root')
+  assert.equal(card.props.title.value, '제목')
+  const button = findProps(surface('x'), 'b')
+  assert.equal(button.props.loading.value, true)
+  card.resolver.dispose()
+  button.resolver.dispose()
+})
+
 await check('capabilities 가 v1.0 RendererCapabilities 스키마에 맞다', () => {
   const { host } = setup()
   const result = RendererCapabilitiesSchema.safeParse(host.capabilities())

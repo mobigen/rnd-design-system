@@ -56,7 +56,13 @@ export const A2uiNode = defineComponent({
         ])
       }
       if (!resolved.value) return null
-      return render(resolved.value, { renderChild, key: stateKey(node), state, node })
+      const vnode = render(resolved.value, { renderChild, key: stateKey(node), state, node })
+      // weight 는 Row, Column 안에서 남는 공간을 나누는 비율이다(기본 카탈로그 공통 속성, CSS flex-grow 와 같다).
+      // 간격이나 색이 아닌 배치 비율이라 토큰이 없어 인라인 style 로 준다.
+      const weight = resolved.value.weight
+      return typeof weight === 'number' && weight > 0
+        ? h('div', { class: 'min-w-0', style: { flexGrow: weight, flexBasis: 0 } }, [vnode])
+        : vnode
     }
   }
 })

@@ -28,9 +28,8 @@ export const fixtures = [
             { id: 'header', component: 'Row', children: ['title', 'status'], justify: 'spaceBetween' },
             { id: 'title', component: 'Text', text: '과제 참여 신청', variant: 'title' },
             { id: 'status', component: 'Badge', text: '작성 중', tone: 'info' },
-            { id: 'card', component: 'Card', child: 'form' },
-            { id: 'form', component: 'Column', children: ['formTitle', 'name', 'email', 'team', 'agree', 'divider', 'actions'] },
-            { id: 'formTitle', component: 'Text', text: '신청자 정보', variant: 'heading' },
+            { id: 'card', component: 'Card', title: '신청자 정보', description: '입력한 내용은 과제 담당자만 봅니다.', child: 'form' },
+            { id: 'form', component: 'Column', children: ['name', 'email', 'team', 'agree', 'divider', 'actions'] },
             {
               id: 'name',
               component: 'TextField',

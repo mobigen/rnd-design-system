@@ -4,8 +4,8 @@ import { CommonSchemas } from '@a2ui/web_core/v1_0'
 import {
   ColumnApi,
   RowApi,
-  CardApi,
-  ButtonApi,
+  CardApi as BasicCardApi,
+  ButtonApi as BasicButtonApi,
   TextFieldApi,
   CheckBoxApi,
   ChoicePickerApi,
@@ -51,6 +51,24 @@ const BadgeApi = {
       tone: z.enum(['default', 'success', 'danger', 'warning', 'info', 'neutral', 'primary']).optional()
     })
     .describe('짧은 상태나 분류 표시.')
+}
+
+// 기본 Card 는 자식 하나뿐이다. ACard 머리글(제목, 설명)을 쓰도록 넓힌다.
+// 기본 스키마를 extend 하면 toJson 이 스펙 배치(allOf Checkable 등) 대신 속성을 풀어 쓴다. 검증 의미는 같다.
+const CardApi = {
+  name: 'Card',
+  schema: BasicCardApi.schema.extend({
+    title: CommonSchemas.DynamicString.optional().describe('카드 머리글 제목. 카드 안 첫 Text 로 제목을 만들지 말고 이것을 쓴다.'),
+    description: CommonSchemas.DynamicString.optional().describe('제목 아래 한 줄 설명')
+  })
+}
+
+// 처리 중 표시(AButton loading). 에이전트가 응답을 기다리는 동안 데이터 모델 값을 바꿔 켠다.
+const ButtonApi = {
+  name: 'Button',
+  schema: BasicButtonApi.schema.extend({
+    loading: CommonSchemas.DynamicBoolean.optional().describe('참이면 누를 수 없고 회전 아이콘을 보인다. 보통 {"@path": "/..."} 로 준다.')
+  })
 }
 
 const SwitchApi = {
@@ -106,6 +124,17 @@ export const RND_COMPONENT_APIS = [
   DataTableApi
 ]
 
-export function createRndCatalog() {
-  return new Catalog(RND_CATALOG_ID, '1.0', RND_COMPONENT_APIS, BASIC_FUNCTIONS)
+// 카탈로그 문서 머리 정보. a2ui/catalog/catalog.json 을 만들 때 쓴다.
+export const RND_CATALOG_META = {
+  title: 'rnd 디자인 시스템 카탈로그',
+  description: '@mobigen/rnd-design-system 컴포넌트로 그리는 A2UI v1.0 카탈로그'
+}
+
+// 렌더러용 카탈로그. instructions 는 에이전트에게만 필요하므로 기본값은 비워 둔다.
+// 에이전트에 줄 문서는 a2ui/catalog/catalog.json(빌드 결과)을 쓴다.
+export function createRndCatalog({ instructions } = {}) {
+  return new Catalog(RND_CATALOG_ID, '1.0', RND_COMPONENT_APIS, BASIC_FUNCTIONS, {
+    ...RND_CATALOG_META,
+    ...(instructions ? { instructions } : {})
+  })
 }

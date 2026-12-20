@@ -1,7 +1,7 @@
 # A2UI 접목 PoC 설계 초안
 
 - 작성일: 2026-12-20
-- 상태: 2단계 완료 (17, 18절). 다음은 3단계(카탈로그 자동 생성, 배포 진입점)
+- 상태: 3단계 완료 (17~19절). 다음은 4단계(LLM 검증)
 - 대상: `@mobigen/rnd-design-system` v0.2.0
 
 ---
@@ -266,6 +266,7 @@ playground/a2ui/    JSONL 붙여넣기 → 렌더링 → 송신 메시지 로그
 4. `@agnosticui/a2ui-vue`의 구현 방식과 라이선스 (참고 자료로 쓸 경우)
 5. web_core 0.18.0 `required`가 `null`, 값 없음에 `EXPRESSION_ERROR`를 내는 것이 스펙 의도인지 구현 문제인지 (18.3절)
 6. web_core `outboundListener`의 `VALIDATION_FAILED`에 `path`가 없는 것이 알려진 문제인지 (18.3절)
+7. ~~카탈로그에 없는 타입을 메시지 처리 단계에서 거절할 수 있는지(17.3절 10번)~~ → 가능. 19.3절
 
 ## 15. 결정 필요 사항
 
@@ -434,6 +435,45 @@ scripts/check-a2ui.mjs 브라우저 없는 검사 11건 (`npm run check:a2ui`, `
 - `scripts/build-a2ui-catalog.mjs`: `RND_COMPONENT_APIS`에서 카탈로그 JSON 과 `instructions`를 만든다. 5번(선택 이메일), 13번(`''` 사용) 규칙을 `instructions`에 넣는다.
 - 배포 진입점 `@mobigen/rnd-design-system/a2ui`와 동적 import 분리(16.4절 번들 크기).
 - 10번(`UNKNOWN_COMPONENT_TYPE`이 그릴 때만 나옴)을 메시지 처리 단계로 당길 수 있는지 확인.
+
+## 19. 3단계 결과 (2026-12-20)
+
+### 19.1 배포 구성
+
+| 진입점 | 파일 | 내용 |
+|---|---|---|
+| `@mobigen/rnd-design-system/a2ui` | `a2ui/vue/index.js`, `a2ui/index.d.ts` | Vue 렌더러와 core 전부 |
+| `.../a2ui/core` | `a2ui/core/index.js`, `a2ui/core/index.d.ts` | 프레임워크 무관 (카탈로그, 호스트, 송신 검사) |
+| `.../a2ui/catalog.json` | `a2ui/catalog/catalog.json` (생성물) | 에이전트에 줄 카탈로그 문서 |
+| `.../a2ui/fixtures` | `a2ui/fixtures/index.js` | 확인용 시나리오 6종 |
+
+- `@a2ui/web_core`(`~0.18.0`), `zod`(`^3.25.76`)는 **선택 peer 의존성**이다. web_core 가 0.x 라 부 버전마다 바뀔 수 있어 `~`로 묶었다. `zod`는 web_core 가 쓰는 사본과 같아야 해서(스키마 객체를 서로 넘긴다) web_core 의 범위와 맞췄다.
+- 타입 선언은 손으로 썼다. `tsc --strict`(skipLibCheck 끔)로 확인했고, 오류 2건은 web_core 자체 v0.8 타입 파일의 것이다.
+- `styles/index.css`에 `@source '../a2ui/vue'`를 더해 과제 쪽 설정 변경 없이 렌더러 클래스가 생성된다. 카탈로그 JSON 의 낱말이 클래스로 잡히지 않게 vue 폴더만 넣었다.
+
+### 19.2 카탈로그 생성
+
+- `npm run build:a2ui`가 `a2ui/core/catalog.js`(zod 스키마)와 `a2ui/catalog/instructions.md`(작성 규칙)를 합쳐 `a2ui/catalog/catalog.json`을 만든다. `--check`는 `check:a2ui`에 들어 있어 `release:check`에서 원본과 어긋나면 실패한다.
+- 생성한 문서를 web_core `Catalog.fromJson`으로 다시 읽어 같은 문서가 나오는지 확인한다(9절 3단계 완료 기준).
+- `instructions`에 넣은 규칙: 화면 구성, 컴포넌트 선택표, 빈 값은 `''`/`[]`/`false`(18.3절 13번), 선택 입력 검사 `or(not(required), email)`(16.5절 5번), 액션 이름과 `context`, 개인정보를 넣지 않는 것.
+- `catalog.json`과 `instructions.md`는 `.prettierignore`에 넣었다. 표 정렬 공백이 에이전트 프롬프트 토큰을 늘리기 때문이다.
+- rnd 카탈로그를 넓혔다: `Card`에 `title`, `description`, `Button`에 `loading`. 기본 스키마를 `extend`하면 `toJson`이 스펙 배치(`allOf` + `Checkable` 참조) 대신 속성을 풀어 쓴다. 검증 의미는 같다.
+- 기본 카탈로그 공통 속성 `weight`를 렌더러가 처리한다(flex-grow).
+
+### 19.3 확인한 것
+
+| 항목 | 결과 |
+|---|---|
+| 처리 단계에서 미등록 타입 거절 | web_core 기본 처리는 느슨한 검증이다. `allowUnknownElements: false`만 켜면 점진 렌더링은 그대로 두고 미등록 타입이 든 메시지만 `VALIDATION_FAILED`로 거절한다. `STRICT_VALIDATION` 전체를 켜면 늦게 오는 자식 참조까지 거절해 점진 렌더링이 깨진다. `rejectUnknownComponents` 옵션(기본 끔)으로 두었다 |
+| 설치 시험 | `npm pack` 결과를 빈 Vite 앱에 설치하고 A2UI 화면을 `defineAsyncComponent`로 나눴다. 기본 청크 83.7KB(gzip 32.7KB)에는 web_core 가 없고, A2UI 청크는 487.8KB(gzip 131.7KB)다. 브라우저에서 폼 시나리오가 콘솔 오류 없이 그려졌다 |
+| `exports` 제한 | 내보내지 않은 깊은 경로(`a2ui/fixtures/index.js`)는 Vite 가 거절한다. 그래서 `./a2ui/fixtures`를 진입점으로 열었다 |
+
+### 19.4 4단계로 넘길 것
+
+- `catalog.json`을 넣고 Claude로 화면 생성 시나리오 10개를 돌려 스키마 유효율, 규칙 위반, 사람 평가를 기록한다(9절).
+- `check:a2ui`에 송신 메시지뿐 아니라 **에이전트가 만든 메시지**를 `AgentToRendererMessageSchema`와 카탈로그로 검사하는 도구를 붙여 4단계 채점에 쓴다.
+- 카탈로그 ID(`https://rnd.example/...`)의 실제 도메인과 버전 규칙은 **결정 필요**.
+- `ACard` 제목이 화면 제목(`Text` title)과 크기가 비슷해 위계가 약해 보인다. 디자인 시스템 쪽 판단이 필요하다(**확인 필요**).
 
 ## 참고 자료
 

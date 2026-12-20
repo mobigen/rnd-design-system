@@ -1,4 +1,4 @@
-import { MessageProcessor } from '@a2ui/web_core'
+import { MessageProcessor, RELAXED_VALIDATION } from '@a2ui/web_core'
 import { RendererToAgentMessageSchema } from '@a2ui/web_core/v1_0'
 import { createRndCatalog } from './catalog.js'
 
@@ -11,7 +11,13 @@ import { createRndCatalog } from './catalog.js'
 //
 // validateOutbound 를 켜면 보내기 전에 v1.0 renderer → agent 스키마로 검사한다. 개발 중 확인용이다.
 // 검사에 실패해도 메시지는 그대로 보낸다. 렌더러가 조용히 버리면 에이전트 쪽에서 원인을 찾기 더 어렵기 때문이다.
+//
+// rejectUnknownComponents 를 켜면 카탈로그에 없는 컴포넌트가 든 메시지를 처리 단계에서 통째로 거절하고
+// VALIDATION_FAILED 를 바로 보낸다. 끄면(기본) 나머지는 그리고 그 자리만 "표시할 수 없는 항목"으로 두며,
+// UNKNOWN_COMPONENT_TYPE 은 화면에 그릴 때 나간다. 사용자에게 화면을 먼저 보여 주는 쪽을 기본으로 했다.
+// 점진 렌더링(아직 오지 않은 자식 참조)과 고아 컴포넌트는 어느 쪽이든 허용한다.
 export function createA2uiHost({
+  rejectUnknownComponents = false,
   send,
   catalogs = [createRndCatalog()],
   onSurfacesChange = () => {},
@@ -58,7 +64,8 @@ export function createA2uiHost({
 
   const processor = new MessageProcessor(catalogs, undefined, {
     outboundListener: (message) => sendOnce(message),
-    unifiedOutbound: true
+    unifiedOutbound: true,
+    validationConfig: { ...RELAXED_VALIDATION, allowUnknownElements: !rejectUnknownComponents }
   })
 
   const surfaces = () => Array.from(processor.model.surfacesMap.values())

@@ -14,6 +14,7 @@
 | `figma/variables.json` | `tokens/*.json` | `npm run build:figma` |
 | `types/index.d.ts` | `components/A*.vue`, `scripts/types/*` | `npm run build:types` |
 | `ai/components/*.md` | `ai-src/components/*.md`, `docs/components/*.md`, `types/index.d.ts`, `BACKLOG.md` | `npm run build:ai` |
+| `a2ui/catalog/catalog.json` | `a2ui/core/catalog.js`, `a2ui/catalog/instructions.md` | `npm run build:a2ui` |
 
 읽지 않아도 되는 곳: `.backup/`, `reference/`, `dist/`, `docs/.vitepress/dist/`, `docs/.vitepress/cache/`, `node_modules/`.
 

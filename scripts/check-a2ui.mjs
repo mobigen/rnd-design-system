@@ -8,6 +8,7 @@ import { NodeResolver, getValue, ResolvedBinding, effect } from '@a2ui/web_core'
 import { createA2uiHost, parseJsonl, validateOutboundMessage } from '../a2ui/core/host.js'
 import { RendererCapabilitiesSchema } from '@a2ui/web_core/v1_0'
 import { RND_COMPONENT_APIS, RND_CATALOG_ID } from '../a2ui/core/catalog.js'
+import { checkOpenUrl } from '../a2ui/core/openUrl.js'
 import { fixtures } from '../a2ui/fixtures/index.js'
 import { examples } from '../a2ui/catalog/examples.js'
 import { fold, ruleViolations, render } from './eval-a2ui.mjs'
@@ -316,6 +317,127 @@ await check('capabilities 가 v1.0 RendererCapabilities 스키마에 맞다', ()
   const { host } = setup()
   const result = RendererCapabilitiesSchema.safeParse(host.capabilities())
   assert.ok(result.success, JSON.stringify(result.error?.issues))
+})
+
+const simpleSurface = (id, extra = {}) => ({
+  version: '1.0',
+  createSurface: { surfaceId: id, catalogId: RND_CATALOG_ID, components: [{ id: 'root', component: 'Text', text: 'x' }], ...extra }
+})
+
+await check('updateDataModel value null 은 안쪽 경로에서도 키를 지운다', () => {
+  const { host, surface } = setup()
+  host.apply(simpleSurface('n', { dataModel: { form: { name: '홍길동', team: 'AI' } } }))
+  host.apply({ version: '1.0', updateDataModel: { surfaceId: 'n', path: '/form/name', value: null } })
+  assert.deepEqual(surface('n').dataModel.get('/'), { form: { team: 'AI' } })
+})
+
+await check('카탈로그에 없는 함수: callAgentFunction 이 나가고, UNKNOWN_FUNCTION 응답의 오류에는 surfaceId 가 없다', async () => {
+  const { host, sent, surface } = setup()
+  host.apply({
+    version: '1.0',
+    createSurface: {
+      surfaceId: 'f',
+      catalogId: RND_CATALOG_ID,
+      components: [{ id: 'root', component: 'Text', text: { '@call': 'lookup_user', args: {} } }]
+    }
+  })
+  const { resolver } = findProps(surface('f'), 'root')
+  await tick()
+  const call = sent.find((m) => m.callAgentFunction)
+  assert.ok(call, '보낸 메시지에 callAgentFunction 이 없다')
+  host.apply({
+    version: '1.0',
+    agentFunctionResponse: { functionCallId: call.callAgentFunction.functionCallId, error: { code: 'UNKNOWN_FUNCTION', message: '없음' } }
+  })
+  await tick()
+  const error = sent.find((m) => m.error?.functionCallId)
+  assert.ok(error, '함수 호출 오류가 나가지 않았다')
+  assert.equal('surfaceId' in error.error, false)
+  resolver.dispose()
+})
+
+await check('오류 송신 상한: 같은 surface 로 상한을 넘는 오류는 보내지 않는다', async () => {
+  const sent = []
+  const limited = []
+  const host = createA2uiHost({ send: (m) => sent.push(m), errorLimit: { max: 2, windowMs: 60_000 }, onErrorLimit: (m) => limited.push(m) })
+  host.apply(simpleSurface('e'))
+  for (let i = 0; i < 3; i++) {
+    host.apply(simpleSurface('e'))
+    await tick()
+  }
+  assert.equal(sent.filter((m) => m.error).length, 2)
+  assert.equal(limited.length, 1)
+})
+
+await check('메시지 크기 상한을 넘으면 처리하지 않고 RangeError', () => {
+  const { host } = setup()
+  const small = createA2uiHost({ send() {}, maxMessageBytes: 200 })
+  assert.throws(() => small.apply(simpleSurface('big', { dataModel: { text: 'x'.repeat(300) } })), RangeError)
+  assert.equal(small.surfaces().length, 0)
+  host.apply(simpleSurface('ok', { dataModel: { text: 'x'.repeat(300) } }))
+  assert.equal(host.surfaces().length, 1)
+})
+
+await check('metadata: capabilities 는 늘, 데이터 모델은 sendDataModel 인 surface 만 담는다', () => {
+  const { host } = setup()
+  host.apply(simpleSurface('plain', { dataModel: { a: 1 } }))
+  assert.equal(host.metadata().a2uiRendererDataModel, undefined)
+  assert.deepEqual(host.metadata().a2uiRendererCapabilities, host.capabilities())
+  host.apply(simpleSurface('synced', { sendDataModel: true, dataModel: { b: 2 } }))
+  assert.deepEqual(host.metadata().a2uiRendererDataModel, { version: '1.0', surfaces: { synced: { b: 2 } } })
+})
+
+await check('openUrl URL 정책: 절대 http(s), mailto, tel 만 열고 나머지는 URL_BLOCKED', () => {
+  for (const ok of ['https://wiki.example.com/a?b=1', 'http://x.example.com', 'mailto:help@example.com', 'tel:0212345678'])
+    assert.doesNotThrow(() => checkOpenUrl(ok), ok)
+  for (const bad of [
+    '/relative',
+    '//evil.example',
+    'javascript:alert(1)',
+    'data:text/html,x',
+    'https://u:p@x.example',
+    ' https://x.example',
+    'https://x.example\\a',
+    'https:x.example',
+    ''
+  ])
+    assert.throws(() => checkOpenUrl(bad), /URL_BLOCKED/, bad)
+  assert.throws(() => checkOpenUrl('https://other.example', { allowedOrigins: ['https://wiki.example.com'] }), /URL_BLOCKED/)
+  // 오류 문구에는 경로, 쿼리를 남기지 않는다
+  assert.throws(
+    () => checkOpenUrl('https://u:p@x.example/secret?token=1'),
+    (e) => !e.message.includes('secret') && !e.message.includes('token')
+  )
+})
+
+await check('@accessibility 가 해석된다(label, formatString description, live)', () => {
+  const { host, surface } = setup()
+  host.apply({
+    version: '1.0',
+    createSurface: {
+      surfaceId: 'a',
+      catalogId: RND_CATALOG_ID,
+      dataModel: { n: 3 },
+      components: [
+        {
+          id: 'root',
+          component: 'Text',
+          text: '상태',
+          '@accessibility': {
+            label: '처리 상태',
+            description: { '@call': 'formatString', args: { value: '${/n}건 남음' } },
+            live: 'polite'
+          }
+        }
+      ]
+    }
+  })
+  const { props, resolver } = findProps(surface('a'), 'root')
+  const a = props['@accessibility']
+  assert.equal(a.label.value, '처리 상태')
+  assert.equal(a.description.value, '3건 남음')
+  assert.equal(a.live, 'polite')
+  resolver.dispose()
 })
 
 await check('송신 스키마 검사가 잘못된 메시지를 잡아낸다', () => {

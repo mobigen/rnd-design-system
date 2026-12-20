@@ -192,7 +192,7 @@ const onUpdate = (v) => dataContext.set(props.node.value['@path'], v)
 ```
 
 - `requiresUserActivation` 함수(`openUrl` 등)는 클릭 핸들러 안에서만 실행한다.
-- `sendDataModel: true`인 surface는 action 송신 시 데이터 모델을 metadata에 붙인다. 정확한 위치는 전송 방식별로 **확인 필요**하다.
+- `sendDataModel: true`인 surface는 요청 metadata 의 `a2uiRendererDataModel`에 데이터 모델을 붙인다. 호스트의 `metadata()`가 값을 만든다(20.10절).
 
 ## 8. 디렉터리 구성 (안)
 
@@ -262,7 +262,7 @@ playground/a2ui/    JSONL 붙여넣기 → 렌더링 → 송신 메시지 로그
 
 1. ~~`@a2ui/web_core`를 Vue에서 쓸 수 있는지, 번들 크기와 `lit` 의존 영향~~ → 0단계에서 확인 (16절)
 2. v1.0 `action`, `error`, `callAgentFunction`의 세부 필드 (스펙 원문 검증 필요)
-3. `a2uiRendererCapabilities`의 정확한 메시지 구조와 전송 방식별 metadata 위치
+3. ~~`a2uiRendererCapabilities`의 정확한 메시지 구조와 전송 방식별 metadata 위치~~ → 요청 metadata 의 `a2uiRendererCapabilities`. 20.10절
 4. `@agnosticui/a2ui-vue`의 구현 방식과 라이선스 (참고 자료로 쓸 경우)
 5. web_core 0.18.0 `required`가 `null`, 값 없음에 `EXPRESSION_ERROR`를 내는 것이 스펙 의도인지 구현 문제인지 (18.3절)
 6. web_core `outboundListener`의 `VALIDATION_FAILED`에 `path`가 없는 것이 알려진 문제인지 (18.3절)
@@ -575,6 +575,32 @@ scripts/check-a2ui.mjs 브라우저 없는 검사 11건 (`npm run check:a2ui`, `
 
 - 시스템 프롬프트는 예시 3을 더해 약 55KB 다.
 - 한계는 20.8절과 같다. 확인 창은 Vue 렌더러에만 있고 자동 화면 검사는 없다(`check:a2ui`는 확인 창 속성이 풀리는지까지만 본다).
+
+### 20.10 공식 문서 대조와 보완
+
+a2ui.org 의 문서 33쪽(개념, 가이드, v1.0 명세, Basic Catalog 가이드, A2A, MCP 확장, 로드맵)과 구현을 대조했다. 메시지 처리 대부분은 web_core 가 명세대로 하고, 부족한 점은 직접 짠 접착 코드와 안내 문서에 몰려 있었다.
+
+고친 것:
+
+| 항목 | 명세 | 조치 |
+| --- | --- | --- |
+| 안쪽 경로 `value: null` 이 키를 지우지 않음 | null 이면 그 키를 지운다 | `liftNestedUpdate`가 삭제를 바꾸지 않게 했다 |
+| 함수 호출 오류에 `surfaceId`가 붙음 | `surfaceId`와 `functionCallId`는 함께 올 수 없다 | `functionCallId`가 있으면 붙이지 않는다 |
+| `@accessibility`를 버림 | 렌더러는 반드시 접근성 속성을 반영한다(MUST) | ARIA 속성으로 붙인다. 입력과 버튼은 실제 조작 요소에 |
+| `openUrl`이 상대 주소, userinfo 등을 연다 | URL 보안 정책 | 직접 구현, 허용 목록 옵션 |
+| 카탈로그 밖 함수 호출에 서버가 답하지 않음 | 에이전트는 `UNKNOWN_FUNCTION`으로 반드시 답한다 | README, 서버 예시, 프롬프트에 반영 |
+| `sendDataModel`, capabilities 전달 위치 미정 | 요청 metadata 의 `a2uiRendererDataModel`, `a2uiRendererCapabilities` | `host.metadata()` |
+| 오류 재보고 루프, 메시지 크기 상한 없음 | MCP 확장의 루프 방지, 크기 상한 | `errorLimit`, `maxMessageBytes` |
+| CheckBox 검사 문구가 안 보임 | 검사 message 는 사용자에게 보일 문구 | AFormField 로 감싸 보인다 |
+
+남은 것(결정 또는 큰 작업):
+
+- 카탈로그 ID 의 실제 도메인(결정 필요).
+- Express 형식(`@a2ui/agent`)으로 프롬프트와 출력 토큰 줄이기. 공식 벤치마크는 입력 토큰 약 45% 감소. web_core 0.18.0 과 버전이 맞는지 **확인 필요**.
+- 스트리밍(줄 단위 전달)과 점진 렌더링, 재시도 실패 시 검사용 호스트 되돌리기.
+- 목록 템플릿과 상대 경로를 프롬프트에 가르치고 검사하기. DateTimeInput 등 기본 카탈로그의 빠진 컴포넌트.
+- A2A, MCP 연동은 해당 과제가 생기면 진행한다.
+- 버튼이 자기 `@checks`로 비활성일 때 이유를 버튼 근처에 보이는 방법(지금은 입력을 만진 뒤 그 입력 아래에만 보인다).
 
 ## 참고 자료
 

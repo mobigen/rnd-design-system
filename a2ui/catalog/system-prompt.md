@@ -12,7 +12,8 @@
 
 ## 값 표현
 - 데이터 모델 바인딩: {"@path": "/form/name"}
-- 함수 호출: {"@call": "required", "args": {"value": {"@path": "/form/name"}}}. 쓸 수 있는 함수는 카탈로그 functions 에 있다.
+- 함수 호출: {"@call": "required", "args": {"value": {"@path": "/form/name"}}}. 쓸 수 있는 함수는 카탈로그 functions 에 있다. 목록에 없는 함수 이름은 쓰지 않는다. 쓰면 렌더러가 서버로 넘기고, 서버에 그 함수가 없으면 그 자리가 비어 보인다.
+- 접근성: 어느 컴포넌트에나 "@accessibility": {"label", "description", "live", "hidden"} 을 붙일 수 있다. 화면 글자만으로 뜻이 부족할 때만 쓴다. 예: 기호만 있는 버튼에 label, 값이 바뀌어 알려야 하는 상태 글에 "live": "polite".
 - 검사: "@checks": [{"condition": <불리언을 내는 값>, "message": "문구"}]
 - 버튼 액션: "action": {"event": {"name": "submit_form", "context": {"name": {"@path": "/form/name"}}}}
 

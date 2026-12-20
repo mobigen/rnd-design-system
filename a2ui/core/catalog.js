@@ -13,6 +13,7 @@ import {
   TabsApi,
   BASIC_FUNCTIONS
 } from '@a2ui/web_core/catalogs/basic/v1'
+import { createOpenUrlImplementation } from './openUrl.js'
 
 // 카탈로그 ID. 조회 가능한 주소일 필요는 없다. 실제 도메인은 결정 필요
 export const RND_CATALOG_ID = 'https://rnd.example/a2ui/rnd/v1/catalog.json'
@@ -159,8 +160,12 @@ export const RND_CATALOG_META = {
 
 // 렌더러용 카탈로그. instructions 는 에이전트에게만 필요하므로 기본값은 비워 둔다.
 // 에이전트에 줄 문서는 a2ui/catalog/catalog.json(빌드 결과)을 쓴다.
-export function createRndCatalog({ instructions } = {}) {
-  return new Catalog(RND_CATALOG_ID, '1.0', RND_COMPONENT_APIS, BASIC_FUNCTIONS, {
+// openUrl 은 URL 보안 정책을 지키는 우리 구현으로 바꾼다(openUrl.js). allowedUrlOrigins 를 주면 그 origin 만 연다.
+export function createRndCatalog({ instructions, allowedUrlOrigins } = {}) {
+  const functions = BASIC_FUNCTIONS.map((f) =>
+    f.name === 'openUrl' ? createOpenUrlImplementation({ allowedOrigins: allowedUrlOrigins }) : f
+  )
+  return new Catalog(RND_CATALOG_ID, '1.0', RND_COMPONENT_APIS, functions, {
     ...RND_CATALOG_META,
     ...(instructions ? { instructions } : {})
   })

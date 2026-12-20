@@ -35,6 +35,13 @@
 
 - A2UI 렌더러: `updateDataModel`이 배열, 객체 안쪽 경로를 고쳐도 상위 경로에 묶인 컴포넌트(`DataTable` rows 등)가 다시 그려진다. web_core 0.18.0 이 값을 제자리에서 바꿔 변경을 놓치던 문제를 호스트에서 피한다.
 - A2UI 렌더러: `Column` 안 `Badge`가 화면 폭으로 늘어나지 않는다.
+- A2UI 공식 문서(v1.0 명세, Basic Catalog 가이드, 연동 가이드)와 대조해 보완했다.
+  - 렌더러가 `@accessibility`(label, description, live, hidden)를 ARIA 속성으로 붙인다. 입력과 버튼은 실제 조작 요소에 붙는다.
+  - `openUrl`을 URL 보안 정책(상대 주소, 허용 밖 스킴, 공백, 역슬래시, 사용자 정보 차단)대로 직접 구현했다. `createRndCatalog({ allowedUrlOrigins })`로 허용 목록을 줄 수 있고, 서버 검사용 `checkOpenUrl`을 내보낸다.
+  - 호스트에 `metadata()`, `dataModel()`을 더했다. 요청 metadata 에 넣을 `a2uiRendererCapabilities`, `a2uiRendererDataModel`(sendDataModel 인 surface 만)을 돌려준다.
+  - 호스트 옵션 `maxMessageBytes`(메시지 크기 상한), `errorLimit`, `onErrorLimit`(같은 surface 오류 송신 상한).
+  - CheckBox 가 `@checks` 오류 문구를 보인다.
+  - README 와 시스템 프롬프트에 `callAgentFunction` 처리(`UNKNOWN_FUNCTION` 응답), 카탈로그 밖 함수 금지, `@accessibility` 사용법을 더했다.
 - 문서 사이트 A2UI 데모에 "삭제 확인" 예시를 더했다. 시스템 프롬프트의 작성 예시 3을 그대로 쓴다.
 - A2UI `Button`에 `variant: danger`와 `confirm`(확인 창)을 더했다. `confirm`이 있으면 렌더러가 `AAlertDialog`로 확인을 받은 뒤에만 action 을 보내고, 취소하면 아무것도 보내지 않는다. 작성 규칙, 작성 예시 3(삭제), 채점기 R17(되돌릴 수 없는 동작에 danger 와 confirm 없음)을 함께 더했다.
 - A2UI 에이전트 프롬프트: 작성 예시 2개(입력 폼, 결과 표와 후속 처리)를 `system-prompt.md` 끝에 넣었다. 원본은 `a2ui/catalog/examples.js`이고 `check:a2ui`가 평가 채점기와 같은 규칙으로 검사한다.
@@ -52,6 +59,8 @@
 
 ### 수정
 
+- A2UI: `updateDataModel`의 `value: null`이 안쪽 경로(`/form/name`)에서 키를 지우지 않고 `null`로 남기던 문제.
+- A2UI: 함수 호출 오류에 `surfaceId`를 붙여 보내던 문제. v1.0 에서 `surfaceId`와 `functionCallId`는 함께 올 수 없다.
 - `ADataTable`: 셀 슬롯 안의 `ACheckbox` 라벨을 눌러도 행이 함께 선택되지 않는다.
 - `ATagInput`: `allowDuplicates` 에서 같은 태그가 둘 이상일 때 화면이 어긋나던 문제.
 - `ASlider`: `showValue` 의 표시 값(단위 포함)을 보조기기에도 `aria-valuetext` 로 알린다.

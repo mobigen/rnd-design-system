@@ -59,9 +59,41 @@ agentConnection.onMessage((message) => host.apply(message))
 | 옵션                      | 기본값       | 내용                                                                                                          |
 | ------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------- |
 | `send`                    | (필수)       | 렌더러 → 에이전트 메시지를 받는 함수                                                                          |
-| `catalogs`                | rnd 카탈로그 | 지원 카탈로그 목록                                                                                            |
+| `catalogs`                | rnd 카탈로그 | 지원 카탈로그 목록. `openUrl` 허용 주소를 정하려면 `[createRndCatalog({ allowedUrlOrigins })]`를 준다         |
 | `validateOutbound`        | `false`      | 보내기 전에 v1.0 스키마로 검사한다. 어긋나도 보내고 `onInvalidOutbound`로 알린다                              |
 | `rejectUnknownComponents` | `false`      | 카탈로그에 없는 컴포넌트가 든 메시지를 처리 단계에서 거절한다. 끄면 나머지는 그리고 그 자리만 오류로 표시한다 |
+| `maxMessageBytes`         | `1000000`    | 메시지 하나(JSONL 문자열이면 전체)의 최대 크기(문자 수). 넘으면 `apply`가 `RangeError`를 던진다                 |
+| `errorLimit`              | 20건 / 10초  | 같은 surface 로 보내는 오류 수 상한. 넘은 오류는 보내지 않고 `onErrorLimit`으로 알린다. `false`면 끈다          |
+
+오류를 LLM 에 돌려 다시 쓰게 하는 구조에서는 고친 답이 또 오류를 내면 오류와 재생성이 끝없이 오갈 수 있다. `errorLimit`은 렌더러 쪽 안전장치다. 서버도 다시 쓰기 횟수를 제한한다(아래 "거절되면 다시 쓰게 하기").
+
+## 에이전트로 보내는 metadata
+
+`host.metadata()`는 에이전트로 가는 요청(사용자 대화 메시지, action)의 metadata 에 넣을 값을 돌려준다.
+
+```js
+const body = { message: userText, metadata: host.metadata() }
+// { a2uiRendererCapabilities: { "1.0": { supportedCatalogIds: [...] } },
+//   a2uiRendererDataModel: { version: "1.0", surfaces: { [surfaceId]: {...} } } }  ← sendDataModel 인 surface 가 있을 때만
+```
+
+- `a2uiRendererCapabilities`: 렌더러가 그릴 수 있는 카탈로그 목록이다. A2A 연동에서는 이 값이 빠진 요청에 에이전트가 A2UI 를 보내지 않는다. 에이전트와 프론트를 같은 과제가 만들면 생략해도 된다.
+- `a2uiRendererDataModel`: 에이전트가 `createSurface`에 `"sendDataModel": true`를 준 surface 의 데이터 모델 전체다. 사용자가 입력한 값이 그대로 나가므로, 개인정보 등 LLM 에 넘기면 안 되는 값이 든 화면에서는 `sendDataModel`을 쓰지 않는다. 필요한 값은 버튼 `context`로 골라 보내는 쪽이 낫다.
+- 같은 값을 따로 얻으려면 `host.capabilities()`, `host.dataModel()`을 쓴다.
+
+## 링크 열기(`openUrl`)
+
+LLM 이 만든 주소를 여는 함수라 v1.0 Basic Catalog 가이드의 URL 정책대로 막는다. 상대 주소(`/path`, `//host`), `http`, `https`, `mailto`, `tel` 밖의 스킴(`javascript:` 등), 공백이나 역슬래시, 사용자 정보(`user:pw@`)가 든 주소는 열지 않고 `URL_BLOCKED` 오류로 알린다. 사용자가 버튼을 눌렀을 때만 열린다.
+
+사내 위키처럼 열 곳이 정해져 있으면 허용 목록을 준다.
+
+```js
+import { createRndCatalog } from '@mobigen/rnd-design-system/a2ui/core'
+
+const host = useA2uiHost({ send, catalogs: [createRndCatalog({ allowedUrlOrigins: ['https://wiki.example.com'] })] })
+```
+
+서버에서 같은 정책으로 미리 검사하려면 `checkOpenUrl(url, { allowedOrigins })`을 쓴다.
 
 ## 에이전트 쪽
 
@@ -69,7 +101,10 @@ LLM 을 부르는 서버에서 할 일은 네 가지다.
 
 1. **시스템 프롬프트에 `a2ui/system-prompt.md`를 넣는다.** 메시지 형식 요약과 `catalog.json` 전체(작성 규칙 포함)가 들어 있다. `catalog.json`만 넣으면 바인딩, 함수 호출, 검사의 표현 방법이 빠진다. 카탈로그가 참조하는 공통 타입 문서는 에이전트가 볼 수 없기 때문이다. 저장소의 4단계 평가(`A2UI_POC_DESIGN.md` 20절)도 이 파일 그대로 진행했다.
 2. **LLM 답에서 메시지를 꺼내 프론트로 보낸다.** 프롬프트는 답을 ` ```jsonl ` 코드 블록 하나로 내라고 한다. 블록 안의 줄을 그대로 보내면 프론트의 `host.apply()`가 받는다.
-3. **프론트에서 온 action 을 처리한다.** 버튼을 누르면 `{ "version": "1.0", "action": { "name": "submit_application", "surfaceId", "sourceComponentId", "timestamp", "context": { ... } } }` 메시지가 온다. `context`에는 에이전트가 정한 입력값이 들어 있다. 실제 처리(저장, 조회)는 서버 코드가 하고, 화면을 바꿀 때는 결과를 LLM 에 다시 넘겨 `updateDataModel`, `updateComponents`를 받는다.
+3. **프론트에서 온 메시지를 처리한다.**
+   - `action`: 버튼을 누르면 `{ "version": "1.0", "action": { "name": "submit_application", "surfaceId", "sourceComponentId", "timestamp", "context": { ... } } }` 메시지가 온다. `context`에는 에이전트가 정한 입력값이 들어 있다. 실제 처리(저장, 조회)는 서버 코드가 하고, 화면을 바꿀 때는 결과를 LLM 에 다시 넘겨 `updateDataModel`, `updateComponents`를 받는다.
+   - `callAgentFunction`: LLM 이 카탈로그에 없는 함수 이름을 쓰면 렌더러가 그 호출을 에이전트로 보낸다(v1.0 규칙). 서버에 그런 함수가 없으면 `agentFunctionResponse`에 `UNKNOWN_FUNCTION` 오류를 담아 **반드시** 돌려준다(스펙 MUST). 돌려주지 않으면 그 자리가 빈 채로 남는다.
+   - `error`: 렌더러 오류다. 기록하고, 필요하면 LLM 에 알려 화면을 다시 만들게 한다.
 4. **보내기 전에 검사하고, 틀리면 한 번 다시 쓰게 한다.** 아래 "거절되면 다시 쓰게 하기"에 예시가 있다.
 
 ````js
@@ -128,15 +163,26 @@ def extract_messages(text: str) -> list:
     return messages
 
 
-def handle_renderer_message(message: dict) -> None:
-    """프론트에서 온 메시지를 처리한다. action 은 버튼, error 는 렌더러 오류다."""
+def handle_renderer_message(message: dict):
+    """프론트에서 온 메시지를 처리한다. 프론트로 바로 돌려줄 메시지가 있으면 돌려준다."""
     if "action" in message:
         action = message["action"]
         name, context = action["name"], action.get("context", {})
         if name == "submit_room_booking":
             ...  # context["date"] 등으로 예약을 저장하고, 결과를 LLM 에 넘겨 화면 수정 메시지를 받는다
+    elif "callAgentFunction" in message:
+        # 서버 쪽 함수를 두지 않으므로 모두 UNKNOWN_FUNCTION 으로 답한다(스펙상 반드시 응답해야 한다)
+        call = message["callAgentFunction"]
+        return {
+            "version": "1.0",
+            "agentFunctionResponse": {
+                "functionCallId": call["functionCallId"],
+                "error": {"code": "UNKNOWN_FUNCTION", "message": f"{call['callFunction'].get('@call')} 함수는 없습니다."},
+            },
+        }
     elif "error" in message:
         ...  # code, message 를 기록한다. 필요하면 LLM 에 알려 화면을 다시 만들게 한다
+    return None
 ````
 
 - Python 예시는 3.9 이상에서 동작한다. 외부 패키지가 필요 없다.
@@ -144,7 +190,8 @@ def handle_renderer_message(message: dict) -> None:
 
 - 시스템 프롬프트는 약 5만 5천 자(작성 예시 포함)로 요청마다 같다. 쓰는 LLM API 가 프롬프트 캐시를 지원하면 켠다.
 - 기존 화면을 고치게 할 때는 지금 보이는 메시지(또는 surfaceId 와 데이터 모델)를 사용자 메시지에 함께 넣는다. 평가 시나리오 10번(`eval/a2ui/scenarios.mjs`)이 예시다.
-- 렌더러는 `host.capabilities()`로 지원 카탈로그 ID 를 알린다. 전달 위치(A2A metadata 등)는 전송 방식에 따라 다르다.
+- 렌더러가 보내는 metadata(지원 카탈로그, 데이터 모델)는 위 "에이전트로 보내는 metadata"를 본다.
+- Node 서버도 `callAgentFunction`을 받으면 Python 예시와 같은 `agentFunctionResponse`를 프론트로 돌려준다. 프론트는 받은 메시지를 `host.apply()`에 넣는다.
 
 ### 거절되면 다시 쓰게 하기
 

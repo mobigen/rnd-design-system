@@ -45,6 +45,11 @@ function visibleError(p, ctx) {
   return p.validationErrors?.[0]
 }
 
+// 슬롯이나 컴포넌트가 이미 단 aria-describedby 와 @accessibility 설명을 합친다
+function joinIds(...ids) {
+  return ids.filter(Boolean).join(' ') || undefined
+}
+
 function touch(ctx) {
   ctx.state?.touched.add(ctx.key)
 }
@@ -77,7 +82,8 @@ export const registry = {
               confirmLabel: p.confirm.confirmLabel
             }
           : null,
-        onAction: () => p.action?.()
+        onAction: () => p.action?.(),
+        ...ctx.a11y
       },
       { default: () => h(A2uiButtonLabel, null, () => renderOne(p.child, ctx)) }
     ),
@@ -89,7 +95,8 @@ export const registry = {
       placeholder: unwrap(p.placeholder),
       modelValue: String(unwrap(p.value) ?? ''),
       error: visibleError(p, ctx),
-      'onUpdate:modelValue': setterOf(p.value)
+      'onUpdate:modelValue': setterOf(p.value),
+      ...ctx.a11y
     }
     const field =
       p.variant === 'longText'
@@ -98,17 +105,28 @@ export const registry = {
     return h('div', { class: 'contents', onFocusout: () => touch(ctx) }, [field])
   },
 
+  // 동의 체크처럼 @checks 가 붙는 경우가 많다. 오류 문구를 보이도록 AFormField 로 감싸고 슬롯 attrs 를 체크박스에 붙인다
   CheckBox: (p, ctx) =>
     h(
-      ACheckbox,
+      AFormField,
+      { error: visibleError(p, ctx) },
       {
-        modelValue: Boolean(unwrap(p.value)),
-        'onUpdate:modelValue': (v) => {
-          touch(ctx)
-          setterOf(p.value)(v)
-        }
-      },
-      { default: () => unwrap(p.label) }
+        default: ({ attrs }) =>
+          h(
+            ACheckbox,
+            {
+              ...attrs,
+              ...ctx.a11y,
+              'aria-describedby': joinIds(attrs['aria-describedby'], ctx.a11y['aria-describedby']),
+              modelValue: Boolean(unwrap(p.value)),
+              'onUpdate:modelValue': (v) => {
+                touch(ctx)
+                setterOf(p.value)(v)
+              }
+            },
+            { default: () => unwrap(p.label) }
+          )
+      }
     ),
 
   // 단일 선택이고 선택지가 5개 이하면 ARadioGroup, 그 밖은 ASelect (ai/choosing.md 기준)
@@ -130,7 +148,10 @@ export const registry = {
           default: ({ attrs, labelId }) =>
             h(ARadioGroup, {
               ...attrs,
-              'aria-labelledby': label ? labelId : undefined,
+              ...ctx.a11y,
+              'aria-describedby': joinIds(attrs['aria-describedby'], ctx.a11y['aria-describedby']),
+              // 명시한 접근성 라벨이 있으면 화면 라벨보다 우선한다(aria-labelledby 가 aria-label 보다 우선하므로 뺀다)
+              'aria-labelledby': label && !ctx.a11y['aria-label'] ? labelId : undefined,
               options,
               modelValue: selected[0] ?? null,
               'onUpdate:modelValue': (v) => set(v == null ? [] : [v])
@@ -145,7 +166,8 @@ export const registry = {
       multiple,
       error: visibleError(p, ctx),
       modelValue: multiple ? selected : (selected[0] ?? ''),
-      'onUpdate:modelValue': (v) => set(Array.isArray(v) ? v : [v])
+      'onUpdate:modelValue': (v) => set(Array.isArray(v) ? v : [v]),
+      ...ctx.a11y
     })
   },
 

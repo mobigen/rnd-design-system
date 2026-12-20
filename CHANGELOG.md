@@ -26,6 +26,7 @@
 - `ATagInput`: `maxReachedLabel`. 최대 개수에 닿으면 입력칸을 읽기 전용으로 바꾸고 알린다.
 - `AFileUpload`: `ariaLabel`, `requiredLabel`. 여러 파일을 받을 때 같은 이름의 파일은 `reject`(사유 `duplicate`)로 거절한다.
 - A2UI 렌더러 PoC `@mobigen/rnd-design-system/a2ui`. 에이전트가 보낸 A2UI v1.0 메시지를 디자인 시스템 컴포넌트로 그린다. 카탈로그는 14종이고, 에이전트에 줄 카탈로그 문서 `a2ui/catalog.json`(작성 규칙 포함), 프레임워크와 무관한 `a2ui/core`, 확인용 `a2ui/fixtures`도 내보낸다. `@a2ui/web_core`(~0.18.0)와 `zod`는 선택 peer 의존성이라 A2UI를 쓰지 않는 과제는 설치하지 않아도 된다. 사용법은 `a2ui/README.md`, 설계와 한계는 `A2UI_POC_DESIGN.md`에 있다. 저장소에서는 `npm run build:a2ui`, `npm run check:a2ui`(`release:check`에 포함)를 쓰고, 카탈로그 개발 서버의 `/a2ui.html`에서 확인한다.
+- A2UI 에이전트 시스템 프롬프트 `@mobigen/rnd-design-system/a2ui/system-prompt.md`. 메시지 형식 요약(`a2ui/catalog/protocol.md`)과 `catalog.json`을 합친 생성물로, LLM 을 부르는 서버가 그대로 넣는다. 사용법은 `a2ui/README.md`의 "에이전트 쪽"에 있다.
 - A2UI LLM 평가 도구. `eval/a2ui/`의 시나리오 10개를 `npm run eval:a2ui:generate`(Claude API)로 생성하고 `npm run eval:a2ui`로 스키마, 렌더, 작성 규칙을 채점한다. 패키지에는 넣지 않는다.
 - 문서 사이트를 https://rnd-design-system.pages.dev/ (Cloudflare Pages)에 공개한다. GitHub Pages 용 워크플로 `.github/workflows/docs.yml` 도 두며, 하위 경로는 빌드할 때 `DOCS_BASE` 로 준다.
 

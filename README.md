@@ -5,26 +5,26 @@
 
 ## 구성
 
-| 폴더                       | 내용                                                                        | 수정 방법            |
-| -------------------------- | --------------------------------------------------------------------------- | -------------------- |
-| `tokens/`                  | 디자인 토큰 원본 (JSON, 14개 파일)                                          | 직접 수정            |
-| `styles/tokens.css`        | CSS 변수                                                                    | 자동 생성(수정 금지) |
-| `styles/theme.css`         | Tailwind v4 `@theme` 브릿지                                                 | 자동 생성(수정 금지) |
-| `styles/index.css`         | 스타일 진입점 (테마 + 토큰 + 폰트 + 기본 리셋)                              | 직접 수정            |
-| `components/`              | Vue 3 컴포넌트 48개 (`A` 접두사)                                            | 직접 수정            |
-| `playground/`              | 컴포넌트 카탈로그 (개발·확인용, 배포 대상 아님)                             | 직접 수정            |
-| `figma/tokens.json`        | 토큰 전체를 실제 값으로 풀어 둔 JSON                                        | 자동 생성(수정 금지) |
-| `figma/variables.json`     | Figma 변수 등록용 데이터 (`npm run build:figma`)                            | 자동 생성(수정 금지) |
-| `docs/`                    | 가이드 문서이자 문서 사이트의 원본 (`docs/tokens.md` 는 자동 생성)          | 직접 수정            |
-| `docs/.vitepress/`         | 문서 사이트 설정·테마·컴포넌트 라이브 예시(`theme/demos/`)                  | 직접 수정            |
-| `scripts/build-tokens.mjs` | 토큰 빌드·검증 스크립트                                                     | 직접 수정            |
-| `types/index.d.ts`         | 컴포넌트 TypeScript 선언 (`npm run build:types`)                            | 자동 생성(수정 금지) |
-| `scripts/types/`           | 타입 생성에 쓰는 공통 항목 타입(`shared.d.ts`)과 보강 목록(`overrides.mjs`) | 직접 수정            |
-| `ai/`                      | 과제 프로젝트의 LLM이 읽는 안내 (규칙, 컴포넌트 선택표). 패키지에 포함      | 직접 수정            |
-| `a2ui/`                    | A2UI 렌더러 (`…/a2ui`). 사용법은 `a2ui/README.md`                           | 직접 수정            |
-| `a2ui/catalog/*.json`      | 에이전트에 줄 A2UI 카탈로그 (`npm run build:a2ui`)                          | 자동 생성(수정 금지) |
-| `eval/a2ui/`               | A2UI LLM 평가 시나리오, 프롬프트, 출력과 채점 결과. 패키지에 넣지 않는다    | 직접 수정            |
-| `AGENTS.md`                | 이 저장소를 고치는 LLM이 읽는 안내 (`CLAUDE.md` 는 이 파일을 불러온다)      | 직접 수정            |
+| 폴더                                      | 내용                                                                        | 수정 방법            |
+| ----------------------------------------- | --------------------------------------------------------------------------- | -------------------- |
+| `tokens/`                                 | 디자인 토큰 원본 (JSON, 14개 파일)                                          | 직접 수정            |
+| `styles/tokens.css`                       | CSS 변수                                                                    | 자동 생성(수정 금지) |
+| `styles/theme.css`                        | Tailwind v4 `@theme` 브릿지                                                 | 자동 생성(수정 금지) |
+| `styles/index.css`                        | 스타일 진입점 (테마 + 토큰 + 폰트 + 기본 리셋)                              | 직접 수정            |
+| `components/`                             | Vue 3 컴포넌트 48개 (`A` 접두사)                                            | 직접 수정            |
+| `playground/`                             | 컴포넌트 카탈로그 (개발·확인용, 배포 대상 아님)                             | 직접 수정            |
+| `figma/tokens.json`                       | 토큰 전체를 실제 값으로 풀어 둔 JSON                                        | 자동 생성(수정 금지) |
+| `figma/variables.json`                    | Figma 변수 등록용 데이터 (`npm run build:figma`)                            | 자동 생성(수정 금지) |
+| `docs/`                                   | 가이드 문서이자 문서 사이트의 원본 (`docs/tokens.md` 는 자동 생성)          | 직접 수정            |
+| `docs/.vitepress/`                        | 문서 사이트 설정·테마·컴포넌트 라이브 예시(`theme/demos/`)                  | 직접 수정            |
+| `scripts/build-tokens.mjs`                | 토큰 빌드·검증 스크립트                                                     | 직접 수정            |
+| `types/index.d.ts`                        | 컴포넌트 TypeScript 선언 (`npm run build:types`)                            | 자동 생성(수정 금지) |
+| `scripts/types/`                          | 타입 생성에 쓰는 공통 항목 타입(`shared.d.ts`)과 보강 목록(`overrides.mjs`) | 직접 수정            |
+| `ai/`                                     | 과제 프로젝트의 LLM이 읽는 안내 (규칙, 컴포넌트 선택표). 패키지에 포함      | 직접 수정            |
+| `a2ui/`                                   | A2UI 렌더러 (`…/a2ui`). 사용법은 `a2ui/README.md`                           | 직접 수정            |
+| `a2ui/catalog/*.json`, `system-prompt.md` | 에이전트에 줄 A2UI 카탈로그와 시스템 프롬프트 (`npm run build:a2ui`)        | 자동 생성(수정 금지) |
+| `eval/a2ui/`                              | A2UI LLM 평가 시나리오, 프롬프트, 출력과 채점 결과. 패키지에 넣지 않는다    | 직접 수정            |
+| `AGENTS.md`                               | 이 저장소를 고치는 LLM이 읽는 안내 (`CLAUDE.md` 는 이 파일을 불러온다)      | 직접 수정            |
 
 ## 사용 환경
 
@@ -50,7 +50,7 @@
 | `npm run docs:build`          | 문서 사이트 정적 빌드 → `docs/.vitepress/dist/`                     |
 | `npm run docs:preview`        | 빌드한 문서 사이트 미리 보기                                        |
 | `npm run format`              | Prettier 적용                                                       |
-| `npm run build:a2ui`          | 에이전트용 카탈로그 생성 → `a2ui/catalog/catalog.json`              |
+| `npm run build:a2ui`          | 에이전트용 카탈로그와 시스템 프롬프트 생성 → `a2ui/catalog/`        |
 | `npm run check:a2ui`          | A2UI 카탈로그 최신 여부와 렌더러 코어 검사                          |
 | `npm run eval:a2ui:generate`  | Claude API 로 A2UI 평가 시나리오 생성 (API 키 필요, 비용 발생)      |
 | `npm run eval:a2ui -- <폴더>` | 생성한 A2UI 메시지 채점 → `report.md`                               |

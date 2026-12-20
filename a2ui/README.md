@@ -4,12 +4,13 @@
 
 ## 진입점
 
-| 경로                                           | 내용                                                              |
-| ---------------------------------------------- | ----------------------------------------------------------------- |
-| `@mobigen/rnd-design-system/a2ui`              | Vue 렌더러(`A2uiSurface`, `useA2uiHost`)와 아래 core 전부         |
-| `@mobigen/rnd-design-system/a2ui/core`         | 프레임워크와 무관한 카탈로그, 호스트(`createA2uiHost`), 송신 검사 |
-| `@mobigen/rnd-design-system/a2ui/catalog.json` | 에이전트에 줄 카탈로그 문서(작성 규칙 `instructions` 포함)        |
-| `@mobigen/rnd-design-system/a2ui/fixtures`     | 확인용 메시지 시나리오 6종                                        |
+| 경로                                               | 내용                                                                 |
+| -------------------------------------------------- | -------------------------------------------------------------------- |
+| `@mobigen/rnd-design-system/a2ui`                  | Vue 렌더러(`A2uiSurface`, `useA2uiHost`)와 아래 core 전부            |
+| `@mobigen/rnd-design-system/a2ui/core`             | 프레임워크와 무관한 카탈로그, 호스트(`createA2uiHost`), 송신 검사    |
+| `@mobigen/rnd-design-system/a2ui/catalog.json`     | 에이전트에 줄 카탈로그 문서(작성 규칙 `instructions` 포함)           |
+| `@mobigen/rnd-design-system/a2ui/system-prompt.md` | 에이전트 시스템 프롬프트. 메시지 형식 요약과 카탈로그 문서를 합친 것 |
+| `@mobigen/rnd-design-system/a2ui/fixtures`         | 확인용 메시지 시나리오 6종                                           |
 
 ## 설치
 
@@ -64,8 +65,31 @@ agentConnection.onMessage((message) => host.apply(message))
 
 ## 에이전트 쪽
 
-- 에이전트 시스템 프롬프트나 도구 설명에 `a2ui/catalog.json`을 넣는다. `instructions`에 이 카탈로그의 작성 규칙이 있다.
+LLM 을 부르는 서버에서 할 일은 세 가지다.
+
+1. **시스템 프롬프트에 `a2ui/system-prompt.md`를 넣는다.** 메시지 형식 요약과 `catalog.json` 전체(작성 규칙 포함)가 들어 있다. `catalog.json`만 넣으면 바인딩, 함수 호출, 검사의 표현 방법이 빠진다. 카탈로그가 참조하는 공통 타입 문서는 에이전트가 볼 수 없기 때문이다. 저장소의 4단계 평가(`A2UI_POC_DESIGN.md` 20절)도 이 파일 그대로 진행했다.
+2. **LLM 답에서 메시지를 꺼내 프론트로 보낸다.** 프롬프트는 답을 ` ```jsonl ` 코드 블록 하나로 내라고 한다. 블록 안의 줄을 그대로 보내면 프론트의 `host.apply()`가 받는다.
+3. **프론트에서 온 action 을 처리한다.** 버튼을 누르면 `{ "version": "1.0", "action": { "name": "submit_application", "surfaceId", "sourceComponentId", "timestamp", "context": { ... } } }` 메시지가 온다. `context`에는 에이전트가 정한 입력값이 들어 있다. 실제 처리(저장, 조회)는 서버 코드가 하고, 화면을 바꿀 때는 결과를 LLM 에 다시 넘겨 `updateDataModel`, `updateComponents`를 받는다.
+
+````js
+// Node 서버 예시. 파일은 패키지에서 읽는다(Python 등 다른 언어도 같은 파일을 읽으면 된다)
+import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+
+const require = createRequire(import.meta.url)
+const SYSTEM_PROMPT = readFileSync(require.resolve('@mobigen/rnd-design-system/a2ui/system-prompt.md'), 'utf8')
+
+// LLM 답에서 jsonl 블록만 꺼낸다
+function extractJsonl(text) {
+  const match = text.match(/```(?:jsonl|json)?\s*\n([\s\S]*?)```/)
+  return (match ? match[1] : text).trim()
+}
+````
+
+- 시스템 프롬프트는 약 4만 자(1만 토큰 안팎)로 요청마다 같다. 쓰는 LLM API 가 프롬프트 캐시를 지원하면 켠다.
+- 기존 화면을 고치게 할 때는 지금 보이는 메시지(또는 surfaceId 와 데이터 모델)를 사용자 메시지에 함께 넣는다. 평가 시나리오 10번(`eval/a2ui/scenarios.mjs`)이 예시다.
 - 렌더러는 `host.capabilities()`로 지원 카탈로그 ID 를 알린다. 전달 위치(A2A metadata 등)는 전송 방식에 따라 다르다.
+- LLM 답을 프론트로 보내기 전에 서버에서 거르려면 `@a2ui/web_core/v1_0`의 `AgentToRendererMessageSchema`로 메시지마다 검사한다. 프론트에서는 `rejectUnknownComponents`로 카탈로그 밖 컴포넌트를 거절할 수 있다.
 
 ## 알려진 한계
 

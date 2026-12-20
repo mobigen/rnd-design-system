@@ -530,6 +530,12 @@ scripts/check-a2ui.mjs 브라우저 없는 검사 11건 (`npm run check:a2ui`, `
 - 규칙을 넣은 프롬프트로 02, 07만 다시 생성했다(`subagent-opus-5-5-r2`). 둘 다 스키마, 렌더, R1~R14 를 통과했다. 02는 과제 이름을 `rowKey`와 액션 값으로, 07은 작업 이름을 액션 값으로 썼다.
 - 나머지 8개 시나리오는 다시 돌리지 않았다. 새 규칙이 다른 시나리오에 영향을 주는지는 **확인 필요**.
 
+### 20.7 시스템 프롬프트 배포
+
+- 평가에 쓴 메시지 형식 요약을 `a2ui/catalog/protocol.md`로 옮기고, `build:a2ui`가 `catalog.json`과 합쳐 `a2ui/catalog/system-prompt.md`를 만든다. 패키지에서 `…/a2ui/system-prompt.md`로 내보낸다.
+- 생성한 파일은 평가에 쓴 시스템 프롬프트와 바이트 단위로 같다. 평가 도구(`eval/a2ui/prompt.mjs`)도 이 파일을 읽으므로 과제가 쓰는 프롬프트와 평가한 프롬프트가 어긋나지 않는다.
+- `check:a2ui`가 두 생성물이 원본과 같은지 검사한다.
+
 ## 참고 자료
 
 - A2UI v1.0 스펙: https://a2ui.org/specification/v1.0-a2ui/

@@ -37,7 +37,8 @@
       "default": "./a2ui/core/index.js"
     },
     "./a2ui/fixtures": "./a2ui/fixtures/index.js",
-    "./a2ui/catalog.json": "./a2ui/catalog/catalog.json"
+    "./a2ui/catalog.json": "./a2ui/catalog/catalog.json",
+    "./a2ui/system-prompt.md": "./a2ui/catalog/system-prompt.md"
   },
   "scripts": {
     "build:tokens": "node scripts/build-tokens.mjs",

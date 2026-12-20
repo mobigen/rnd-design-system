@@ -1,5 +1,7 @@
 /*
- * 에이전트에 줄 A2UI 카탈로그 문서 a2ui/catalog/catalog.json 을 만든다.
+ * 에이전트에 줄 A2UI 문서 두 개를 만든다.
+ *   a2ui/catalog/catalog.json       카탈로그 문서(작성 규칙 포함)
+ *   a2ui/catalog/system-prompt.md   에이전트 시스템 프롬프트 = 메시지 형식 요약 + catalog.json 전체
  *
  *   node scripts/build-a2ui-catalog.mjs          생성
  *   node scripts/build-a2ui-catalog.mjs --check  생성 결과가 저장된 파일과 같은지 검사 (파일 변경 없음)
@@ -7,6 +9,10 @@
  * 합치는 원본
  *   a2ui/core/catalog.js           컴포넌트 스키마(zod), 카탈로그 ID, 머리 정보
  *   a2ui/catalog/instructions.md   에이전트 LLM 이 지킬 작성 규칙 (catalog.json 의 instructions)
+ *   a2ui/catalog/protocol.md       메시지 형식과 값 표현 요약. {{catalogId}} 는 카탈로그 ID 로 바뀐다
+ *
+ * protocol.md 가 따로 있는 이유: catalog.json 의 $ref 가 가리키는 공통 타입 문서(common_types.json)는
+ * web_core 안에만 있어 에이전트가 볼 수 없다. 4단계 평가는 이 요약을 함께 넣어 진행했다.
  *
  * 생성한 문서는 web_core Catalog.fromJson 으로 다시 읽어 같은 문서가 나오는지 확인한다.
  */
@@ -19,6 +25,8 @@ const CHECK = process.argv.includes('--check')
 const root = fileURLToPath(new URL('..', import.meta.url))
 const OUT = `${root}a2ui/catalog/catalog.json`
 const INSTRUCTIONS = `${root}a2ui/catalog/instructions.md`
+const PROTOCOL = `${root}a2ui/catalog/protocol.md`
+const PROMPT_OUT = `${root}a2ui/catalog/system-prompt.md`
 
 const instructions = readFileSync(INSTRUCTIONS, 'utf8').trim()
 const doc = createRndCatalog({ instructions }).toJson()
@@ -31,15 +39,22 @@ if (JSON.stringify(roundTrip) !== JSON.stringify(doc)) {
 }
 
 const text = `${JSON.stringify(doc, null, 2)}\n`
+const prompt = readFileSync(PROTOCOL, 'utf8').replaceAll('{{catalogId}}', doc.catalogId) + text
 
 if (CHECK) {
-  const saved = existsSync(OUT) ? readFileSync(OUT, 'utf8') : ''
-  if (saved !== text) {
-    console.error('a2ui/catalog/catalog.json 이 원본과 다릅니다. npm run build:a2ui 를 실행하세요.')
-    process.exit(1)
+  for (const [file, expected] of [
+    [OUT, text],
+    [PROMPT_OUT, prompt]
+  ]) {
+    const saved = existsSync(file) ? readFileSync(file, 'utf8') : ''
+    if (saved !== expected) {
+      console.error(`${file.slice(root.length)} 이 원본과 다릅니다. npm run build:a2ui 를 실행하세요.`)
+      process.exit(1)
+    }
   }
   console.log(`A2UI 카탈로그: 최신 (컴포넌트 ${Object.keys(doc.components).length}종, 함수 ${Object.keys(doc.functions).length}종)`)
 } else {
   writeFileSync(OUT, text)
-  console.log(`a2ui/catalog/catalog.json 생성 (컴포넌트 ${Object.keys(doc.components).length}종)`)
+  writeFileSync(PROMPT_OUT, prompt)
+  console.log(`a2ui/catalog/catalog.json, system-prompt.md 생성 (컴포넌트 ${Object.keys(doc.components).length}종)`)
 }

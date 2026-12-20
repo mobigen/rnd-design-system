@@ -10,17 +10,12 @@
 // 사용: node scripts/eval-a2ui.mjs eval/a2ui/outputs/<run>
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, basename } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { NodeResolver, getValue } from '@a2ui/web_core'
 import { AgentToRendererMessageSchema } from '@a2ui/web_core/v1_0'
 import { createA2uiHost } from '../a2ui/core/host.js'
 import { RND_COMPONENT_APIS } from '../a2ui/core/catalog.js'
 import { scenarios } from '../eval/a2ui/scenarios.mjs'
-
-const dir = process.argv[2]
-if (!dir || !existsSync(dir)) {
-  console.error('사용: node scripts/eval-a2ui.mjs eval/a2ui/outputs/<run>')
-  process.exit(1)
-}
 
 const CATALOG_TYPES = new Set(RND_COMPONENT_APIS.map((a) => a.name))
 const INPUT_TYPES = new Set(['TextField', 'CheckBox', 'Switch', 'ChoicePicker'])
@@ -59,7 +54,7 @@ function childIds(c) {
 }
 
 // 메시지 목록을 surface 별 최종 상태(컴포넌트 Map, 데이터 모델)로 접는다
-function fold(messages) {
+export function fold(messages) {
   const surfaces = new Map()
   for (const m of messages) {
     if (m.createSurface) {
@@ -88,7 +83,7 @@ function fold(messages) {
 }
 
 // instructions.md 규칙 중 기계로 셀 수 있는 것. 위반마다 문자열 하나.
-function ruleViolations(surface, outputMessages, isUpdate) {
+export function ruleViolations(surface, outputMessages, isUpdate) {
   const v = []
   const comps = surface.components
   const byType = (t) => [...comps.values()].filter((c) => c.component === t)
@@ -162,6 +157,22 @@ function ruleViolations(surface, outputMessages, isUpdate) {
     const ids = outputMessages.filter((m) => m.createSurface).map((m) => m.createSurface.surfaceId)
     if (new Set(ids).size !== ids.length) v.push('R13 같은 surfaceId 로 createSurface 를 두 번 보냈다')
   }
+
+  // R15 입력 칸은 값만 바꾸고 아무것도 보내지 않으므로, 입력이 있으면 액션이 있는 버튼이 있어야 끝낼 수 있다
+  const actionButtons = byType('Button').filter((b) => b.action)
+  if (boundPaths.length && !actionButtons.length) v.push('R15 입력 칸이 있는데 액션이 있는 버튼이 없다')
+
+  // R16 입력 값이 어느 버튼 context 에도 실리지 않으면 에이전트가 받지 못한다. 상위 경로를 실은 경우도 인정한다.
+  // 버튼이 @checks 로 참이어야 누를 수 있게 한 CheckBox(동의 등)는 누른 순간 값이 정해져 있으므로 뺀다
+  const sentPaths = []
+  for (const b of actionButtons) walk(b.action, (x) => isPath(x) && sentPaths.push(x['@path']))
+  const gated = new Set()
+  for (const b of actionButtons) for (const c of b['@checks'] ?? []) if (isPath(c.condition)) gated.add(c.condition['@path'])
+  if (actionButtons.length) {
+    for (const [id, p] of boundPaths.filter(([, p]) => !gated.has(p)))
+      if (!sentPaths.some((q) => p === q || p.startsWith(q.endsWith('/') ? q : `${q}/`)))
+        v.push(`R16 입력 ${id} 의 값(${p})이 어느 버튼 context 에도 없다`)
+  }
   return v
 }
 
@@ -217,7 +228,7 @@ function expectationMisses(scenario, surface, outputMessages) {
 }
 
 // 호스트에 넣고 트리를 끝까지 해석한다. 송신된 오류와 Placeholder(가리키는 컴포넌트가 없는 자식)를 센다.
-async function render(messages) {
+export async function render(messages) {
   const sent = []
   const host = createA2uiHost({ send: (m) => sent.push(m), rejectUnknownComponents: true })
   const unknown = []
@@ -253,100 +264,110 @@ async function render(messages) {
   return { errors, unknown, missing, processError }
 }
 
-const rows = []
-for (const scenario of scenarios) {
-  const file = join(dir, `${scenario.id}.jsonl`)
-  const row = { id: scenario.id, parsed: false, schemaValid: false, rendered: false, rules: [], expect: [], notes: [] }
-  rows.push(row)
-  if (!existsSync(file)) {
-    row.notes.push('출력 파일 없음')
-    continue
+async function main(dir) {
+  if (!dir || !existsSync(dir)) {
+    console.error('사용: node scripts/eval-a2ui.mjs eval/a2ui/outputs/<run>')
+    process.exit(1)
   }
-  const lines = readFileSync(file, 'utf8')
-    .split('\n')
-    .map((l) => l.trim())
-    .filter(Boolean)
-  let messages
-  try {
-    messages = lines.map((l) => JSON.parse(l))
-    row.parsed = true
-  } catch (e) {
-    row.notes.push(`JSON 파싱 실패: ${e.message}`)
-    continue
-  }
-  row.messageCount = messages.length
-  const schemaIssues = messages.flatMap((m, i) => {
-    const r = AgentToRendererMessageSchema.safeParse(m)
-    return r.success ? [] : r.error.issues.slice(0, 3).map((x) => `${i + 1}번째 메시지 ${x.path.join('/')}: ${x.message}`)
-  })
-  row.schemaValid = schemaIssues.length === 0
-  row.notes.push(...schemaIssues)
+  const rows = []
+  for (const scenario of scenarios) {
+    const file = join(dir, `${scenario.id}.jsonl`)
+    const row = { id: scenario.id, parsed: false, schemaValid: false, rendered: false, rules: [], expect: [], notes: [] }
+    rows.push(row)
+    if (!existsSync(file)) {
+      row.notes.push('출력 파일 없음')
+      continue
+    }
+    const lines = readFileSync(file, 'utf8')
+      .split('\n')
+      .map((l) => l.trim())
+      .filter(Boolean)
+    let messages
+    try {
+      messages = lines.map((l) => JSON.parse(l))
+      row.parsed = true
+    } catch (e) {
+      row.notes.push(`JSON 파싱 실패: ${e.message}`)
+      continue
+    }
+    row.messageCount = messages.length
+    const schemaIssues = messages.flatMap((m, i) => {
+      const r = AgentToRendererMessageSchema.safeParse(m)
+      return r.success ? [] : r.error.issues.slice(0, 3).map((x) => `${i + 1}번째 메시지 ${x.path.join('/')}: ${x.message}`)
+    })
+    row.schemaValid = schemaIssues.length === 0
+    row.notes.push(...schemaIssues)
 
-  const all = [...(scenario.context ?? []), ...messages]
-  const r = await render(all)
-  row.rendered = !r.processError && r.errors.length === 0 && r.unknown.length === 0 && r.missing.length === 0
-  if (r.processError) row.notes.push(`처리 예외: ${r.processError}`)
-  row.notes.push(
-    ...r.errors.map((x) => `송신 오류 ${x}`),
-    ...r.unknown.map((x) => `카탈로그 밖 타입 ${x}`),
-    ...r.missing.map((x) => `없는 자식 ${x}`)
-  )
+    const all = [...(scenario.context ?? []), ...messages]
+    const r = await render(all)
+    row.rendered = !r.processError && r.errors.length === 0 && r.unknown.length === 0 && r.missing.length === 0
+    if (r.processError) row.notes.push(`처리 예외: ${r.processError}`)
+    row.notes.push(
+      ...r.errors.map((x) => `송신 오류 ${x}`),
+      ...r.unknown.map((x) => `카탈로그 밖 타입 ${x}`),
+      ...r.missing.map((x) => `없는 자식 ${x}`)
+    )
 
-  const surfaces = fold(all)
-  const target = scenario.expect?.updateOnly ?? [...surfaces.keys()].at(-1)
-  const surface = surfaces.get(target)
-  if (!surface) {
-    row.notes.push('surface 를 만들지 않았다')
-    continue
+    const surfaces = fold(all)
+    const target = scenario.expect?.updateOnly ?? [...surfaces.keys()].at(-1)
+    const surface = surfaces.get(target)
+    if (!surface) {
+      row.notes.push('surface 를 만들지 않았다')
+      continue
+    }
+    row.componentCount = surface.components.size
+    row.rules = [...ruleViolations(surface, messages, Boolean(scenario.context)), ...inventedIds(scenario, messages)]
+    row.expect = expectationMisses(scenario, surface, messages)
   }
-  row.componentCount = surface.components.size
-  row.rules = [...ruleViolations(surface, messages, Boolean(scenario.context)), ...inventedIds(scenario, messages)]
-  row.expect = expectationMisses(scenario, surface, messages)
+
+  const n = rows.length
+  const count = (f) => rows.filter(f).length
+  const summary = {
+    run: basename(dir),
+    scenarios: n,
+    parsed: count((r) => r.parsed),
+    schemaValid: count((r) => r.schemaValid),
+    rendered: count((r) => r.rendered),
+    ruleViolations: rows.reduce((s, r) => s + r.rules.length, 0),
+    scenariosWithoutViolations: count((r) => r.schemaValid && r.rendered && !r.rules.length),
+    expectationMisses: rows.reduce((s, r) => s + r.expect.length, 0)
+  }
+
+  const md = [
+    `# A2UI LLM 평가 결과: ${summary.run}`,
+    '',
+    '`node scripts/eval-a2ui.mjs` 가 만든 파일이다. 사람 평가 칸은 직접 채운다.',
+    '',
+    '| 항목 | 값 |',
+    '| --- | --- |',
+    `| JSON 형식 통과 | ${summary.parsed}/${n} |`,
+    `| v1.0 스키마 통과 | ${summary.schemaValid}/${n} |`,
+    `| 처리, 렌더 오류 없음 | ${summary.rendered}/${n} |`,
+    `| 규칙 위반 합계 | ${summary.ruleViolations}건 |`,
+    `| 스키마, 렌더, 규칙 모두 통과 | ${summary.scenariosWithoutViolations}/${n} |`,
+    `| 시나리오 기대 조건 미달 | ${summary.expectationMisses}건 |`,
+    '',
+    '| 시나리오 | 메시지 | 컴포넌트 | 스키마 | 렌더 | 규칙 위반 | 기대 미달 | 사람 평가 |',
+    '| --- | --- | --- | --- | --- | --- | --- | --- |',
+    ...rows.map(
+      (r) =>
+        `| ${r.id} | ${r.messageCount ?? '-'} | ${r.componentCount ?? '-'} | ${r.schemaValid ? '통과' : '실패'} | ${r.rendered ? '통과' : '실패'} | ${r.rules.length} | ${r.expect.length} |  |`
+    ),
+    '',
+    '## 상세',
+    '',
+    ...rows.flatMap((r) => {
+      const items = [...r.notes, ...r.rules, ...r.expect]
+      return [`### ${r.id}`, '', ...(items.length ? items.map((x) => `- ${x}`) : ['- 지적 없음']), '']
+    })
+  ].join('\n')
+
+  writeFileSync(join(dir, 'report.md'), md)
+  writeFileSync(join(dir, 'report.json'), JSON.stringify({ summary, rows }, null, 2) + '\n')
+  console.log(JSON.stringify(summary, null, 2))
+  for (const r of rows)
+    console.log(`${r.id}: schema=${r.schemaValid} render=${r.rendered} rules=${r.rules.length} expect=${r.expect.length}`)
 }
 
-const n = rows.length
-const count = (f) => rows.filter(f).length
-const summary = {
-  run: basename(dir),
-  scenarios: n,
-  parsed: count((r) => r.parsed),
-  schemaValid: count((r) => r.schemaValid),
-  rendered: count((r) => r.rendered),
-  ruleViolations: rows.reduce((s, r) => s + r.rules.length, 0),
-  scenariosWithoutViolations: count((r) => r.schemaValid && r.rendered && !r.rules.length),
-  expectationMisses: rows.reduce((s, r) => s + r.expect.length, 0)
-}
-
-const md = [
-  `# A2UI LLM 평가 결과: ${summary.run}`,
-  '',
-  '`node scripts/eval-a2ui.mjs` 가 만든 파일이다. 사람 평가 칸은 직접 채운다.',
-  '',
-  '| 항목 | 값 |',
-  '| --- | --- |',
-  `| JSON 형식 통과 | ${summary.parsed}/${n} |`,
-  `| v1.0 스키마 통과 | ${summary.schemaValid}/${n} |`,
-  `| 처리, 렌더 오류 없음 | ${summary.rendered}/${n} |`,
-  `| 규칙 위반 합계 | ${summary.ruleViolations}건 |`,
-  `| 스키마, 렌더, 규칙 모두 통과 | ${summary.scenariosWithoutViolations}/${n} |`,
-  `| 시나리오 기대 조건 미달 | ${summary.expectationMisses}건 |`,
-  '',
-  '| 시나리오 | 메시지 | 컴포넌트 | 스키마 | 렌더 | 규칙 위반 | 기대 미달 | 사람 평가 |',
-  '| --- | --- | --- | --- | --- | --- | --- | --- |',
-  ...rows.map(
-    (r) =>
-      `| ${r.id} | ${r.messageCount ?? '-'} | ${r.componentCount ?? '-'} | ${r.schemaValid ? '통과' : '실패'} | ${r.rendered ? '통과' : '실패'} | ${r.rules.length} | ${r.expect.length} |  |`
-  ),
-  '',
-  '## 상세',
-  '',
-  ...rows.flatMap((r) => {
-    const items = [...r.notes, ...r.rules, ...r.expect]
-    return [`### ${r.id}`, '', ...(items.length ? items.map((x) => `- ${x}`) : ['- 지적 없음']), '']
-  })
-].join('\n')
-
-writeFileSync(join(dir, 'report.md'), md)
-writeFileSync(join(dir, 'report.json'), JSON.stringify({ summary, rows }, null, 2) + '\n')
-console.log(JSON.stringify(summary, null, 2))
-for (const r of rows) console.log(`${r.id}: schema=${r.schemaValid} render=${r.rendered} rules=${r.rules.length} expect=${r.expect.length}`)
+// check-a2ui 가 규칙 함수만 가져다 쓸 수 있게, 직접 실행할 때만 채점한다
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main(process.argv[2])

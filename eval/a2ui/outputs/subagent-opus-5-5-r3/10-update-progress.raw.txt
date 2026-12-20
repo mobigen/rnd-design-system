@@ -1,0 +1,4 @@
+```jsonl
+{"version":"1.0","updateDataModel":{"surfaceId":"projects","path":"/projects/1/progress","value":"60%"}}
+{"version":"1.0","updateComponents":{"surfaceId":"projects","components":[{"id":"root","component":"Column","children":["progressAlert","title","table","notify","open"]},{"id":"progressAlert","component":"Alert","variant":"info","title":"진행률이 갱신되었습니다","description":{"@call":"formatString","args":{"value":"${/projects/1/code} ${/projects/1/name} 진행률이 ${/projects/1/progress}로 바뀌었습니다."}}}]}}
+```

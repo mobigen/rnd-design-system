@@ -89,11 +89,12 @@ LLM 시스템 프롬프트에 패키지 안의 `system-prompt.md` 를 그대로 
 | Node | `require.resolve('@mobigen/rnd-design-system/a2ui/system-prompt.md')` |
 | Python 등 | `node_modules/@mobigen/rnd-design-system/a2ui/catalog/system-prompt.md`. 서버에 `node_modules` 가 없으면 배포할 때 복사합니다 |
 
-서버에서 할 일은 세 가지입니다.
+서버에서 할 일은 네 가지입니다.
 
-1. 시스템 프롬프트에 `system-prompt.md` 를 넣습니다. 약 4만 자로 요청마다 같으므로 프롬프트 캐시를 켜는 것이 좋습니다.
+1. 시스템 프롬프트에 `system-prompt.md` 를 넣습니다. 작성 예시를 포함해 약 5만 자이고 요청마다 같으므로 프롬프트 캐시를 켜는 것이 좋습니다.
 2. LLM 답의 ` ```jsonl ` 코드 블록에서 메시지를 꺼내 프론트로 보냅니다.
 3. 프론트에서 온 action 메시지를 처리합니다. `action.name` 으로 할 일을 고르고, 입력값은 `action.context` 에 있습니다.
+4. LLM 답을 보내기 전에 검사하고, 틀리면 사유를 돌려주어 한 번 다시 쓰게 합니다. 프론트와 같은 검사 코드(`a2ui/core`)를 Node 서버에서 그대로 쓸 수 있습니다.
 
 Node 와 Python 예시 코드는 패키지 안의 `a2ui/README.md` 에 있습니다.
 

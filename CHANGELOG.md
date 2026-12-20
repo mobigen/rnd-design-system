@@ -35,6 +35,10 @@
 
 - A2UI 렌더러: `updateDataModel`이 배열, 객체 안쪽 경로를 고쳐도 상위 경로에 묶인 컴포넌트(`DataTable` rows 등)가 다시 그려진다. web_core 0.18.0 이 값을 제자리에서 바꿔 변경을 놓치던 문제를 호스트에서 피한다.
 - A2UI 렌더러: `Column` 안 `Badge`가 화면 폭으로 늘어나지 않는다.
+- A2UI 에이전트 프롬프트: 작성 예시 2개(입력 폼, 결과 표와 후속 처리)를 `system-prompt.md` 끝에 넣었다. 원본은 `a2ui/catalog/examples.js`이고 `check:a2ui`가 평가 채점기와 같은 규칙으로 검사한다.
+- A2UI 작성 규칙: 입력 칸과 버튼의 역할 구분, 버튼 `context`에 처리에 필요한 값을 모두 싣는 규칙, 바뀔 수 있는 숫자는 `formatString` 등으로 화면에서 만드는 규칙을 더했다. `Switch` 설명은 "바로 적용"에서 "값은 저장 버튼으로 전한다"로 고쳤다. `Alert.variant`, `Badge.tone`, `Button.action`, `DataTable.columns`에 설명을 붙였다.
+- A2UI 평가 채점기: R15(입력이 있는데 액션 버튼 없음), R16(입력 값이 어느 버튼 context 에도 없음)을 더했다.
+- `a2ui/README.md`: 서버에서 LLM 답을 검사하고 틀리면 한 번 다시 쓰게 하는 예시.
 - A2UI 렌더러: `Button` 라벨(자식 `Text`)이 버튼의 글자색과 크기를 따른다. primary 버튼에서 라벨이 배경에 묻혀 보이지 않던 문제다.
 - `ADataTable`: 밀도별 행 높이를 최소 높이로 바꾼다. 한 줄 행은 높이가 그대로이고, 두 줄 셀은 행이 늘어난다.
 - `ALineTabs`: 탭이 폭을 넘치면 잘리지 않고 가로로 스크롤한다. 선택된 탭은 보이는 위치로 옮긴다.

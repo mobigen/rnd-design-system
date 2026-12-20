@@ -18,7 +18,7 @@
 | 글 한 줄, 한 문단 | `Text` (`body`). 보조 설명은 `caption` |
 | 짧은 글 입력 | `TextField`. 여러 줄은 `variant: longText` |
 | 동의, 확인 체크 | `CheckBox` |
-| 켜면 바로 적용되는 설정 | `Switch` |
+| 켜고 끄는 설정 | `Switch`. 값은 저장 버튼의 `context`로 전한다 |
 | 선택지 중 하나 (5개 이하) | `ChoicePicker` (렌더러가 라디오로 그린다) |
 | 선택지 중 하나 (6개 이상), 여러 개 | `ChoicePicker` (`variant: multipleSelection`이면 여러 개) |
 | 여러 행의 같은 항목 비교 | `DataTable` |
@@ -47,9 +47,17 @@
 
 ## 액션
 
+- 입력 칸(`TextField`, `CheckBox`, `ChoicePicker`, `Switch`)은 데이터 모델 값만 바꾸고 에이전트에 아무것도 보내지 않는다. 에이전트에 알리는 것은 `Button`뿐이다.
+- 함께 정하는 입력 묶음마다 버튼을 하나 둔다. 입력 칸만 있고 버튼이 없는 화면은 사용자가 끝낼 수 없다.
 - `action.event.name`은 `submit_application`처럼 동사로 시작하는 snake_case로 쓴다.
-- 에이전트가 처리에 필요한 값만 `context`에 경로로 싣는다. 데이터 모델 전체를 싣지 않는다.
+- 버튼을 눌렀을 때 처리에 필요한 값을 **모두** `context`에 경로로 싣는다. `context`에 적지 않은 값은 에이전트에 가지 않는다. 이 화면에서 사용자가 바꾸지 않은 값이라도 처리에 필요하면 싣는다(예: 다시 점검할 서버 이름, 고친 대상의 이름). 처리와 관계없는 값이나 데이터 모델 전체는 싣지 않는다.
 - 처리에 시간이 걸리면 버튼 `loading`을 데이터 모델 경로로 주고, 요청을 받은 뒤 `updateDataModel`로 켰다가 끝나면 끈다.
+
+## 숫자와 계산
+
+- 사용자가 바꾸거나 에이전트가 나중에 고칠 수 있는 숫자는 글에 직접 쓰지 않는다. 데이터 모델에 숫자로 두고 `formatString`, `formatNumber`, `pluralize`로 화면에서 글을 만든다. 값이 바뀌면 글도 함께 바뀐다.
+  - 예: `"text": {"@call": "formatString", "args": {"value": "오류 ${/summary/failed}대"}}`
+- 표의 셀 값처럼 그대로 보여 주는 글은 데이터 모델에 글로 둔다(예: `"92%"`).
 
 ## 하지 않는 것
 

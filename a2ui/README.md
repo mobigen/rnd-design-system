@@ -65,11 +65,12 @@ agentConnection.onMessage((message) => host.apply(message))
 
 ## 에이전트 쪽
 
-LLM 을 부르는 서버에서 할 일은 세 가지다.
+LLM 을 부르는 서버에서 할 일은 네 가지다.
 
 1. **시스템 프롬프트에 `a2ui/system-prompt.md`를 넣는다.** 메시지 형식 요약과 `catalog.json` 전체(작성 규칙 포함)가 들어 있다. `catalog.json`만 넣으면 바인딩, 함수 호출, 검사의 표현 방법이 빠진다. 카탈로그가 참조하는 공통 타입 문서는 에이전트가 볼 수 없기 때문이다. 저장소의 4단계 평가(`A2UI_POC_DESIGN.md` 20절)도 이 파일 그대로 진행했다.
 2. **LLM 답에서 메시지를 꺼내 프론트로 보낸다.** 프롬프트는 답을 ` ```jsonl ` 코드 블록 하나로 내라고 한다. 블록 안의 줄을 그대로 보내면 프론트의 `host.apply()`가 받는다.
 3. **프론트에서 온 action 을 처리한다.** 버튼을 누르면 `{ "version": "1.0", "action": { "name": "submit_application", "surfaceId", "sourceComponentId", "timestamp", "context": { ... } } }` 메시지가 온다. `context`에는 에이전트가 정한 입력값이 들어 있다. 실제 처리(저장, 조회)는 서버 코드가 하고, 화면을 바꿀 때는 결과를 LLM 에 다시 넘겨 `updateDataModel`, `updateComponents`를 받는다.
+4. **보내기 전에 검사하고, 틀리면 한 번 다시 쓰게 한다.** 아래 "거절되면 다시 쓰게 하기"에 예시가 있다.
 
 ````js
 // Node 서버 예시. 파일은 패키지에서 읽는다(Python 등 다른 언어도 같은 파일을 읽으면 된다)
@@ -141,10 +142,77 @@ def handle_renderer_message(message: dict) -> None:
 - Python 예시는 3.9 이상에서 동작한다. 외부 패키지가 필요 없다.
 - `extract_messages`는 버전과 메시지 종류만 본다. 속성까지 보는 v1.0 스키마 검사는 Node(`@a2ui/web_core/v1_0`)에만 있다. Python 에서 같은 검사를 하려면 A2UI 저장소의 JSON Schema 를 쓰는 방법을 따로 확인해야 한다(**확인 필요**).
 
-- 시스템 프롬프트는 약 4만 자(1만 토큰 안팎)로 요청마다 같다. 쓰는 LLM API 가 프롬프트 캐시를 지원하면 켠다.
+- 시스템 프롬프트는 약 5만 자(작성 예시 포함)로 요청마다 같다. 쓰는 LLM API 가 프롬프트 캐시를 지원하면 켠다.
 - 기존 화면을 고치게 할 때는 지금 보이는 메시지(또는 surfaceId 와 데이터 모델)를 사용자 메시지에 함께 넣는다. 평가 시나리오 10번(`eval/a2ui/scenarios.mjs`)이 예시다.
 - 렌더러는 `host.capabilities()`로 지원 카탈로그 ID 를 알린다. 전달 위치(A2A metadata 등)는 전송 방식에 따라 다르다.
-- LLM 답을 프론트로 보내기 전에 서버에서 거르려면 `@a2ui/web_core/v1_0`의 `AgentToRendererMessageSchema`로 메시지마다 검사한다. 프론트에서는 `rejectUnknownComponents`로 카탈로그 밖 컴포넌트를 거절할 수 있다.
+
+### 거절되면 다시 쓰게 하기
+
+LLM 이 카탈로그 밖 컴포넌트를 쓰거나 형식을 틀리면 프론트는 그 부분을 오류로 표시하는 데서 끝난다. 서버에서 먼저 검사하고, 틀리면 사유와 원래 답을 LLM 에 돌려주어 한 번 다시 쓰게 한다. 검사는 프론트와 같은 코어(`a2ui/core`)를 Node 에서 돌려서 한다.
+
+````js
+import { AgentToRendererMessageSchema } from '@a2ui/web_core/v1_0'
+import { createA2uiHost } from '@mobigen/rnd-design-system/a2ui/core'
+
+// 대화마다 하나씩 둔다. 프론트와 같은 메시지를 받아, 카탈로그 밖 컴포넌트나 잘못된 값을 서버에서 먼저 찾는다
+export function createChecker() {
+  let problems = []
+  const probe = createA2uiHost({
+    send: (m) => m.error && problems.push(`${m.error.code}: ${m.error.message}`),
+    rejectUnknownComponents: true
+  })
+  return async function check(jsonl) {
+    problems = []
+    const messages = []
+    jsonl.split('\n').forEach((line, i) => {
+      if (!line.trim()) return
+      try {
+        const message = JSON.parse(line)
+        const result = AgentToRendererMessageSchema.safeParse(message)
+        if (result.success) messages.push(message)
+        else problems.push(`${i + 1}번째 줄: ${result.error.issues.map((x) => `${x.path.join('.')} ${x.message}`).join(', ')}`)
+      } catch (error) {
+        problems.push(`${i + 1}번째 줄: JSON 이 아닙니다 (${error.message})`)
+      }
+    })
+    if (!problems.length) {
+      try {
+        probe.apply(messages)
+      } catch (error) {
+        problems.push(error.message)
+      }
+      // 호스트는 오류 메시지를 다음 틱에 보낸다
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    }
+    return { messages, problems }
+  }
+}
+
+// 틀리면 사유와 원래 답을 LLM 에 돌려주고 한 번만 다시 쓰게 한다. callLlm 은 과제의 LLM 호출 함수다
+export async function generateUi(callLlm, history, check) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const text = await callLlm(history)
+    const { messages, problems } = await check(extractJsonl(text))
+    if (!problems.length) return messages
+    history = [
+      ...history,
+      { role: 'assistant', content: text },
+      { role: 'user', content: `아래 문제로 화면을 그릴 수 없습니다.\n${problems.join('\n')}\n\n고친 jsonl 블록 하나만 다시 보내 주세요.` }
+    ]
+  }
+  throw new Error('A2UI 메시지를 만들지 못했습니다.')
+}
+
+function extractJsonl(text) {
+  const match = text.match(/```(?:jsonl|json)?\s*\n([\s\S]*?)```/)
+  return (match ? match[1] : text).trim()
+}
+````
+
+- 검사용 호스트(`createChecker`)는 대화마다 하나 둔다. 앞서 보낸 화면이 있어야 `updateDataModel`, `updateComponents`를 검사할 수 있다.
+- 다시 쓰기는 한 번만 한다. 두 번째도 틀리면 오류를 사용자에게 알리고 멈춘다. 같은 실수를 되풀이하는 경우가 많아 횟수를 늘려도 나아지지 않는 편이다.
+- 여러 줄 중 일부만 처리된 뒤 오류가 나면 검사용 호스트와 프론트의 상태가 달라질 수 있다. 이때는 검사용 호스트를 새로 만들고 지금 화면의 메시지를 다시 넣는다(**확인 필요**: 자주 생기는지 측정하지 않았다).
+- Python 서버는 이 검사를 그대로 쓸 수 없다. `extract_messages`의 `ValueError`를 같은 방식으로 LLM 에 돌려주고, 카탈로그 검사는 프론트에 맡긴다.
 
 ## 알려진 한계
 

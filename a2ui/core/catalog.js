@@ -36,7 +36,10 @@ const AlertApi = {
   name: 'Alert',
   schema: z
     .object({
-      variant: z.enum(['info', 'success', 'warning', 'danger']).optional(),
+      variant: z
+        .enum(['info', 'success', 'warning', 'danger'])
+        .optional()
+        .describe('info 는 안내(기본), success 는 처리 완료, warning 은 주의, danger 는 실패나 오류.'),
       title: CommonSchemas.DynamicString,
       description: CommonSchemas.DynamicString.optional()
     })
@@ -48,7 +51,10 @@ const BadgeApi = {
   schema: z
     .object({
       text: CommonSchemas.DynamicString,
-      tone: z.enum(['default', 'success', 'danger', 'warning', 'info', 'neutral', 'primary']).optional()
+      tone: z
+        .enum(['default', 'success', 'danger', 'warning', 'info', 'neutral', 'primary'])
+        .optional()
+        .describe('상태는 success, danger, warning, info 로, 분류는 neutral, primary 로 나타낸다. 기본은 default.')
     })
     .describe('짧은 상태나 분류 표시.')
 }
@@ -67,7 +73,11 @@ const CardApi = {
 const ButtonApi = {
   name: 'Button',
   schema: BasicButtonApi.schema.extend({
-    loading: CommonSchemas.DynamicBoolean.optional().describe('참이면 누를 수 없고 회전 아이콘을 보인다. 보통 {"@path": "/..."} 로 준다.')
+    loading: CommonSchemas.DynamicBoolean.optional().describe('참이면 누를 수 없고 회전 아이콘을 보인다. 보통 {"@path": "/..."} 로 준다.'),
+    // 기본 카탈로그의 action 에는 설명이 없다. 무엇을 실어야 하는지가 가장 자주 틀리는 부분이라 설명을 붙인다
+    action: BasicButtonApi.schema.shape.action.describe(
+      '누르면 에이전트로 가는 이벤트. context 에 처리에 필요한 값을 모두 경로로 싣는다. 적지 않은 값은 가지 않는다.'
+    )
   })
 }
 
@@ -78,7 +88,7 @@ const SwitchApi = {
       label: CommonSchemas.DynamicString,
       value: CommonSchemas.DynamicBoolean
     })
-    .describe('켜고 끄면 바로 적용되는 설정. 제출 전에 확인을 받는 동의는 CheckBox 를 쓴다.')
+    .describe('켜고 끄는 설정. 값은 저장 버튼의 context 로 에이전트에 전한다. 제출 전에 확인을 받는 동의는 CheckBox 를 쓴다.')
 }
 
 // 읽기 전용 표. 셀 안에 다른 컴포넌트를 넣지 않는다(디자인 시스템 셀 슬롯은 ID 참조 모델로 옮기기 어렵다).
@@ -90,11 +100,12 @@ const DataTableApi = {
         .array(
           z.object({
             key: z.string().describe('행 객체에서 값을 읽을 키'),
-            label: z.string(),
+            label: z.string().describe('열 머리글'),
             align: z.enum(['left', 'right', 'center']).optional().describe('숫자 열은 right')
           })
         )
-        .min(1),
+        .min(1)
+        .describe('표시할 열. 순서대로 왼쪽부터 그린다.'),
       rows: CommonSchemas.DynamicValue.describe('행 객체 배열. 보통 {"@path": "/..."} 로 데이터 모델의 배열을 가리킨다.'),
       rowKey: z.string().optional().describe('행을 구분하는 키. 기본값 id'),
       selection: CommonSchemas.DynamicValue.optional().describe(

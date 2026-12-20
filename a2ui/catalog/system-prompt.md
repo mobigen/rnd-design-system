@@ -22,7 +22,7 @@
   "title": "rnd 디자인 시스템 카탈로그",
   "description": "@mobigen/rnd-design-system 컴포넌트로 그리는 A2UI v1.0 카탈로그",
   "catalogId": "https://rnd.example/a2ui/rnd/v1/catalog.json",
-  "instructions": "# rnd 카탈로그 작성 규칙\n\n이 카탈로그의 화면은 연구센터 디자인 시스템 컴포넌트로 그려진다. 색, 간격, 글자 크기는 렌더러가 정하므로 메시지에 넣지 않는다.\n\n## 화면 구성\n\n- 루트는 `Column` 하나로 두고, 그 아래에 제목 `Text`(`variant: title`)를 먼저 둔다.\n- 관련 항목은 `Card`로 묶는다. 카드 제목은 카드 안 첫 `Text`가 아니라 `Card`의 `title`로 준다.\n- `Card` 안에는 `Column`을 두고, 묶음 제목이 필요하면 `Text`(`variant: heading`)를 쓴다.\n- 버튼 묶음은 `Row`(`justify: end`)에 둔다. 주요 버튼은 하나만 `variant: primary`로 하고 맨 오른쪽에 둔다.\n- 간격은 렌더러가 고정값으로 그린다. 간격을 만들려고 빈 `Text`나 `Divider`를 넣지 않는다. `Divider`는 성격이 다른 영역을 나눌 때만 쓴다.\n- `weight`는 `Row` 안에서 너비를 나눌 때만 쓴다.\n\n## 컴포넌트 고르기\n\n| 상황 | 쓰는 것 |\n| --- | --- |\n| 글 한 줄, 한 문단 | `Text` (`body`). 보조 설명은 `caption` |\n| 짧은 글 입력 | `TextField`. 여러 줄은 `variant: longText` |\n| 동의, 확인 체크 | `CheckBox` |\n| 켜면 바로 적용되는 설정 | `Switch` |\n| 선택지 중 하나 (5개 이하) | `ChoicePicker` (렌더러가 라디오로 그린다) |\n| 선택지 중 하나 (6개 이상), 여러 개 | `ChoicePicker` (`variant: multipleSelection`이면 여러 개) |\n| 여러 행의 같은 항목 비교 | `DataTable` |\n| 처리 결과, 주의 안내 | `Alert`. 화면 위쪽에 둔다 |\n| 짧은 상태 표시 | `Badge` |\n| 같은 수준의 내용 전환 | `Tabs` |\n\n`ChoicePicker`의 `displayStyle`, `filterable`은 렌더러가 쓰지 않는다. 넣어도 오류는 아니지만 모양이 바뀌지 않는다.\n\n이 목록에 없는 컴포넌트 이름을 쓰지 않는다. 렌더러는 그 부분을 \"표시할 수 없는 항목\"으로 그리고 `UNKNOWN_COMPONENT_TYPE` 오류를 보낸다.\n\n## 데이터 모델과 바인딩\n\n- 사용자가 입력하는 값은 모두 `{\"@path\": \"/...\"}`로 데이터 모델에 묶는다. 입력 칸에 리터럴 값을 주면 사용자가 바꿀 수 없다.\n- `createSurface`의 `dataModel`에 모든 입력 경로의 초기값을 넣는다.\n- **비어 있음은 `null`이 아니라 `''`(글), `[]`(선택 목록), `false`(체크)로 둔다.** `required` 검사는 `null`이나 없는 경로에 오류(`EXPRESSION_ERROR`)를 낸다.\n- `ChoicePicker` 값은 하나만 고르는 경우에도 배열이다.\n- `DataTable`은 `rows`를 데이터 모델 배열 경로로 주고, 행을 고르게 하려면 `selection`을 경로로 준다. 고르지 않은 상태는 `''`다. `rowKey`는 행마다 값이 다른 키로 정한다.\n\n## 검사 (`@checks`)\n\n- 필수 입력에는 `required`를 건다. 오류 문구는 \"이름을 입력해 주세요.\"처럼 무엇을 해야 하는지 쓴다.\n- 선택 입력의 형식 검사는 빈 값을 통과시킨다. 예: `or(not(required(값)), email(값))`. `email`만 걸면 빈 칸도 실패한다.\n- 제출 `Button`에는 필수 조건을 모두 `@checks`로 건다. 조건을 채우기 전에는 버튼이 비활성이다.\n- 렌더러는 사용자가 입력 칸을 만진 뒤에만 오류 문구를 보인다.\n\n## 액션\n\n- `action.event.name`은 `submit_application`처럼 동사로 시작하는 snake_case로 쓴다.\n- 에이전트가 처리에 필요한 값만 `context`에 경로로 싣는다. 데이터 모델 전체를 싣지 않는다.\n- 처리에 시간이 걸리면 버튼 `loading`을 데이터 모델 경로로 주고, 요청을 받은 뒤 `updateDataModel`로 켰다가 끝나면 끈다.\n\n## 하지 않는 것\n\n- 마크다운을 `Text`에 넣지 않는다. 그대로 글자로 보인다.\n- 고객 개인정보, 계정 정보, 인증 값을 데이터 모델이나 `context`에 넣지 않는다. 화면 예시에는 홍길동, 김연구 같은 예시 이름을 쓴다.\n- 요청과 대화에 없는 식별자(과제 코드, 작업 id 등)를 지어내지 않는다. 데이터 모델과 `context`에는 에이전트가 실제로 받은 값만 넣는다. 행을 구분할 값이 이름뿐이면 이름을 `rowKey`로 쓰고, 액션에 넘길 id 가 없으면 화면에 보이는 이름을 넘긴다.\n- 같은 `surfaceId`로 `createSurface`를 두 번 보내지 않는다. 바꿀 때는 `updateComponents`, `updateDataModel`을 쓴다.",
+  "instructions": "# rnd 카탈로그 작성 규칙\n\n이 카탈로그의 화면은 연구센터 디자인 시스템 컴포넌트로 그려진다. 색, 간격, 글자 크기는 렌더러가 정하므로 메시지에 넣지 않는다.\n\n## 화면 구성\n\n- 루트는 `Column` 하나로 두고, 그 아래에 제목 `Text`(`variant: title`)를 먼저 둔다.\n- 관련 항목은 `Card`로 묶는다. 카드 제목은 카드 안 첫 `Text`가 아니라 `Card`의 `title`로 준다.\n- `Card` 안에는 `Column`을 두고, 묶음 제목이 필요하면 `Text`(`variant: heading`)를 쓴다.\n- 버튼 묶음은 `Row`(`justify: end`)에 둔다. 주요 버튼은 하나만 `variant: primary`로 하고 맨 오른쪽에 둔다.\n- 간격은 렌더러가 고정값으로 그린다. 간격을 만들려고 빈 `Text`나 `Divider`를 넣지 않는다. `Divider`는 성격이 다른 영역을 나눌 때만 쓴다.\n- `weight`는 `Row` 안에서 너비를 나눌 때만 쓴다.\n\n## 컴포넌트 고르기\n\n| 상황 | 쓰는 것 |\n| --- | --- |\n| 글 한 줄, 한 문단 | `Text` (`body`). 보조 설명은 `caption` |\n| 짧은 글 입력 | `TextField`. 여러 줄은 `variant: longText` |\n| 동의, 확인 체크 | `CheckBox` |\n| 켜고 끄는 설정 | `Switch`. 값은 저장 버튼의 `context`로 전한다 |\n| 선택지 중 하나 (5개 이하) | `ChoicePicker` (렌더러가 라디오로 그린다) |\n| 선택지 중 하나 (6개 이상), 여러 개 | `ChoicePicker` (`variant: multipleSelection`이면 여러 개) |\n| 여러 행의 같은 항목 비교 | `DataTable` |\n| 처리 결과, 주의 안내 | `Alert`. 화면 위쪽에 둔다 |\n| 짧은 상태 표시 | `Badge` |\n| 같은 수준의 내용 전환 | `Tabs` |\n\n`ChoicePicker`의 `displayStyle`, `filterable`은 렌더러가 쓰지 않는다. 넣어도 오류는 아니지만 모양이 바뀌지 않는다.\n\n이 목록에 없는 컴포넌트 이름을 쓰지 않는다. 렌더러는 그 부분을 \"표시할 수 없는 항목\"으로 그리고 `UNKNOWN_COMPONENT_TYPE` 오류를 보낸다.\n\n## 데이터 모델과 바인딩\n\n- 사용자가 입력하는 값은 모두 `{\"@path\": \"/...\"}`로 데이터 모델에 묶는다. 입력 칸에 리터럴 값을 주면 사용자가 바꿀 수 없다.\n- `createSurface`의 `dataModel`에 모든 입력 경로의 초기값을 넣는다.\n- **비어 있음은 `null`이 아니라 `''`(글), `[]`(선택 목록), `false`(체크)로 둔다.** `required` 검사는 `null`이나 없는 경로에 오류(`EXPRESSION_ERROR`)를 낸다.\n- `ChoicePicker` 값은 하나만 고르는 경우에도 배열이다.\n- `DataTable`은 `rows`를 데이터 모델 배열 경로로 주고, 행을 고르게 하려면 `selection`을 경로로 준다. 고르지 않은 상태는 `''`다. `rowKey`는 행마다 값이 다른 키로 정한다.\n\n## 검사 (`@checks`)\n\n- 필수 입력에는 `required`를 건다. 오류 문구는 \"이름을 입력해 주세요.\"처럼 무엇을 해야 하는지 쓴다.\n- 선택 입력의 형식 검사는 빈 값을 통과시킨다. 예: `or(not(required(값)), email(값))`. `email`만 걸면 빈 칸도 실패한다.\n- 제출 `Button`에는 필수 조건을 모두 `@checks`로 건다. 조건을 채우기 전에는 버튼이 비활성이다.\n- 렌더러는 사용자가 입력 칸을 만진 뒤에만 오류 문구를 보인다.\n\n## 액션\n\n- 입력 칸(`TextField`, `CheckBox`, `ChoicePicker`, `Switch`)은 데이터 모델 값만 바꾸고 에이전트에 아무것도 보내지 않는다. 에이전트에 알리는 것은 `Button`뿐이다.\n- 함께 정하는 입력 묶음마다 버튼을 하나 둔다. 입력 칸만 있고 버튼이 없는 화면은 사용자가 끝낼 수 없다.\n- `action.event.name`은 `submit_application`처럼 동사로 시작하는 snake_case로 쓴다.\n- 버튼을 눌렀을 때 처리에 필요한 값을 **모두** `context`에 경로로 싣는다. `context`에 적지 않은 값은 에이전트에 가지 않는다. 이 화면에서 사용자가 바꾸지 않은 값이라도 처리에 필요하면 싣는다(예: 다시 점검할 서버 이름, 고친 대상의 이름). 처리와 관계없는 값이나 데이터 모델 전체는 싣지 않는다.\n- 처리에 시간이 걸리면 버튼 `loading`을 데이터 모델 경로로 주고, 요청을 받은 뒤 `updateDataModel`로 켰다가 끝나면 끈다.\n\n## 숫자와 계산\n\n- 사용자가 바꾸거나 에이전트가 나중에 고칠 수 있는 숫자는 글에 직접 쓰지 않는다. 데이터 모델에 숫자로 두고 `formatString`, `formatNumber`, `pluralize`로 화면에서 글을 만든다. 값이 바뀌면 글도 함께 바뀐다.\n  - 예: `\"text\": {\"@call\": \"formatString\", \"args\": {\"value\": \"오류 ${/summary/failed}대\"}}`\n- 표의 셀 값처럼 그대로 보여 주는 글은 데이터 모델에 글로 둔다(예: `\"92%\"`).\n\n## 하지 않는 것\n\n- 마크다운을 `Text`에 넣지 않는다. 그대로 글자로 보인다.\n- 고객 개인정보, 계정 정보, 인증 값을 데이터 모델이나 `context`에 넣지 않는다. 화면 예시에는 홍길동, 김연구 같은 예시 이름을 쓴다.\n- 요청과 대화에 없는 식별자(과제 코드, 작업 id 등)를 지어내지 않는다. 데이터 모델과 `context`에는 에이전트가 실제로 받은 값만 넣는다. 행을 구분할 값이 이름뿐이면 이름을 `rowKey`로 쓰고, 액션에 넘길 id 가 없으면 화면에 보이는 이름을 넘긴다.\n- 같은 `surfaceId`로 `createSurface`를 두 번 보내지 않는다. 바꿀 때는 `updateComponents`, `updateDataModel`을 쓴다.",
   "components": {
     "Text": {
       "type": "object",
@@ -218,7 +218,59 @@
           "description": "A hint for the button style. If omitted, a default button style is used. 'primary' indicates this is the main call-to-action button. 'borderless' means the button has no visual border or background, making its child content appear like a clickable link."
         },
         "action": {
-          "$ref": "common_types.json#/$defs/Action"
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "event": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "The name of the action to be dispatched to the agent."
+                    },
+                    "userMessage": {
+                      "$ref": "common_types.json#/$defs/DynamicString",
+                      "description": "Represents a string"
+                    },
+                    "context": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "$ref": "common_types.json#/$defs/DynamicValue",
+                        "description": "A value that can be a literal, a path, or a function call returning any type."
+                      },
+                      "description": "A JSON object containing the key-value pairs for the action context. Values can be literals or paths. Use literal values unless the value must be dynamically bound to the data model. Do NOT use paths for static IDs."
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "additionalProperties": false,
+                  "description": "The event to dispatch to the agent."
+                }
+              },
+              "required": [
+                "event"
+              ],
+              "additionalProperties": false,
+              "description": "Triggers an agent-side event."
+            },
+            {
+              "type": "object",
+              "properties": {
+                "functionCall": {
+                  "$ref": "common_types.json#/$defs/FunctionCall",
+                  "description": "Invokes a named function, combining common function properties with the catalog function definition."
+                }
+              },
+              "required": [
+                "functionCall"
+              ],
+              "additionalProperties": false,
+              "description": "Executes a renderer or agent-side function."
+            }
+          ],
+          "description": "누르면 에이전트로 가는 이벤트. context 에 처리에 필요한 값을 모두 경로로 싣는다. 적지 않은 값은 가지 않는다."
         },
         "weight": {
           "type": "number",
@@ -477,7 +529,8 @@
             "success",
             "warning",
             "danger"
-          ]
+          ],
+          "description": "info 는 안내(기본), success 는 처리 완료, warning 은 주의, danger 는 실패나 오류."
         },
         "title": {
           "$ref": "common_types.json#/$defs/DynamicString",
@@ -513,7 +566,8 @@
             "info",
             "neutral",
             "primary"
-          ]
+          ],
+          "description": "상태는 success, danger, warning, info 로, 분류는 neutral, primary 로 나타낸다. 기본은 default."
         }
       },
       "required": [
@@ -558,7 +612,8 @@
                 "description": "행 객체에서 값을 읽을 키"
               },
               "label": {
-                "type": "string"
+                "type": "string",
+                "description": "열 머리글"
               },
               "align": {
                 "type": "string",
@@ -576,7 +631,8 @@
             ],
             "additionalProperties": false
           },
-          "minItems": 1
+          "minItems": 1,
+          "description": "표시할 열. 순서대로 왼쪽부터 그린다."
         },
         "rows": {
           "anyOf": [
@@ -1244,3 +1300,37 @@
     }
   }
 }
+
+## 작성 예시
+아래는 요청과 그에 맞는 답이다. 형식과 규칙을 보여 주려는 것이며, 내용을 그대로 옮기지 않는다.
+
+### 예시 1. 입력 폼
+
+요청: 사내 교육 신청 화면을 만들어 줘. 과정은 Vue 기초, LLM 활용, 데이터 시각화 중 하나를 고르고, 희망 차수는 1차(3월)와 2차(4월) 중에서 고른다. 요청 사항은 선택이야.
+
+```jsonl
+{"version":"1.0","createSurface":{"surfaceId":"training","catalogId":"https://rnd.example/a2ui/rnd/v1/catalog.json","dataModel":{"form":{"course":[],"round":[],"note":""}},"components":[{"id":"root","component":"Column","children":["title","card"]},{"id":"title","component":"Text","text":"사내 교육 신청","variant":"title"},{"id":"card","component":"Card","title":"신청 정보","child":"form"},{"id":"form","component":"Column","children":["course","round","note","actions"]},{"id":"course","component":"ChoicePicker","label":"과정","value":{"@path":"/form/course"},"options":[{"label":"Vue 기초","value":"Vue 기초"},{"label":"LLM 활용","value":"LLM 활용"},{"label":"데이터 시각화","value":"데이터 시각화"}],"@checks":[{"condition":{"@call":"required","args":{"value":{"@path":"/form/course"}}},"message":"과정을 골라 주세요."}]},{"id":"round","component":"ChoicePicker","label":"희망 차수","value":{"@path":"/form/round"},"options":[{"label":"1차 (3월)","value":"1차"},{"label":"2차 (4월)","value":"2차"}],"@checks":[{"condition":{"@call":"required","args":{"value":{"@path":"/form/round"}}},"message":"차수를 골라 주세요."}]},{"id":"note","component":"TextField","label":"요청 사항 (선택)","variant":"longText","value":{"@path":"/form/note"}},{"id":"actions","component":"Row","children":["submit"],"justify":"end"},{"id":"submitLabel","component":"Text","text":"신청하기"},{"id":"submit","component":"Button","child":"submitLabel","variant":"primary","@checks":[{"condition":{"@call":"required","args":{"value":{"@path":"/form/course"}}},"message":"과정이 필요합니다."},{"condition":{"@call":"required","args":{"value":{"@path":"/form/round"}}},"message":"차수가 필요합니다."}],"action":{"event":{"name":"submit_training","context":{"course":{"@path":"/form/course"},"round":{"@path":"/form/round"},"note":{"@path":"/form/note"}}}}}]}}
+```
+
+### 예시 2. 결과 표와 후속 처리
+
+요청: 어젯밤 서버 점검 결과를 보여 줘. web-01 정상, web-02 디스크 92%, db-01 정상, batch-01 응답 없음. 문제 있는 서버는 골라서 다시 점검을 요청할 수 있게 해 줘.
+
+```jsonl
+{"version":"1.0","createSurface":{"surfaceId":"inspection","catalogId":"https://rnd.example/a2ui/rnd/v1/catalog.json","dataModel":{"summary":{"failed":2},"servers":[{"name":"web-01","status":"정상"},{"name":"web-02","status":"디스크 92%"},{"name":"db-01","status":"정상"},{"name":"batch-01","status":"응답 없음"}],"selected":"","recheck":{"running":false}},"components":[{"id":"root","component":"Column","children":["alert","title","table","actions"]},{"id":"alert","component":"Alert","variant":"warning","title":{"@call":"formatString","args":{"value":"서버 ${/summary/failed}대에서 문제가 발견되었습니다."}},"description":"표에서 서버를 고르고 다시 점검을 요청할 수 있습니다."},{"id":"title","component":"Text","text":"서버 점검 결과","variant":"title"},{"id":"table","component":"DataTable","rowKey":"name","columns":[{"key":"name","label":"서버"},{"key":"status","label":"상태"}],"rows":{"@path":"/servers"},"selection":{"@path":"/selected"}},{"id":"actions","component":"Row","children":["recheck"],"justify":"end"},{"id":"recheckLabel","component":"Text","text":"다시 점검"},{"id":"recheck","component":"Button","child":"recheckLabel","variant":"primary","loading":{"@path":"/recheck/running"},"@checks":[{"condition":{"@call":"required","args":{"value":{"@path":"/selected"}}},"message":"서버를 골라 주세요."}],"action":{"event":{"name":"recheck_server","context":{"server":{"@path":"/selected"}}}}}]}}
+```
+
+요청: (렌더러가 보낸 action) {"name": "recheck_server", "surfaceId": "inspection", "context": {"server": "batch-01"}}. 요청을 받았으니 처리 중으로 표시해 줘.
+
+```jsonl
+{"version":"1.0","updateDataModel":{"surfaceId":"inspection","path":"/recheck/running","value":true}}
+```
+
+요청: 다시 점검했더니 batch-01 은 정상이야.
+
+```jsonl
+{"version":"1.0","updateDataModel":{"surfaceId":"inspection","path":"/servers","value":[{"name":"web-01","status":"정상"},{"name":"web-02","status":"디스크 92%"},{"name":"db-01","status":"정상"},{"name":"batch-01","status":"정상"}]}}
+{"version":"1.0","updateDataModel":{"surfaceId":"inspection","path":"/summary/failed","value":1}}
+{"version":"1.0","updateDataModel":{"surfaceId":"inspection","path":"/selected","value":""}}
+{"version":"1.0","updateDataModel":{"surfaceId":"inspection","path":"/recheck/running","value":false}}
+```

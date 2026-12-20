@@ -9,6 +9,9 @@ import { createA2uiHost, parseJsonl, validateOutboundMessage } from '../a2ui/cor
 import { RendererCapabilitiesSchema } from '@a2ui/web_core/v1_0'
 import { RND_COMPONENT_APIS, RND_CATALOG_ID } from '../a2ui/core/catalog.js'
 import { fixtures } from '../a2ui/fixtures/index.js'
+import { examples } from '../a2ui/catalog/examples.js'
+import { fold, ruleViolations, render } from './eval-a2ui.mjs'
+import { AgentToRendererMessageSchema } from '@a2ui/web_core/v1_0'
 
 const results = []
 async function check(name, fn) {
@@ -242,6 +245,20 @@ await check('updateDataModel 로 표 행 안쪽 값을 고치면 rows 바인딩�
   stop()
   resolver.dispose()
   assert.deepEqual(seen, ['45%', '60%', '70%'])
+})
+
+// 시스템 프롬프트의 예시는 LLM 이 따라 하므로, 예시가 틀리면 같은 실수가 퍼진다. 평가 채점기와 같은 기준으로 본다
+await check('시스템 프롬프트의 작성 예시가 스키마, 렌더, 작성 규칙을 모두 통과한다', async () => {
+  for (const example of examples) {
+    const messages = example.turns.flatMap((t) => t.output)
+    for (const m of messages)
+      assert.ok(AgentToRendererMessageSchema.safeParse(m).success, `${example.title}: 스키마 위반 ${JSON.stringify(m).slice(0, 80)}`)
+    const r = await render(messages)
+    assert.deepEqual([r.errors, r.unknown, r.missing, r.processError], [[], [], [], null], `${example.title}: 렌더 문제`)
+    for (const [id, surface] of fold(messages)) {
+      assert.deepEqual(ruleViolations(surface, messages, false), [], `${example.title} (${id}): 규칙 위반`)
+    }
+  }
 })
 
 await check('rejectUnknownComponents: 카탈로그에 없는 컴포넌트가 든 메시지를 처리 단계에서 거절한다', async () => {

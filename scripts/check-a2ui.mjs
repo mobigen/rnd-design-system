@@ -261,6 +261,21 @@ await check('시스템 프롬프트의 작성 예시가 스키마, 렌더, 작�
   }
 })
 
+await check('Button danger 와 confirm: 확인 창 제목의 formatString 이 데이터 모델 값으로 풀린다', () => {
+  const { host, sent, surface } = setup()
+  const file = examples.find((e) => e.title === '되돌릴 수 없는 동작')
+  host.apply(file.turns[0].output)
+  // 행을 고른 뒤라야 제목에 파일 이름이 들어간다
+  host.apply({ version: '1.0', updateDataModel: { surfaceId: 'files', path: '/selected', value: 'survey-raw.csv' } })
+  const { props, resolver } = findProps(surface('files'), 'delete')
+  assert.equal(props.variant, 'danger')
+  assert.equal(props.confirm.title.value, 'survey-raw.csv 파일을 삭제할까요?')
+  assert.equal(props.confirm.description.value, '삭제한 파일은 되살릴 수 없습니다.')
+  assert.equal(props.confirm.confirmLabel, '삭제')
+  assert.equal(sent.filter((m) => m.error).length, 0)
+  resolver.dispose()
+})
+
 await check('rejectUnknownComponents: 카탈로그에 없는 컴포넌트가 든 메시지를 처리 단계에서 거절한다', async () => {
   const sent = []
   const host = createA2uiHost({ send: (m) => sent.push(m), rejectUnknownComponents: true })

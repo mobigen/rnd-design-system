@@ -142,7 +142,7 @@ def handle_renderer_message(message: dict) -> None:
 - Python 예시는 3.9 이상에서 동작한다. 외부 패키지가 필요 없다.
 - `extract_messages`는 버전과 메시지 종류만 본다. 속성까지 보는 v1.0 스키마 검사는 Node(`@a2ui/web_core/v1_0`)에만 있다. Python 에서 같은 검사를 하려면 A2UI 저장소의 JSON Schema 를 쓰는 방법을 따로 확인해야 한다(**확인 필요**).
 
-- 시스템 프롬프트는 약 5만 자(작성 예시 포함)로 요청마다 같다. 쓰는 LLM API 가 프롬프트 캐시를 지원하면 켠다.
+- 시스템 프롬프트는 약 5만 5천 자(작성 예시 포함)로 요청마다 같다. 쓰는 LLM API 가 프롬프트 캐시를 지원하면 켠다.
 - 기존 화면을 고치게 할 때는 지금 보이는 메시지(또는 surfaceId 와 데이터 모델)를 사용자 메시지에 함께 넣는다. 평가 시나리오 10번(`eval/a2ui/scenarios.mjs`)이 예시다.
 - 렌더러는 `host.capabilities()`로 지원 카탈로그 ID 를 알린다. 전달 위치(A2A metadata 등)는 전송 방식에 따라 다르다.
 

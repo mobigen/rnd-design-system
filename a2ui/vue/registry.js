@@ -3,7 +3,6 @@ import { isComponentNode, isWritable, ResolvedBinding } from '@a2ui/web_core'
 import {
   AAlert,
   ABadge,
-  AButton,
   ACard,
   ACheckbox,
   ADataTable,
@@ -19,6 +18,7 @@ import A2uiText from './primitives/A2uiText.vue'
 import A2uiStack from './primitives/A2uiStack.vue'
 import A2uiDivider from './primitives/A2uiDivider.vue'
 import A2uiButtonLabel from './primitives/A2uiButtonLabel.vue'
+import A2uiButton from './primitives/A2uiButton.vue'
 import { unwrap, setterOf } from './signals.js'
 
 // A2UI 컴포넌트 타입 → 디자인 시스템 컴포넌트 변환표. a2ui/core/catalog.js 의 목록과 항상 같아야 한다.
@@ -29,7 +29,7 @@ import { unwrap, setterOf } from './signals.js'
 // - ctx.key: 이 노드의 화면 상태 키 (surfaceState.stateKey)
 // - ctx.state: surface 화면 상태 (touched, ui)
 
-const BUTTON_VARIANT = { primary: 'primary', default: 'secondary', borderless: 'ghost' }
+const BUTTON_VARIANT = { primary: 'primary', default: 'secondary', borderless: 'ghost', danger: 'danger' }
 
 function renderChildren(list, ctx) {
   return (list ?? []).filter(isComponentNode).map(ctx.renderChild)
@@ -62,14 +62,22 @@ export const registry = {
     h(ACard, { width: '100%', title: unwrap(p.title), description: unwrap(p.description) }, { default: () => renderOne(p.child, ctx) }),
 
   // 버튼 자신의 @checks 가 실패하면 누를 수 없다(스펙). 라벨은 자식 Text 가 그린다.
+  // confirm 이 있으면 A2uiButton 이 확인 창을 거쳐 action 을 보낸다.
   Button: (p, ctx) =>
     h(
-      AButton,
+      A2uiButton,
       {
         variant: BUTTON_VARIANT[p.variant] ?? 'secondary',
         disabled: p.isValid === false,
         loading: Boolean(unwrap(p.loading)),
-        onClick: () => p.action?.()
+        confirm: p.confirm
+          ? {
+              title: String(unwrap(p.confirm.title) ?? ''),
+              description: p.confirm.description == null ? undefined : String(unwrap(p.confirm.description)),
+              confirmLabel: p.confirm.confirmLabel
+            }
+          : null,
+        onAction: () => p.action?.()
       },
       { default: () => h(A2uiButtonLabel, null, () => renderOne(p.child, ctx)) }
     ),

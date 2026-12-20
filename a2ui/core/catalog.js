@@ -70,9 +70,25 @@ const CardApi = {
 }
 
 // 처리 중 표시(AButton loading). 에이전트가 응답을 기다리는 동안 데이터 모델 값을 바꿔 켠다.
+// 되돌릴 수 없는 동작(삭제, 중지)을 위해 danger 스타일과 확인 창(confirm)을 더한다. 기본 카탈로그에는 둘 다 없어
+// 4단계 평가에서 "작업 중지"가 확인 없이 주요 버튼으로 나왔다.
 const ButtonApi = {
   name: 'Button',
   schema: BasicButtonApi.schema.extend({
+    variant: z
+      .enum(['default', 'primary', 'borderless', 'danger'])
+      .default('default')
+      .describe(
+        'default 는 보조 버튼, primary 는 화면의 주요 버튼(하나만), borderless 는 테두리 없는 버튼, danger 는 삭제나 중지처럼 되돌릴 수 없는 동작.'
+      ),
+    confirm: z
+      .object({
+        title: CommonSchemas.DynamicString.describe('확인 창 제목. 무엇을 하는지 묻는다. 예: "학습 작업을 중지할까요?"'),
+        description: CommonSchemas.DynamicString.optional().describe('되돌릴 수 없는 결과를 한 문장으로 알린다'),
+        confirmLabel: z.string().optional().describe('확인 버튼 글자. 동작 이름으로 쓴다. 예: "중지". 없으면 "확인"')
+      })
+      .optional()
+      .describe('있으면 누를 때 확인 창을 먼저 띄우고, 사용자가 확인해야 action 을 보낸다. 취소하면 아무것도 보내지 않는다.'),
     loading: CommonSchemas.DynamicBoolean.optional().describe('참이면 누를 수 없고 회전 아이콘을 보인다. 보통 {"@path": "/..."} 로 준다.'),
     // 기본 카탈로그의 action 에는 설명이 없다. 무엇을 실어야 하는지가 가장 자주 틀리는 부분이라 설명을 붙인다
     action: BasicButtonApi.schema.shape.action.describe(

@@ -173,8 +173,19 @@ export function ruleViolations(surface, outputMessages, isUpdate) {
       if (!sentPaths.some((q) => p === q || p.startsWith(q.endsWith('/') ? q : `${q}/`)))
         v.push(`R16 입력 ${id} 의 값(${p})이 어느 버튼 context 에도 없다`)
   }
+
+  // R17 되돌릴 수 없는 동작으로 보이는 액션(이름의 첫 동사로 판단)은 danger 와 confirm 이 있어야 한다
+  for (const b of actionButtons) {
+    const verb = b.action?.event?.name?.split('_')[0]
+    if (IRREVERSIBLE.has(verb) && (b.variant !== 'danger' || !b.confirm))
+      v.push(`R17 되돌릴 수 없는 동작 ${b.action.event.name} 의 버튼 ${b.id} 에 danger 나 confirm 이 없다`)
+  }
   return v
 }
+
+// 되돌릴 수 없는 동작의 동사. 이름 규칙(동사_목적어, R9)을 전제로 첫 단어만 본다.
+// cancel 은 뺀다. 작성 중인 폼을 닫는 취소(cancel_dataset_request)와 예약 취소를 이름만으로 가를 수 없다
+const IRREVERSIBLE = new Set(['delete', 'remove', 'stop', 'terminate', 'reset', 'revoke', 'drop', 'purge', 'discard', 'withdraw'])
 
 // R14 지어낸 식별자. 영문으로 시작하는 코드 모양 글(PRJ-A, job-001, P002)이 데이터 모델이나 액션 context 에 있는데
 // 요청과 맥락 메시지 어디에도 없으면 센다. 모양으로 고르는 근사치라 놓치거나 잘못 잡을 수 있다.

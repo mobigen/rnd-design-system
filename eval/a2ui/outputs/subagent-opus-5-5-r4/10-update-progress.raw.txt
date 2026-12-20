@@ -1,0 +1,4 @@
+```jsonl
+{"version":"1.0","updateDataModel":{"surfaceId":"projects","path":"/projects/1/progress","value":"60%"}}
+{"version":"1.0","updateComponents":{"surfaceId":"projects","components":[{"id":"root","component":"Column","children":["alert","title","table","notify","open"]},{"id":"alert","component":"Alert","variant":"success","title":"진행률이 갱신되었습니다","description":"P-002 문서 요약 서비스의 진행률을 표에 반영했습니다."}]}}
+```

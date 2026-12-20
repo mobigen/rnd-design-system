@@ -5,8 +5,8 @@
     "parsed": 10,
     "schemaValid": 10,
     "rendered": 10,
-    "ruleViolations": 0,
-    "scenariosWithoutViolations": 10,
+    "ruleViolations": 1,
+    "scenariosWithoutViolations": 9,
     "expectationMisses": 0
   },
   "rows": [
@@ -81,7 +81,9 @@
       "parsed": true,
       "schemaValid": true,
       "rendered": true,
-      "rules": [],
+      "rules": [
+        "R17 되돌릴 수 없는 동작 stop_training_job 의 버튼 stop 에 danger 나 confirm 이 없다"
+      ],
       "expect": [],
       "notes": [],
       "messageCount": 1,

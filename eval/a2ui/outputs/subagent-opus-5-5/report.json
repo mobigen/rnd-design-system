@@ -5,7 +5,7 @@
     "parsed": 10,
     "schemaValid": 10,
     "rendered": 10,
-    "ruleViolations": 4,
+    "ruleViolations": 5,
     "scenariosWithoutViolations": 8,
     "expectationMisses": 0
   },
@@ -86,6 +86,7 @@
       "schemaValid": true,
       "rendered": true,
       "rules": [
+        "R17 되돌릴 수 없는 동작 stop_training_job 의 버튼 stop_button 에 danger 나 confirm 이 없다",
         "R14 요청에 없는 식별자 job-001 를 지어냈다"
       ],
       "expect": [],

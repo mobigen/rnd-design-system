@@ -91,7 +91,7 @@ LLM 시스템 프롬프트에 패키지 안의 `system-prompt.md` 를 그대로 
 
 서버에서 할 일은 네 가지입니다.
 
-1. 시스템 프롬프트에 `system-prompt.md` 를 넣습니다. 작성 예시를 포함해 약 5만 자이고 요청마다 같으므로 프롬프트 캐시를 켜는 것이 좋습니다.
+1. 시스템 프롬프트에 `system-prompt.md` 를 넣습니다. 작성 예시를 포함해 약 5만 5천 자이고 요청마다 같으므로 프롬프트 캐시를 켜는 것이 좋습니다.
 2. LLM 답의 ` ```jsonl ` 코드 블록에서 메시지를 꺼내 프론트로 보냅니다.
 3. 프론트에서 온 action 메시지를 처리합니다. `action.name` 으로 할 일을 고르고, 입력값은 `action.context` 에 있습니다.
 4. LLM 답을 보내기 전에 검사하고, 틀리면 사유를 돌려주어 한 번 다시 쓰게 합니다. 프론트와 같은 검사 코드(`a2ui/core`)를 Node 서버에서 그대로 쓸 수 있습니다.
@@ -107,7 +107,7 @@ LLM 은 아래 14종으로만 화면을 만듭니다. 목록에 없는 것(그�
 | Column, Row | 세로, 가로 배치 |
 | Text | 제목, 본문, 보조 글 |
 | Card | [ACard](components/ACard.md) |
-| Button | [AButton](components/AButton.md) |
+| Button | [AButton](components/AButton.md). `confirm`이 있으면 누를 때 [AAlertDialog](components/AAlertDialog.md)로 확인을 받습니다 |
 | TextField | [AInput](components/AInput.md), 여러 줄이면 [ATextarea](components/ATextarea.md) |
 | CheckBox | [ACheckbox](components/ACheckbox.md) |
 | ChoicePicker | 선택지 5개 이하면 [ARadioGroup](components/ARadioGroup.md), 더 많거나 여러 개 선택이면 [ASelect](components/ASelect.md) |

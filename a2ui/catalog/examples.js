@@ -160,5 +160,59 @@ export const examples = [
         ]
       }
     ]
+  },
+  {
+    title: '되돌릴 수 없는 동작',
+    turns: [
+      {
+        input: '업로드한 파일 목록을 보여 주고, 골라서 지울 수 있게 해 줘. 파일은 survey-raw.csv(12MB), survey-clean.csv(8MB) 두 개야.',
+        output: [
+          {
+            version: '1.0',
+            createSurface: {
+              surfaceId: 'files',
+              catalogId: RND_CATALOG_ID,
+              dataModel: {
+                files: [
+                  { name: 'survey-raw.csv', size: '12MB' },
+                  { name: 'survey-clean.csv', size: '8MB' }
+                ],
+                selected: ''
+              },
+              components: [
+                { id: 'root', component: 'Column', children: ['title', 'table', 'actions'] },
+                { id: 'title', component: 'Text', text: '업로드한 파일', variant: 'title' },
+                {
+                  id: 'table',
+                  component: 'DataTable',
+                  rowKey: 'name',
+                  columns: [
+                    { key: 'name', label: '파일' },
+                    { key: 'size', label: '크기', align: 'right' }
+                  ],
+                  rows: path('/files'),
+                  selection: path('/selected')
+                },
+                { id: 'actions', component: 'Row', children: ['delete'], justify: 'end' },
+                { id: 'deleteLabel', component: 'Text', text: '삭제' },
+                {
+                  id: 'delete',
+                  component: 'Button',
+                  child: 'deleteLabel',
+                  variant: 'danger',
+                  '@checks': [required('/selected', '파일을 골라 주세요.')],
+                  confirm: {
+                    title: call('formatString', { value: '${/selected} 파일을 삭제할까요?' }),
+                    description: '삭제한 파일은 되살릴 수 없습니다.',
+                    confirmLabel: '삭제'
+                  },
+                  action: { event: { name: 'delete_file', context: { file: path('/selected') } } }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
   }
 ]

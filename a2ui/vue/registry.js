@@ -6,11 +6,13 @@ import {
   ACard,
   ACheckbox,
   ADataTable,
+  ADatePicker,
   AFormField,
   AInput,
   ALineTabs,
   ARadioGroup,
   ASelect,
+  ASlider,
   ASwitch,
   ATextarea
 } from '../../components/index.js'
@@ -19,6 +21,7 @@ import A2uiStack from './primitives/A2uiStack.vue'
 import A2uiDivider from './primitives/A2uiDivider.vue'
 import A2uiButtonLabel from './primitives/A2uiButtonLabel.vue'
 import A2uiButton from './primitives/A2uiButton.vue'
+import A2uiModal from './primitives/A2uiModal.vue'
 import { unwrap, setterOf } from './signals.js'
 
 // A2UI 컴포넌트 타입 → 디자인 시스템 컴포넌트 변환표. a2ui/core/catalog.js 의 목록과 항상 같아야 한다.
@@ -48,6 +51,18 @@ function visibleError(p, ctx) {
 // 슬롯이나 컴포넌트가 이미 단 aria-describedby 와 @accessibility 설명을 합친다
 function joinIds(...ids) {
   return ids.filter(Boolean).join(' ') || undefined
+}
+
+// 날짜 문자열("2026-12-24")과 Date 를 오간다. new Date("2026-12-24") 는 UTC 자정으로 읽혀
+// 시간대에 따라 하루가 밀리므로 연, 월, 일을 나눠 현지 날짜로 만든다
+function toDate(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value ?? ''))
+  return match ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])) : null
+}
+function fromDate(date) {
+  if (!(date instanceof Date) || Number.isNaN(date.getTime())) return ''
+  const pad = (n) => String(n).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
 }
 
 function touch(ctx) {
@@ -194,6 +209,78 @@ export const registry = {
   // 즉시 적용 설정. 라벨은 ASwitch 기본 슬롯에 넣는다(label prop 이 없다)
   Switch: (p) =>
     h(ASwitch, { modelValue: Boolean(unwrap(p.value)), 'onUpdate:modelValue': setterOf(p.value) }, { default: () => unwrap(p.label) }),
+
+  // 날짜만이면 ADatePicker. 시간이 들어가면 디자인 시스템에 시간 입력이 없어 브라우저 기본 입력(time, datetime-local)을
+  // AInput 으로 그린다(Basic Catalog 가이드도 기본 입력을 권한다). 값은 ISO 형식 문자열 그대로 데이터 모델에 쓴다.
+  DateTimeInput: (p, ctx) => {
+    const label = unwrap(p.label)
+    const value = String(unwrap(p.value) ?? '')
+    const set = (next) => {
+      touch(ctx)
+      setterOf(p.value)(next)
+    }
+    if (!p.enableTime) {
+      return h(ADatePicker, {
+        label,
+        modelValue: toDate(value),
+        min: toDate(unwrap(p.min)) ?? undefined,
+        max: toDate(unwrap(p.max)) ?? undefined,
+        error: visibleError(p, ctx),
+        clearable: true,
+        'onUpdate:modelValue': (d) => set(fromDate(d)),
+        ...ctx.a11y
+      })
+    }
+    return h(AInput, {
+      label,
+      type: p.enableDate ? 'datetime-local' : 'time',
+      modelValue: value,
+      min: unwrap(p.min) || undefined,
+      max: unwrap(p.max) || undefined,
+      error: visibleError(p, ctx),
+      'onUpdate:modelValue': set,
+      ...ctx.a11y
+    })
+  },
+
+  // ASlider 에는 라벨과 오류 표시가 없어 AFormField 로 감싸고, 라벨 글을 range 의 접근성 이름으로도 준다.
+  // steps 는 구간 수(스펙)라 ASlider 의 step(한 칸 크기)으로 바꾼다. 없으면 정수 범위는 1, 좁은 범위는 100칸으로 나눈다.
+  Slider: (p, ctx) => {
+    const label = unwrap(p.label)
+    const min = p.min ?? 0
+    const max = p.max
+    const range = max - min
+    const step = p.steps ? range / p.steps : Number.isInteger(min) && Number.isInteger(max) && range >= 10 ? 1 : range / 100
+    const raw = Number(unwrap(p.value))
+    return h(
+      AFormField,
+      { label, error: visibleError(p, ctx) },
+      {
+        default: () =>
+          h(ASlider, {
+            modelValue: Number.isFinite(raw) ? raw : min,
+            min,
+            max,
+            step,
+            showValue: true,
+            ariaLabel: ctx.a11y['aria-label'] ?? label ?? undefined,
+            'aria-describedby': ctx.a11y['aria-describedby'],
+            'onUpdate:modelValue': (v) => {
+              touch(ctx)
+              setterOf(p.value)(v)
+            }
+          })
+      }
+    )
+  },
+
+  // trigger 만 화면에 두고, 누르면 content 를 창으로 띄운다(A2uiModal)
+  Modal: (p, ctx) =>
+    h(
+      A2uiModal,
+      { title: String(unwrap(p.title) ?? ''), ariaLabel: ctx.a11y['aria-label'] ?? '' },
+      { trigger: () => renderOne(p.trigger, ctx), content: () => renderOne(p.content, ctx) }
+    ),
 
   // 행 객체의 rowKey 를 ADataTable 이 요구하는 id 로 옮긴다. 셀은 값을 글자로만 보인다.
   // selection 이 쓰기 가능한 바인딩일 때만 행을 고를 수 있다(리터럴이면 바꿔도 반영할 곳이 없다).

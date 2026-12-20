@@ -17,6 +17,8 @@
 | --- | --- |
 | 글 한 줄, 한 문단 | `Text` (`body`). 보조 설명은 `caption` |
 | 짧은 글 입력 | `TextField`. 여러 줄은 `variant: longText` |
+| 날짜, 시간 입력 | `DateTimeInput`. 날짜는 `enableDate: true`, 시간은 `enableTime: true`. 날짜를 `TextField`로 받지 않는다 |
+| 정해진 범위의 숫자 (만족도, 비율 등) | `Slider`. `min`, `max`를 정하고 눈금이 필요하면 `steps`(구간 수) |
 | 동의, 확인 체크 | `CheckBox` |
 | 켜고 끄는 설정 | `Switch`. 값은 저장 버튼의 `context`로 전한다 |
 | 선택지 중 하나 (5개 이하) | `ChoicePicker` (렌더러가 라디오로 그린다) |
@@ -25,6 +27,7 @@
 | 처리 결과, 주의 안내 | `Alert`. 화면 위쪽에 둔다 |
 | 짧은 상태 표시 | `Badge` |
 | 같은 수준의 내용 전환 | `Tabs` |
+| 버튼을 눌렀을 때 보는 자세한 내용 | `Modal`. `trigger`는 버튼, `content`는 창 안 내용, 제목은 `title` |
 | 삭제, 중지처럼 되돌릴 수 없는 동작 | `Button` (`variant: danger`, `confirm`) |
 
 `ChoicePicker`의 `displayStyle`, `filterable`은 렌더러가 쓰지 않는다. 넣어도 오류는 아니지만 모양이 바뀌지 않는다.
@@ -37,6 +40,8 @@
 - `createSurface`의 `dataModel`에 모든 입력 경로의 초기값을 넣는다.
 - **비어 있음은 `null`이 아니라 `''`(글), `[]`(선택 목록), `false`(체크)로 둔다.** `required` 검사는 `null`이나 없는 경로에 오류(`EXPRESSION_ERROR`)를 낸다.
 - `ChoicePicker` 값은 하나만 고르는 경우에도 배열이다.
+- `DateTimeInput` 값은 글이다. 날짜 `"2026-12-24"`, 시간 `"14:30"`, 날짜와 시간 `"2026-12-24T14:30"`. 비어 있으면 `''`. `min`, `max`도 같은 형식이다.
+- `Slider` 값은 숫자다. 초기값은 `min`과 `max` 사이로 둔다.
 - `DataTable`은 `rows`를 데이터 모델 배열 경로로 주고, 행을 고르게 하려면 `selection`을 경로로 준다. 고르지 않은 상태는 `''`다. `rowKey`는 행마다 값이 다른 키로 정한다.
 
 ## 검사 (`@checks`)
@@ -48,11 +53,18 @@
 
 ## 액션
 
-- 입력 칸(`TextField`, `CheckBox`, `ChoicePicker`, `Switch`)은 데이터 모델 값만 바꾸고 에이전트에 아무것도 보내지 않는다. 에이전트에 알리는 것은 `Button`뿐이다.
+- 입력 칸(`TextField`, `DateTimeInput`, `Slider`, `CheckBox`, `ChoicePicker`, `Switch`)은 데이터 모델 값만 바꾸고 에이전트에 아무것도 보내지 않는다. 에이전트에 알리는 것은 `Button`뿐이다.
 - 함께 정하는 입력 묶음마다 버튼을 하나 둔다. 입력 칸만 있고 버튼이 없는 화면은 사용자가 끝낼 수 없다.
 - `action.event.name`은 `submit_application`처럼 동사로 시작하는 snake_case로 쓴다.
 - 버튼을 눌렀을 때 처리에 필요한 값을 **모두** `context`에 경로로 싣는다. `context`에 적지 않은 값은 에이전트에 가지 않는다. 이 화면에서 사용자가 바꾸지 않은 값이라도 처리에 필요하면 싣는다(예: 다시 점검할 서버 이름, 고친 대상의 이름). 처리와 관계없는 값이나 데이터 모델 전체는 싣지 않는다.
 - 처리에 시간이 걸리면 버튼 `loading`을 데이터 모델 경로로 주고, 요청을 받은 뒤 `updateDataModel`로 켰다가 끝나면 끈다.
+
+## 창(`Modal`)
+
+- 화면에는 `trigger`만 보인다. 누르면 `content`가 창으로 뜨고, 사용자는 닫기 버튼이나 Escape 로 닫는다.
+- `trigger` 버튼의 `action`은 보내지 않는다(창을 여는 데만 쓴다). 스키마상 필요하므로 `open_detail`처럼 여는 대상을 이름으로 쓴다.
+- 창 안의 버튼은 보통 버튼처럼 action 을 보낸다. 보낸 뒤에도 창은 열려 있다.
+- 입력 양식 전체를 창에 넣지 않는다. 창은 자세한 내용 보기나 짧은 확인에 쓴다. 되돌릴 수 없는 동작의 확인은 `Button`의 `confirm`을 쓴다.
 
 ## 되돌릴 수 없는 동작
 

@@ -440,6 +440,92 @@ await check('@accessibility 가 해석된다(label, formatString description, li
   resolver.dispose()
 })
 
+await check('DateTimeInput, Slider: 값이 데이터 모델에 묶이고 required 검사가 걸린다', () => {
+  const { host, surface } = setup()
+  host.apply({
+    version: '1.0',
+    createSurface: {
+      surfaceId: 'dt',
+      catalogId: RND_CATALOG_ID,
+      dataModel: { date: '', score: 3 },
+      components: [
+        { id: 'root', component: 'Column', children: ['date', 'score'] },
+        {
+          id: 'date',
+          component: 'DateTimeInput',
+          label: '희망일',
+          enableDate: true,
+          value: { '@path': '/date' },
+          min: '2026-12-01',
+          '@checks': [{ condition: { '@call': 'required', args: { value: { '@path': '/date' } } }, message: '날짜를 골라 주세요.' }]
+        },
+        { id: 'score', component: 'Slider', label: '만족도', min: 1, max: 5, steps: 4, value: { '@path': '/score' } }
+      ]
+    }
+  })
+  const date = findProps(surface('dt'), 'date')
+  assert.equal(date.props.isValid, false)
+  date.props.value.set('2026-12-24')
+  assert.equal(surface('dt').dataModel.get('/date'), '2026-12-24')
+  const after = findProps(surface('dt'), 'date')
+  assert.equal(after.props.isValid, true)
+  after.resolver.dispose()
+  const score = findProps(surface('dt'), 'score')
+  assert.equal(score.props.value.value, 3)
+  score.props.value.set(5)
+  assert.equal(surface('dt').dataModel.get('/score'), 5)
+  date.resolver.dispose()
+  score.resolver.dispose()
+})
+
+await check('Slider 에 max 가 없으면 거절한다(스키마 필수)', async () => {
+  const sent = []
+  const host = createA2uiHost({ send: (m) => sent.push(m), rejectUnknownComponents: true })
+  host.apply({
+    version: '1.0',
+    createSurface: {
+      surfaceId: 'sl',
+      catalogId: RND_CATALOG_ID,
+      dataModel: { v: 1 },
+      components: [{ id: 'root', component: 'Slider', value: { '@path': '/v' } }]
+    }
+  })
+  await tick()
+  assert.ok(
+    sent.some((m) => m.error?.code === 'VALIDATION_FAILED'),
+    JSON.stringify(sent)
+  )
+})
+
+await check('Modal: trigger 와 content 가 자식 노드로 해석되고 title 이 풀린다', () => {
+  const { host, surface } = setup()
+  host.apply({
+    version: '1.0',
+    createSurface: {
+      surfaceId: 'm',
+      catalogId: RND_CATALOG_ID,
+      dataModel: { server: 'gpu-01' },
+      components: [
+        {
+          id: 'root',
+          component: 'Modal',
+          trigger: 'open',
+          content: 'body',
+          title: { '@call': 'formatString', args: { value: '${/server} 상세' } }
+        },
+        { id: 'openLabel', component: 'Text', text: '자세히 보기' },
+        { id: 'open', component: 'Button', child: 'openLabel', action: { event: { name: 'open_detail' } } },
+        { id: 'body', component: 'Text', text: '점검 기록' }
+      ]
+    }
+  })
+  const { props, resolver } = findProps(surface('m'), 'root')
+  assert.equal(props.trigger.componentId, 'open')
+  assert.equal(props.content.componentId, 'body')
+  assert.equal(props.title.value, 'gpu-01 상세')
+  resolver.dispose()
+})
+
 await check('송신 스키마 검사가 잘못된 메시지를 잡아낸다', () => {
   assert.equal(validateOutboundMessage({ version: '1.0', error: { code: 'X', message: 'surfaceId 없음' } }).ok, false)
   assert.equal(validateOutboundMessage({ version: '1.0', error: { code: 'X', surfaceId: 's', message: 'ok' } }).ok, true)

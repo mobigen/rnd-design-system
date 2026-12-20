@@ -18,7 +18,7 @@ import { RND_COMPONENT_APIS } from '../a2ui/core/catalog.js'
 import { scenarios } from '../eval/a2ui/scenarios.mjs'
 
 const CATALOG_TYPES = new Set(RND_COMPONENT_APIS.map((a) => a.name))
-const INPUT_TYPES = new Set(['TextField', 'CheckBox', 'Switch', 'ChoicePicker'])
+const INPUT_TYPES = new Set(['TextField', 'CheckBox', 'Switch', 'ChoicePicker', 'DateTimeInput', 'Slider'])
 const tick = () => new Promise((r) => setTimeout(r, 0))
 const isPath = (v) => v && typeof v === 'object' && typeof v['@path'] === 'string'
 
@@ -50,6 +50,8 @@ function childIds(c) {
   if (Array.isArray(c.children)) ids.push(...c.children.filter((x) => typeof x === 'string'))
   if (c.children?.componentId) ids.push(c.children.componentId)
   if (Array.isArray(c.tabs)) ids.push(...c.tabs.map((t) => t.child).filter(Boolean))
+  if (typeof c.trigger === 'string') ids.push(c.trigger)
+  if (typeof c.content === 'string') ids.push(c.content)
   return ids
 }
 

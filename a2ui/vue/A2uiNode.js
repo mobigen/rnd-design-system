@@ -16,7 +16,7 @@ function reportOnce(surface, key, payload) {
 }
 
 // 입력과 버튼은 감싸는 요소가 아니라 실제 조작 요소에 접근성 속성을 붙여야 한다. 이 타입들은 레지스트리가 ctx.a11y 를 직접 붙인다
-const SELF_A11Y = new Set(['TextField', 'CheckBox', 'ChoicePicker', 'Button'])
+const SELF_A11Y = new Set(['TextField', 'CheckBox', 'ChoicePicker', 'Button', 'DateTimeInput', 'Slider', 'Modal'])
 
 // v1.0 공통 속성 @accessibility(label, description, live, hidden)를 ARIA 속성으로 바꾼다.
 // 명시한 label 은 화면 글자보다 우선해야 하므로(스펙 MUST) aria-label 로 준다.

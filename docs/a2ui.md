@@ -101,7 +101,7 @@ Node 와 Python 예시 코드는 패키지 안의 `a2ui/README.md` 에 있습니
 
 ## 카탈로그
 
-LLM 은 아래 14종으로만 화면을 만듭니다. 목록에 없는 것(그래프, 이미지 등)은 만들 수 없습니다.
+LLM 은 아래 17종으로만 화면을 만듭니다. 목록에 없는 것(그래프, 이미지 등)은 만들 수 없습니다.
 
 | A2UI 컴포넌트 | 그리는 컴포넌트 |
 | --- | --- |
@@ -110,6 +110,8 @@ LLM 은 아래 14종으로만 화면을 만듭니다. 목록에 없는 것(그�
 | Card | [ACard](components/ACard.md) |
 | Button | [AButton](components/AButton.md). `confirm`이 있으면 누를 때 [AAlertDialog](components/AAlertDialog.md)로 확인을 받습니다 |
 | TextField | [AInput](components/AInput.md), 여러 줄이면 [ATextarea](components/ATextarea.md) |
+| DateTimeInput | 날짜만이면 [ADatePicker](components/ADatePicker.md), 시간이 들어가면 브라우저 기본 시간 입력 |
+| Slider | [ASlider](components/ASlider.md) |
 | CheckBox | [ACheckbox](components/ACheckbox.md) |
 | ChoicePicker | 선택지 5개 이하면 [ARadioGroup](components/ARadioGroup.md), 더 많거나 여러 개 선택이면 [ASelect](components/ASelect.md) |
 | Switch | [ASwitch](components/ASwitch.md) |
@@ -117,6 +119,7 @@ LLM 은 아래 14종으로만 화면을 만듭니다. 목록에 없는 것(그�
 | Alert | [AAlert](components/AAlert.md) |
 | Badge | [ABadge](components/ABadge.md) |
 | DataTable | [ADataTable](components/ADataTable.md) |
+| Modal | 화면에는 여는 버튼만 두고, 누르면 [ADialog](components/ADialog.md)로 내용을 띄웁니다. 여는 버튼의 action 은 보내지 않습니다 |
 | Divider | 구분선 |
 
 입력 검사 함수 14종(`required`, `email`, `length` 등)도 쓸 수 있습니다. 속성과 작성 규칙은 패키지의 `a2ui/catalog.json` 에 있습니다.

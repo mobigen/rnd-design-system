@@ -11,6 +11,9 @@ import {
   ChoicePickerApi,
   DividerApi,
   TabsApi,
+  SliderApi,
+  DateTimeInputApi as BasicDateTimeInputApi,
+  ModalApi as BasicModalApi,
   BASIC_FUNCTIONS
 } from '@a2ui/web_core/catalogs/basic/v1'
 import { createOpenUrlImplementation } from './openUrl.js'
@@ -133,6 +136,31 @@ const DataTableApi = {
     .describe('여러 행의 같은 항목을 비교하는 표.')
 }
 
+// 기본 DateTimeInput 은 두 enable 값의 기본이 false 라 무엇을 고르는지 흐리다. 값 형식과 함께 설명을 분명히 한다.
+// 렌더러는 날짜만이면 ADatePicker, 시간이 들어가면 브라우저 기본 입력(time, datetime-local)으로 그린다.
+const DateTimeInputApi = {
+  name: 'DateTimeInput',
+  schema: BasicDateTimeInputApi.schema.extend({
+    value: CommonSchemas.DynamicString.describe(
+      '고른 값을 쓸 경로. 보통 {"@path": "/..."}. 형식은 날짜 "2026-12-24", 시간 "14:30", 날짜와 시간 "2026-12-24T14:30". 처음에는 빈 문자열.'
+    ),
+    enableDate: z.boolean().optional().describe('날짜를 고르게 한다. 날짜 입력이면 true 로 준다.'),
+    enableTime: z.boolean().optional().describe('시간을 고르게 한다. 둘 다 없으면 날짜만 고른다.')
+  })
+}
+
+// 기본 Modal 은 제목이 없어 창에 접근성 이름이 붙지 않는다. ADialog 머리글 제목을 쓰도록 title 을 더한다.
+const ModalApi = {
+  name: 'Modal',
+  schema: BasicModalApi.schema.extend({
+    trigger: BasicModalApi.schema.shape.trigger.describe(
+      '화면에 보이는 컴포넌트 id(보통 Button). 누르면 창이 열린다. 이 버튼의 action 은 보내지 않는다.'
+    ),
+    content: BasicModalApi.schema.shape.content.describe('창 안에 그릴 컴포넌트 id(보통 Column).'),
+    title: CommonSchemas.DynamicString.optional().describe('창 제목. 창 안 첫 Text 로 제목을 만들지 말고 이것을 쓴다.')
+  })
+}
+
 // 기본 카탈로그 스키마를 재사용해 web_core 가 바인딩, 검증, 스키마 생성을 그대로 처리하게 한다.
 // 그리기는 Vue 레지스트리(a2ui/vue/registry.js)가 맡는다. 이 목록과 레지스트리는 항상 같아야 한다.
 export const RND_COMPONENT_APIS = [
@@ -149,7 +177,10 @@ export const RND_COMPONENT_APIS = [
   AlertApi,
   BadgeApi,
   SwitchApi,
-  DataTableApi
+  DataTableApi,
+  DateTimeInputApi,
+  SliderApi,
+  ModalApi
 ]
 
 // 카탈로그 문서 머리 정보. a2ui/catalog/catalog.json 을 만들 때 쓴다.

@@ -42,6 +42,7 @@
   - 호스트 옵션 `maxMessageBytes`(메시지 크기 상한), `errorLimit`, `onErrorLimit`(같은 surface 오류 송신 상한).
   - CheckBox 가 `@checks` 오류 문구를 보인다.
   - README 와 시스템 프롬프트에 `callAgentFunction` 처리(`UNKNOWN_FUNCTION` 응답), 카탈로그 밖 함수 금지, `@accessibility` 사용법을 더했다.
+- A2UI 카탈로그에 `DateTimeInput`, `Slider`, `Modal`을 더해 17종이 되었다. 날짜는 `ADatePicker`, 시간이 들어가면 브라우저 기본 입력, 범위 숫자는 `ASlider`, 창은 `ADialog`로 그린다. `Modal`은 여는 버튼의 action 을 보내지 않고 창만 연다. `Modal`에는 창 제목 `title`을 더했다. 작성 규칙과 채점기의 입력 목록도 함께 고쳤다.
 - 문서 사이트 A2UI 데모에 "삭제 확인" 예시를 더했다. 시스템 프롬프트의 작성 예시 3을 그대로 쓴다.
 - A2UI `Button`에 `variant: danger`와 `confirm`(확인 창)을 더했다. `confirm`이 있으면 렌더러가 `AAlertDialog`로 확인을 받은 뒤에만 action 을 보내고, 취소하면 아무것도 보내지 않는다. 작성 규칙, 작성 예시 3(삭제), 채점기 R17(되돌릴 수 없는 동작에 danger 와 confirm 없음)을 함께 더했다.
 - A2UI 에이전트 프롬프트: 작성 예시 2개(입력 폼, 결과 표와 후속 처리)를 `system-prompt.md` 끝에 넣었다. 원본은 `a2ui/catalog/examples.js`이고 `check:a2ui`가 평가 채점기와 같은 규칙으로 검사한다.

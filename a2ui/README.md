@@ -263,6 +263,7 @@ function extractJsonl(text) {
 
 ## 알려진 한계
 
-- 카탈로그는 14종이다. 목록과 속성은 `catalog.json`에서 확인한다.
+- 카탈로그는 17종이다. 목록과 속성은 `catalog.json`에서 확인한다. 공식 Basic Catalog 중 `Image`, `Icon`, `Video`, `AudioPlayer`, `List`는 없다.
+- `DateTimeInput`에 시간이 들어가면 브라우저 기본 입력(`time`, `datetime-local`)으로 그린다. 디자인 시스템에 시간 선택 컴포넌트가 없어서다. 모양은 브라우저마다 다르다.
 - web_core 0.18.0의 `required`는 `null`에 `EXPRESSION_ERROR`를 낸다. 빈 값은 `''`, `[]`, `false`로 둔다.
 - Vue 화면 자동 검사는 없다. 저장소의 `npm run check:a2ui`는 코어(메시지 처리, 바인딩, 검사, 송신 형식)만 확인한다.

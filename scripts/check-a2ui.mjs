@@ -5,7 +5,8 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { NodeResolver, getValue, ResolvedBinding } from '@a2ui/web_core'
-import { createA2uiHost, parseJsonl } from '../a2ui/core/host.js'
+import { createA2uiHost, parseJsonl, validateOutboundMessage } from '../a2ui/core/host.js'
+import { RendererCapabilitiesSchema } from '@a2ui/web_core/v1_0'
 import { RND_COMPONENT_APIS, RND_CATALOG_ID } from '../a2ui/core/catalog.js'
 import { fixtures } from '../a2ui/fixtures/index.js'
 
@@ -21,9 +22,15 @@ async function check(name, fn) {
 const tick = () => new Promise((r) => setTimeout(r, 0))
 const byKey = Object.fromEntries(fixtures.map((f) => [f.key, f]))
 
+// 모든 검사에서 송신 메시지를 v1.0 스키마로 확인한다. 어긋난 메시지는 마지막 검사에서 한꺼번에 보고한다.
+const invalidOutbound = []
 function setup() {
   const sent = []
-  const host = createA2uiHost({ send: (m) => sent.push(m) })
+  const host = createA2uiHost({
+    send: (m) => sent.push(m),
+    validateOutbound: true,
+    onInvalidOutbound: (message, issues) => invalidOutbound.push({ message, issues })
+  })
   const surface = (id) => host.surfaces().find((s) => s.id === id)
   return { host, sent, surface }
 }
@@ -165,6 +172,73 @@ await check('deleteSurface 후 surface 목록에서 빠진다', () => {
   host.apply(byKey.form.messages)
   host.apply({ version: '1.0', deleteSurface: { surfaceId: 'apply' } })
   assert.equal(host.surfaces().length, 0)
+})
+
+await check('Switch: 켜고 끄면 데이터 모델에 들어간다', () => {
+  const { host, surface } = setup()
+  host.apply(byKey.table.messages)
+  const { props, resolver } = findProps(surface('projects'), 'notify')
+  assert.equal(props.value.value, true)
+  props.value.set(false)
+  assert.equal(surface('projects').dataModel.get('/settings/notify'), false)
+  resolver.dispose()
+})
+
+await check('DataTable: rows 는 배열, selection 은 쓰기 가능한 바인딩이다', () => {
+  const { host, surface } = setup()
+  host.apply(byKey.table.messages)
+  const { props, resolver } = findProps(surface('projects'), 'table')
+  assert.equal(props.rows.value.length, 3)
+  assert.equal(typeof props.selection.set, 'function')
+  props.selection.set('P-002')
+  assert.equal(surface('projects').dataModel.get('/selected'), 'P-002')
+  resolver.dispose()
+})
+
+await check('DataTable: 행을 고르기 전에는 상세 보기를 누를 수 없고, 고른 뒤 action 에 코드가 실린다', async () => {
+  const { host, sent, surface } = setup()
+  host.apply(byKey.table.messages)
+  const before = findProps(surface('projects'), 'open')
+  assert.equal(before.props.isValid, false)
+  before.resolver.dispose()
+  host.apply({ version: '1.0', updateDataModel: { surfaceId: 'projects', path: '/selected', value: 'P-003' } })
+  const after = findProps(surface('projects'), 'open')
+  assert.equal(after.props.isValid, true)
+  await after.props.action()
+  await tick()
+  assert.deepEqual(sent.find((m) => m.action)?.action.context, { code: 'P-003', notify: true })
+  after.resolver.dispose()
+})
+
+await check('DataTable: 화면을 그려도 오류 메시지가 나가지 않는다(선택 해제 포함)', async () => {
+  const { host, sent, surface } = setup()
+  host.apply(byKey.table.messages)
+  const table = findProps(surface('projects'), 'table')
+  const open = findProps(surface('projects'), 'open')
+  table.props.selection.set('P-001')
+  table.props.selection.set('')
+  await tick()
+  assert.deepEqual(
+    sent.filter((m) => m.error),
+    []
+  )
+  table.resolver.dispose()
+  open.resolver.dispose()
+})
+
+await check('capabilities 가 v1.0 RendererCapabilities 스키마에 맞다', () => {
+  const { host } = setup()
+  const result = RendererCapabilitiesSchema.safeParse(host.capabilities())
+  assert.ok(result.success, JSON.stringify(result.error?.issues))
+})
+
+await check('송신 스키마 검사가 잘못된 메시지를 잡아낸다', () => {
+  assert.equal(validateOutboundMessage({ version: '1.0', error: { code: 'X', message: 'surfaceId 없음' } }).ok, false)
+  assert.equal(validateOutboundMessage({ version: '1.0', error: { code: 'X', surfaceId: 's', message: 'ok' } }).ok, true)
+})
+
+await check('위 모든 검사에서 보낸 메시지가 v1.0 renderer → agent 스키마에 맞다', () => {
+  assert.equal(invalidOutbound.length, 0, JSON.stringify(invalidOutbound, null, 2).slice(0, 1500))
 })
 
 for (const [status, name, message] of results) console.log(`${status === 'ok' ? '✓' : '✗'} ${name}${message ? `\n    ${message}` : ''}`)

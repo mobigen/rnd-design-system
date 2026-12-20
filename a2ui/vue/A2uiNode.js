@@ -46,9 +46,14 @@ export const A2uiNode = defineComponent({
       if (node.state === 'unknown-type' || (node.state === 'resolved' && !render)) {
         return h('div', { class: 'text-sm text-status-danger-text', role: 'note' }, `표시할 수 없는 항목입니다 (${node.type})`)
       }
-      // 아직 도착하지 않은 자식(점진 렌더링)
+      // 아직 도착하지 않은 자식(점진 렌더링). 대기 중 노드의 type 은 'Placeholder' 라 실제 종류를 알 수 없다.
+      // 그래서 종류별 크기 대신 입력 칸 높이 한 가지로 그린다. ASkeleton 은 보조기기에 감춰지므로
+      // 감싸는 영역에 aria-busy 와 숨김 문구를 둔다(ai/components/ASkeleton.md 규칙).
       if (node.state === 'pending' || node.isPlaceholder) {
-        return h(ASkeleton, { class: 'h-control-md w-full', 'aria-busy': 'true' })
+        return h('div', { 'aria-busy': 'true', 'data-a2ui-pending': node.componentId }, [
+          h(ASkeleton, { variant: 'rect', width: '100%', height: 'var(--control-height-md)' }),
+          h('span', { class: 'sr-only' }, '불러오는 중')
+        ])
       }
       if (!resolved.value) return null
       return render(resolved.value, { renderChild, key: stateKey(node), state, node })

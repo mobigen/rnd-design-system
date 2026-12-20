@@ -1,16 +1,18 @@
 import { h } from 'vue'
-import { isComponentNode } from '@a2ui/web_core'
+import { isComponentNode, isWritable, ResolvedBinding } from '@a2ui/web_core'
 import {
   AAlert,
   ABadge,
   AButton,
   ACard,
   ACheckbox,
+  ADataTable,
   AFormField,
   AInput,
   ALineTabs,
   ARadioGroup,
   ASelect,
+  ASwitch,
   ATextarea
 } from '../../components/index.js'
 import A2uiText from './primitives/A2uiText.vue'
@@ -153,5 +155,28 @@ export const registry = {
 
   Alert: (p) => h(AAlert, { variant: p.variant ?? 'info', title: unwrap(p.title), description: unwrap(p.description) }),
 
-  Badge: (p) => h(ABadge, { tone: p.tone ?? 'default' }, { default: () => unwrap(p.text) })
+  Badge: (p) => h(ABadge, { tone: p.tone ?? 'default' }, { default: () => unwrap(p.text) }),
+
+  // 즉시 적용 설정. 라벨은 ASwitch 기본 슬롯에 넣는다(label prop 이 없다)
+  Switch: (p) =>
+    h(ASwitch, { modelValue: Boolean(unwrap(p.value)), 'onUpdate:modelValue': setterOf(p.value) }, { default: () => unwrap(p.label) }),
+
+  // 행 객체의 rowKey 를 ADataTable 이 요구하는 id 로 옮긴다. 셀은 값을 글자로만 보인다.
+  // selection 이 쓰기 가능한 바인딩일 때만 행을 고를 수 있다(리터럴이면 바꿔도 반영할 곳이 없다).
+  DataTable: (p) => {
+    const rowKey = p.rowKey ?? 'id'
+    const raw = unwrap(p.rows)
+    const rows = (Array.isArray(raw) ? raw : []).filter((r) => r && typeof r === 'object').map((r, i) => ({ ...r, id: r[rowKey] ?? i }))
+    const selectable = p.selection instanceof ResolvedBinding && isWritable(p.selection)
+    return h(ADataTable, {
+      columns: (p.columns ?? []).map(({ key, label, align }) => ({ key, label, align })),
+      rows,
+      selectable,
+      deselectable: selectable,
+      modelValue: selectable ? unwrap(p.selection) || null : null,
+      emptyText: unwrap(p.emptyText) ?? '표시할 항목이 없습니다.',
+      // 선택을 풀면 ADataTable 은 null 을 낸다. required 검사가 null 에 오류를 내므로 '' 로 바꿔 쓴다
+      'onUpdate:modelValue': (v) => setterOf(p.selection)(v ?? '')
+    })
+  }
 }

@@ -1,4 +1,5 @@
 import { MessageProcessor } from '@a2ui/web_core'
+import { RendererToAgentMessageSchema } from '@a2ui/web_core/v1_0'
 import { createRndCatalog } from './catalog.js'
 
 // 에이전트 메시지를 받아 surface 상태를 관리하고, 렌더러 → 에이전트 메시지를 한 통로(send)로 내보낸다.
@@ -7,8 +8,25 @@ import { createRndCatalog } from './catalog.js'
 // send 로 나가는 메시지:
 // - action, callAgentFunction, rendererFunctionResponse: web_core outboundListener 가 v1.0 형식으로 만든다
 // - error: 메시지 처리 중 오류와 렌더링 중 오류(surface.onError) 모두 v1.0 error 형식으로 감싼다
-export function createA2uiHost({ send, catalogs = [createRndCatalog()], onSurfacesChange = () => {} } = {}) {
+//
+// validateOutbound 를 켜면 보내기 전에 v1.0 renderer → agent 스키마로 검사한다. 개발 중 확인용이다.
+// 검사에 실패해도 메시지는 그대로 보낸다. 렌더러가 조용히 버리면 에이전트 쪽에서 원인을 찾기 더 어렵기 때문이다.
+export function createA2uiHost({
+  send,
+  catalogs = [createRndCatalog()],
+  onSurfacesChange = () => {},
+  validateOutbound = false,
+  onInvalidOutbound = (message, issues) => console.warn('[a2ui] v1.0 스키마에 맞지 않는 송신 메시지', message, issues)
+} = {}) {
   if (typeof send !== 'function') throw new TypeError('createA2uiHost: send 함수가 필요합니다.')
+
+  function deliver(message) {
+    if (validateOutbound) {
+      const result = validateOutboundMessage(message)
+      if (!result.ok) onInvalidOutbound(message, result.issues)
+    }
+    send(message)
+  }
 
   const subscriptions = []
   // 렌더링 중 오류는 outboundListener 로 오지 않는다. surface 마다 onError 를 구독해 직접 보낸다.
@@ -17,15 +35,25 @@ export function createA2uiHost({ send, catalogs = [createRndCatalog()], onSurfac
   // 같은 오류가 여러 통로로 온다. 메시지 처리 오류는 outboundListener, surface.onError,
   // processMessagesWithErrors 반환값 세 곳에 모두 나오고, 렌더링 오류는 surface.onError 에만 나온다.
   // 같은 작업 단위(마이크로태스크) 안에서 code, surfaceId, message 가 같으면 한 번만 보낸다.
-  const sentErrors = new Set()
+  //
+  // 통로마다 모양이 다르다. outboundListener 의 VALIDATION_FAILED 에는 v1.0 이 요구하는 path 가 없고
+  // (details 만 있다), surface.onError 쪽에는 path 가 있다. 그래서 바로 보내지 않고 작업 단위가 끝날 때
+  // 같은 오류 중 v1.0 스키마에 맞는 것을 골라 보낸다. 맞는 것이 없으면 처음 온 것을 보낸다.
+  // 이 때문에 오류는 action 과 달리 마이크로태스크 하나만큼 늦게 나간다.
+  const pendingErrors = new Map()
   function sendOnce(message) {
-    if (!message?.error) return send(message)
+    if (!message?.error) return deliver(message)
     const { code, surfaceId, message: text } = message.error
     const key = `${code}|${surfaceId}|${text}`
-    if (sentErrors.has(key)) return
-    if (sentErrors.size === 0) queueMicrotask(() => sentErrors.clear())
-    sentErrors.add(key)
-    send(message)
+    const current = pendingErrors.get(key)
+    if (current && (current.valid || !validateOutboundMessage(message).ok)) return
+    if (pendingErrors.size === 0) queueMicrotask(flushErrors)
+    pendingErrors.set(key, { message, valid: validateOutboundMessage(message).ok })
+  }
+  function flushErrors() {
+    const list = [...pendingErrors.values()]
+    pendingErrors.clear()
+    for (const { message } of list) deliver(message)
   }
 
   const processor = new MessageProcessor(catalogs, undefined, {
@@ -83,4 +111,11 @@ export function parseJsonl(text) {
         throw new SyntaxError(`JSONL ${index + 1}번째 줄을 읽을 수 없습니다: ${e.message}`)
       }
     })
+}
+
+// v1.0 renderer → agent 메시지 스키마 검사. issues 는 '경로: 문구' 문자열 배열이다.
+export function validateOutboundMessage(message) {
+  const result = RendererToAgentMessageSchema.safeParse(message)
+  if (result.success) return { ok: true, issues: [] }
+  return { ok: false, issues: result.error.issues.map((i) => `${i.path.join('/') || '(root)'}: ${i.message}`) }
 }

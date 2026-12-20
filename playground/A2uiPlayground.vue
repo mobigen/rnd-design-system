@@ -12,10 +12,17 @@ const applied = ref([])
 const jsonl = ref('')
 const parseError = ref('')
 const dataModels = ref('{}')
+// v1.0 스키마에 맞지 않는 송신 메시지 수. 0이 아니면 렌더러나 web_core 쪽을 고쳐야 한다
+const invalidCount = ref(0)
 
 const host = useA2uiHost({
   send: (message) => {
     outbound.value = [message, ...outbound.value]
+  },
+  validateOutbound: true,
+  onInvalidOutbound: (message, issues) => {
+    invalidCount.value++
+    console.warn('[a2ui] v1.0 스키마에 맞지 않는 송신 메시지', message, issues)
   }
 })
 const { surfaces } = host
@@ -43,6 +50,7 @@ function applyJsonl() {
 function reset() {
   for (const s of surfaces.value) host.apply({ version: '1.0', deleteSurface: { surfaceId: s.id } })
   outbound.value = []
+  invalidCount.value = 0
   applied.value = []
   readDataModels()
 }
@@ -73,6 +81,9 @@ function reset() {
 
     <section class="flex flex-col gap-4">
       <ACard title="송신 메시지" description="렌더러 → 에이전트 (최신순)" width="100%">
+        <p data-testid="schema-status" class="mb-2 text-sm" :class="invalidCount ? 'text-status-danger-text' : 'text-text-tertiary'">
+          v1.0 스키마 위반 {{ invalidCount }}건
+        </p>
         <ACodeBlock
           data-testid="outbound"
           :code="outbound.length ? JSON.stringify(outbound, null, 2) : '없음'"

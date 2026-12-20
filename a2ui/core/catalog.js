@@ -53,6 +53,40 @@ const BadgeApi = {
     .describe('짧은 상태나 분류 표시.')
 }
 
+const SwitchApi = {
+  name: 'Switch',
+  schema: z
+    .object({
+      label: CommonSchemas.DynamicString,
+      value: CommonSchemas.DynamicBoolean
+    })
+    .describe('켜고 끄면 바로 적용되는 설정. 제출 전에 확인을 받는 동의는 CheckBox 를 쓴다.')
+}
+
+// 읽기 전용 표. 셀 안에 다른 컴포넌트를 넣지 않는다(디자인 시스템 셀 슬롯은 ID 참조 모델로 옮기기 어렵다).
+const DataTableApi = {
+  name: 'DataTable',
+  schema: z
+    .object({
+      columns: z
+        .array(
+          z.object({
+            key: z.string().describe('행 객체에서 값을 읽을 키'),
+            label: z.string(),
+            align: z.enum(['left', 'right', 'center']).optional().describe('숫자 열은 right')
+          })
+        )
+        .min(1),
+      rows: CommonSchemas.DynamicValue.describe('행 객체 배열. 보통 {"@path": "/..."} 로 데이터 모델의 배열을 가리킨다.'),
+      rowKey: z.string().optional().describe('행을 구분하는 키. 기본값 id'),
+      selection: CommonSchemas.DynamicValue.optional().describe(
+        '고른 행의 키를 쓸 경로. {"@path": "/..."} 로 주면 한 행을 고를 수 있고, 없으면 읽기 전용이다.'
+      ),
+      emptyText: CommonSchemas.DynamicString.optional()
+    })
+    .describe('여러 행의 같은 항목을 비교하는 표.')
+}
+
 // 기본 카탈로그 스키마를 재사용해 web_core 가 바인딩, 검증, 스키마 생성을 그대로 처리하게 한다.
 // 그리기는 Vue 레지스트리(a2ui/vue/registry.js)가 맡는다. 이 목록과 레지스트리는 항상 같아야 한다.
 export const RND_COMPONENT_APIS = [
@@ -67,7 +101,9 @@ export const RND_COMPONENT_APIS = [
   DividerApi,
   TabsApi,
   AlertApi,
-  BadgeApi
+  BadgeApi,
+  SwitchApi,
+  DataTableApi
 ]
 
 export function createRndCatalog() {

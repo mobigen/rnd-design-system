@@ -1,7 +1,7 @@
 # A2UI 접목 PoC 설계 초안
 
 - 작성일: 2026-12-20
-- 상태: 1단계 완료, 2단계 일부 선반영 (17절)
+- 상태: 2단계 완료 (17, 18절). 다음은 3단계(카탈로그 자동 생성, 배포 진입점)
 - 대상: `@mobigen/rnd-design-system` v0.2.0
 
 ---
@@ -264,6 +264,8 @@ playground/a2ui/    JSONL 붙여넣기 → 렌더링 → 송신 메시지 로그
 2. v1.0 `action`, `error`, `callAgentFunction`의 세부 필드 (스펙 원문 검증 필요)
 3. `a2uiRendererCapabilities`의 정확한 메시지 구조와 전송 방식별 metadata 위치
 4. `@agnosticui/a2ui-vue`의 구현 방식과 라이선스 (참고 자료로 쓸 경우)
+5. web_core 0.18.0 `required`가 `null`, 값 없음에 `EXPRESSION_ERROR`를 내는 것이 스펙 의도인지 구현 문제인지 (18.3절)
+6. web_core `outboundListener`의 `VALIDATION_FAILED`에 `path`가 없는 것이 알려진 문제인지 (18.3절)
 
 ## 15. 결정 필요 사항
 
@@ -397,6 +399,41 @@ scripts/check-a2ui.mjs 브라우저 없는 검사 11건 (`npm run check:a2ui`, `
   - 송신 메시지의 v1.0 JSON Schema 검증
   - 대기 중 표시(스켈레톤) 크기를 컴포넌트 종류에 맞추기
 - Vue 화면 자동 검사는 여전히 없다. 테스트 러너 도입 여부(15절)는 결정이 필요하다.
+
+## 18. 2단계 결과 (2026-12-20)
+
+### 18.1 추가한 것
+
+| 항목 | 내용 |
+|---|---|
+| `Switch` | `ASwitch`. `label`(기본 슬롯), `value` 양방향 바인딩. rnd 전용 |
+| `DataTable` | `ADataTable` 읽기 전용. `columns`(key, label, align), `rows`(데이터 모델 배열), `rowKey`(기본 `id`), `selection`(쓰기 가능한 바인딩일 때만 한 행 선택), `emptyText` |
+| 송신 스키마 검사 | `createA2uiHost({ validateOutbound: true })`이면 보내기 전에 web_core `RendererToAgentMessageSchema`(v1.0)로 검사한다. 어긋나도 보내고 `onInvalidOutbound`로 알린다. 플레이그라운드는 켜 두고 위반 건수를 보인다 |
+| 대기 표시 | `ASkeleton` rect(입력 칸 높이)를 `aria-busy` 영역과 숨김 문구 "불러오는 중"으로 감쌌다 |
+| fixture 6 | 과제 표 선택, 알림 스위치, 선택한 행 코드를 싣는 action |
+| `check:a2ui` | 18건. 모든 검사의 송신 메시지를 v1.0 스키마로 확인하고, capabilities 도 `RendererCapabilitiesSchema`로 확인한다 |
+
+카탈로그는 14종이 되었다. 6.2절 13종은 모두 들어갔고 `Alert`, `Badge`, `Switch`, `DataTable`은 rnd 전용이다.
+
+### 18.2 하지 않은 것과 이유
+
+- **종류별 대기 표시 크기:** 대기 중 노드의 `type`은 `'Placeholder'`라 실제 종류를 알 수 없다. 한 가지 크기로 그린다.
+- **DataTable 여러 행 선택, 셀 안 컴포넌트:** 6.2절 제한 그대로다.
+- **`Card` `title`·`description`, `Button` `size`·`loading`:** 기본 카탈로그 스키마를 그대로 쓰고 있어 받지 않는다. 3단계 카탈로그 설계에서 정한다.
+
+### 18.3 2단계에서 새로 발견한 것
+
+| # | 발견 | 반영 |
+|---|---|---|
+| 12 | web_core `outboundListener`가 보내는 `VALIDATION_FAILED`에는 v1.0이 요구하는 `path`가 없어 스키마 검사에 걸린다. 같은 오류가 `surface.onError`로도 오는데 그쪽에는 `path`가 있다 | 호스트가 같은 오류 묶음에서 스키마에 맞는 쪽을 골라 보낸다. 그래서 오류는 마이크로태스크 하나만큼 늦게 나간다 |
+| 13 | `required`는 `''`, `[]`는 무효로 보지만 `null`, 값 없음에는 무효와 함께 **`EXPRESSION_ERROR`를 에이전트로 보낸다** | "고르지 않음"은 `''`로 둔다. fixture 초기값을 `''`로 하고, `DataTable` 선택 해제(`null`)는 `''`로 바꿔 쓴다. 카탈로그 `instructions`에도 적는다(3단계) |
+| 14 | 접근성 검사 도구에서 `ADataTable` 일부 열 머리글 이름이 비어 보였다 | DOM 에는 글자가 있다. 8번과 같은 도구 표시 문제로 판단한다. 스크린 리더 확인은 **확인 필요** |
+
+### 18.4 3단계로 넘길 것
+
+- `scripts/build-a2ui-catalog.mjs`: `RND_COMPONENT_APIS`에서 카탈로그 JSON 과 `instructions`를 만든다. 5번(선택 이메일), 13번(`''` 사용) 규칙을 `instructions`에 넣는다.
+- 배포 진입점 `@mobigen/rnd-design-system/a2ui`와 동적 import 분리(16.4절 번들 크기).
+- 10번(`UNKNOWN_COMPONENT_TYPE`이 그릴 때만 나옴)을 메시지 처리 단계로 당길 수 있는지 확인.
 
 ## 참고 자료
 

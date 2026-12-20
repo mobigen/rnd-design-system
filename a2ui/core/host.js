@@ -94,7 +94,11 @@ export function createA2uiHost({
     // 오류는 outboundListener 로 이미 send 되었으므로, 반환값은 호출부 확인용으로만 돌려준다.
     apply(input) {
       const messages = typeof input === 'string' ? parseJsonl(input) : input
-      return processor.processMessagesWithErrors(messages)
+      const list = Array.isArray(messages) ? messages : [messages]
+      // 앞 메시지가 만든 surface 의 데이터를 다음 메시지 변환에 써야 하므로 하나씩 처리한다
+      return list.flatMap((message) =>
+        processor.processMessagesWithErrors([liftNestedUpdate(message, (id) => processor.model.surfacesMap.get(id))])
+      )
     },
     dispose() {
       subscriptions.forEach((s) => s.unsubscribe())
@@ -103,6 +107,29 @@ export function createA2uiHost({
       processor.dispose()
     }
   }
+}
+
+// web_core 0.18.0 은 updateDataModel 이 배열, 객체 안쪽(/projects/1/progress)을 고치면 데이터를 제자리에서 바꾼다.
+// 상위 경로(/projects)에 묶인 컴포넌트는 이전 값과 새 값이 같은 객체라 바뀌지 않은 것으로 보고 다시 그리지 않는다.
+// 그래서 안쪽 경로 수정은 맨 위 경로 값을 복사해 고친 뒤 통째로 바꾸는 메시지로 바꿔 처리한다.
+// 값이 없는 수정(삭제), 이스케이프가 든 경로, 아직 없는 surface 나 값은 원래 메시지 그대로 둔다.
+function liftNestedUpdate(message, findSurface) {
+  const update = message?.updateDataModel
+  if (!update || typeof update.path !== 'string' || !('value' in update) || update.path.includes('~')) return message
+  const keys = update.path.split('/').filter(Boolean)
+  if (keys.length < 2) return message
+  const surface = findSurface(update.surfaceId)
+  const top = `/${keys[0]}`
+  const current = surface?.dataModel.get(top)
+  if (current === null || typeof current !== 'object') return message
+  const next = structuredClone(current)
+  let cursor = next
+  for (const key of keys.slice(1, -1)) {
+    if (cursor[key] === null || typeof cursor[key] !== 'object') return message
+    cursor = cursor[key]
+  }
+  cursor[keys.at(-1)] = update.value
+  return { ...message, updateDataModel: { ...update, path: top, value: next } }
 }
 
 // 한 줄에 메시지 하나(JSONL). 빈 줄은 건너뛴다. 잘못된 줄은 몇 번째 줄인지 알려 준다.

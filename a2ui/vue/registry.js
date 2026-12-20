@@ -157,7 +157,8 @@ export const registry = {
 
   Alert: (p) => h(AAlert, { variant: p.variant ?? 'info', title: unwrap(p.title), description: unwrap(p.description) }),
 
-  Badge: (p) => h(ABadge, { tone: p.tone ?? 'default' }, { default: () => unwrap(p.text) }),
+  // Column 은 자식을 가로로 늘린다(items-stretch). 배지가 한 줄 막대처럼 늘어나지 않게 글자 너비로 둔다.
+  Badge: (p) => h(ABadge, { tone: p.tone ?? 'default', class: 'w-fit' }, { default: () => unwrap(p.text) }),
 
   // 즉시 적용 설정. 라벨은 ASwitch 기본 슬롯에 넣는다(label prop 이 없다)
   Switch: (p) =>

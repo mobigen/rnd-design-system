@@ -58,7 +58,9 @@
     "release:check": "npm run format:check:code && npm run check:tokens && npm run check:types && npm run check:ai && npm run check:a2ui && npm pack --dry-run",
     "format:check:code": "prettier --check \"**/*.{js,mjs,vue,css}\"",
     "check:a2ui": "node scripts/build-a2ui-catalog.mjs --check && node scripts/check-a2ui.mjs",
-    "build:a2ui": "node scripts/build-a2ui-catalog.mjs"
+    "build:a2ui": "node scripts/build-a2ui-catalog.mjs",
+    "eval:a2ui:generate": "node scripts/eval-a2ui-generate.mjs",
+    "eval:a2ui": "node scripts/eval-a2ui.mjs"
   },
   "peerDependencies": {
     "tailwindcss": "^4.3.0",

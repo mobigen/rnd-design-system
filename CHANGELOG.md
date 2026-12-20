@@ -26,10 +26,13 @@
 - `ATagInput`: `maxReachedLabel`. 최대 개수에 닿으면 입력칸을 읽기 전용으로 바꾸고 알린다.
 - `AFileUpload`: `ariaLabel`, `requiredLabel`. 여러 파일을 받을 때 같은 이름의 파일은 `reject`(사유 `duplicate`)로 거절한다.
 - A2UI 렌더러 PoC `@mobigen/rnd-design-system/a2ui`. 에이전트가 보낸 A2UI v1.0 메시지를 디자인 시스템 컴포넌트로 그린다. 카탈로그는 14종이고, 에이전트에 줄 카탈로그 문서 `a2ui/catalog.json`(작성 규칙 포함), 프레임워크와 무관한 `a2ui/core`, 확인용 `a2ui/fixtures`도 내보낸다. `@a2ui/web_core`(~0.18.0)와 `zod`는 선택 peer 의존성이라 A2UI를 쓰지 않는 과제는 설치하지 않아도 된다. 사용법은 `a2ui/README.md`, 설계와 한계는 `A2UI_POC_DESIGN.md`에 있다. 저장소에서는 `npm run build:a2ui`, `npm run check:a2ui`(`release:check`에 포함)를 쓰고, 카탈로그 개발 서버의 `/a2ui.html`에서 확인한다.
+- A2UI LLM 평가 도구. `eval/a2ui/`의 시나리오 10개를 `npm run eval:a2ui:generate`(Claude API)로 생성하고 `npm run eval:a2ui`로 스키마, 렌더, 작성 규칙을 채점한다. 패키지에는 넣지 않는다.
 - 문서 사이트를 https://rnd-design-system.pages.dev/ (Cloudflare Pages)에 공개한다. GitHub Pages 용 워크플로 `.github/workflows/docs.yml` 도 두며, 하위 경로는 빌드할 때 `DOCS_BASE` 로 준다.
 
 ### 변경
 
+- A2UI 렌더러: `updateDataModel`이 배열, 객체 안쪽 경로를 고쳐도 상위 경로에 묶인 컴포넌트(`DataTable` rows 등)가 다시 그려진다. web_core 0.18.0 이 값을 제자리에서 바꿔 변경을 놓치던 문제를 호스트에서 피한다.
+- A2UI 렌더러: `Column` 안 `Badge`가 화면 폭으로 늘어나지 않는다.
 - `ADataTable`: 밀도별 행 높이를 최소 높이로 바꾼다. 한 줄 행은 높이가 그대로이고, 두 줄 셀은 행이 늘어난다.
 - `ALineTabs`: 탭이 폭을 넘치면 잘리지 않고 가로로 스크롤한다. 선택된 탭은 보이는 위치로 옮긴다.
 - `ACommand`: 입력창 글자를 11px에서 목록 항목과 같은 13px로 키운다.

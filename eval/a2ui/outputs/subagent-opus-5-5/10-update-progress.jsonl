@@ -1,0 +1,2 @@
+{"version":"1.0","updateDataModel":{"surfaceId":"projects","path":"/projects/1/progress","value":"60%"}}
+{"version":"1.0","updateComponents":{"surfaceId":"projects","components":[{"id":"root","component":"Column","children":["title","progressNotice","table","notify","open"]},{"id":"progressNotice","component":"Alert","variant":"success","title":"진행률이 갱신되었습니다","description":"P-002 문서 요약 서비스의 진행률이 60%로 바뀌었습니다."}]}}

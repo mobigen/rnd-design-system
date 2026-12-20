@@ -4,7 +4,7 @@
 // 확인하지 않는 것: Vue 화면(플레이그라운드 a2ui.html 에서 확인), 실제 LLM 출력(4단계)
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { NodeResolver, getValue, ResolvedBinding } from '@a2ui/web_core'
+import { NodeResolver, getValue, ResolvedBinding, effect } from '@a2ui/web_core'
 import { createA2uiHost, parseJsonl, validateOutboundMessage } from '../a2ui/core/host.js'
 import { RendererCapabilitiesSchema } from '@a2ui/web_core/v1_0'
 import { RND_COMPONENT_APIS, RND_CATALOG_ID } from '../a2ui/core/catalog.js'
@@ -224,6 +224,24 @@ await check('DataTable: 화면을 그려도 오류 메시지가 나가지 않는
   )
   table.resolver.dispose()
   open.resolver.dispose()
+})
+
+// 4단계 평가에서 찾은 문제: web_core 0.18.0 은 안쪽 경로 수정 뒤 상위 경로 바인딩을 다시 내지 않는다(host 가 바꿔 처리)
+await check('updateDataModel 로 표 행 안쪽 값을 고치면 rows 바인딩이 새 값으로 다시 나온다', () => {
+  const { host, surface } = setup()
+  host.apply(byKey.table.messages)
+  const { props, resolver } = findProps(surface('projects'), 'table')
+  assert.ok(props.rows instanceof ResolvedBinding)
+  const table = getValue(resolver.rootNode)
+    .props.peek()
+    .children.find((c) => c.componentId === 'table')
+  const seen = []
+  const stop = effect(() => seen.push(getValue(table.props).rows.value[1].progress))
+  host.apply({ version: '1.0', updateDataModel: { surfaceId: 'projects', path: '/projects/1/progress', value: '60%' } })
+  host.apply({ version: '1.0', updateDataModel: { surfaceId: 'projects', path: '/projects/1/progress', value: '70%' } })
+  stop()
+  resolver.dispose()
+  assert.deepEqual(seen, ['45%', '60%', '70%'])
 })
 
 await check('rejectUnknownComponents: 카탈로그에 없는 컴포넌트가 든 메시지를 처리 단계에서 거절한다', async () => {

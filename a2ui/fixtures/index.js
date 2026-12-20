@@ -184,7 +184,7 @@ export const fixtures = [
           },
           components: [
             { id: 'root', component: 'Column', children: ['title', 'table', 'notify', 'open'] },
-            { id: 'title', component: 'Text', text: '진행 중인 과제', variant: 'heading' },
+            { id: 'title', component: 'Text', text: '진행 중인 과제', variant: 'title' },
             {
               id: 'table',
               component: 'DataTable',

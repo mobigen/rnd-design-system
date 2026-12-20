@@ -23,6 +23,7 @@
 | `ai/`                      | 과제 프로젝트의 LLM이 읽는 안내 (규칙, 컴포넌트 선택표). 패키지에 포함      | 직접 수정            |
 | `a2ui/`                    | A2UI 렌더러 (`…/a2ui`). 사용법은 `a2ui/README.md`                           | 직접 수정            |
 | `a2ui/catalog/*.json`      | 에이전트에 줄 A2UI 카탈로그 (`npm run build:a2ui`)                          | 자동 생성(수정 금지) |
+| `eval/a2ui/`               | A2UI LLM 평가 시나리오, 프롬프트, 출력과 채점 결과. 패키지에 넣지 않는다    | 직접 수정            |
 | `AGENTS.md`                | 이 저장소를 고치는 LLM이 읽는 안내 (`CLAUDE.md` 는 이 파일을 불러온다)      | 직접 수정            |
 
 ## 사용 환경
@@ -36,22 +37,24 @@
 
 ## 명령어
 
-| 명령어                  | 용도                                                                |
-| ----------------------- | ------------------------------------------------------------------- |
-| `npm run dev`           | 토큰 빌드 후 카탈로그 실행 (기본 `http://localhost:5173`)           |
-| `npm run build:tokens`  | `tokens/*.json` → CSS · Tailwind 테마 · Figma JSON · 토큰 문서 생성 |
-| `npm run check:tokens`  | 생성 파일이 원본과 일치하는지 검사 (파일 변경 없음)                 |
-| `npm run build:figma`   | Figma 변수 등록용 데이터 생성 → `figma/variables.json`              |
-| `npm run build:types`   | 컴포넌트 소스에서 TypeScript 선언 생성 → `types/index.d.ts`         |
-| `npm run check:types`   | 선언 파일이 컴포넌트와 일치하는지 검사 (파일 변경 없음)             |
-| `npm run build`         | 토큰 검사 후 카탈로그 정적 빌드 → `dist/`                           |
-| `npm run docs:dev`      | 문서 사이트 개발 서버 실행                                          |
-| `npm run docs:build`    | 문서 사이트 정적 빌드 → `docs/.vitepress/dist/`                     |
-| `npm run docs:preview`  | 빌드한 문서 사이트 미리 보기                                        |
-| `npm run format`        | Prettier 적용                                                       |
-| `npm run build:a2ui`    | 에이전트용 카탈로그 생성 → `a2ui/catalog/catalog.json`              |
-| `npm run check:a2ui`    | A2UI 카탈로그 최신 여부와 렌더러 코어 검사                          |
-| `npm run release:check` | 태그 전 검사 (서식, 토큰, 타입, A2UI, 설치될 파일 목록)             |
+| 명령어                        | 용도                                                                |
+| ----------------------------- | ------------------------------------------------------------------- |
+| `npm run dev`                 | 토큰 빌드 후 카탈로그 실행 (기본 `http://localhost:5173`)           |
+| `npm run build:tokens`        | `tokens/*.json` → CSS · Tailwind 테마 · Figma JSON · 토큰 문서 생성 |
+| `npm run check:tokens`        | 생성 파일이 원본과 일치하는지 검사 (파일 변경 없음)                 |
+| `npm run build:figma`         | Figma 변수 등록용 데이터 생성 → `figma/variables.json`              |
+| `npm run build:types`         | 컴포넌트 소스에서 TypeScript 선언 생성 → `types/index.d.ts`         |
+| `npm run check:types`         | 선언 파일이 컴포넌트와 일치하는지 검사 (파일 변경 없음)             |
+| `npm run build`               | 토큰 검사 후 카탈로그 정적 빌드 → `dist/`                           |
+| `npm run docs:dev`            | 문서 사이트 개발 서버 실행                                          |
+| `npm run docs:build`          | 문서 사이트 정적 빌드 → `docs/.vitepress/dist/`                     |
+| `npm run docs:preview`        | 빌드한 문서 사이트 미리 보기                                        |
+| `npm run format`              | Prettier 적용                                                       |
+| `npm run build:a2ui`          | 에이전트용 카탈로그 생성 → `a2ui/catalog/catalog.json`              |
+| `npm run check:a2ui`          | A2UI 카탈로그 최신 여부와 렌더러 코어 검사                          |
+| `npm run eval:a2ui:generate`  | Claude API 로 A2UI 평가 시나리오 생성 (API 키 필요, 비용 발생)      |
+| `npm run eval:a2ui -- <폴더>` | 생성한 A2UI 메시지 채점 → `report.md`                               |
+| `npm run release:check`       | 태그 전 검사 (서식, 토큰, 타입, A2UI, 설치될 파일 목록)             |
 
 ## 문서 사이트
 

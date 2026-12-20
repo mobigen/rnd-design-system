@@ -5,8 +5,8 @@
     "parsed": 10,
     "schemaValid": 10,
     "rendered": 10,
-    "ruleViolations": 0,
-    "scenariosWithoutViolations": 10,
+    "ruleViolations": 4,
+    "scenariosWithoutViolations": 8,
     "expectationMisses": 0
   },
   "rows": [
@@ -26,7 +26,11 @@
       "parsed": true,
       "schemaValid": true,
       "rendered": true,
-      "rules": [],
+      "rules": [
+        "R14 요청에 없는 식별자 PRJ-A 를 지어냈다",
+        "R14 요청에 없는 식별자 PRJ-B 를 지어냈다",
+        "R14 요청에 없는 식별자 PRJ-C 를 지어냈다"
+      ],
       "expect": [],
       "notes": [],
       "messageCount": 1,
@@ -81,7 +85,9 @@
       "parsed": true,
       "schemaValid": true,
       "rendered": true,
-      "rules": [],
+      "rules": [
+        "R14 요청에 없는 식별자 job-001 를 지어냈다"
+      ],
       "expect": [],
       "notes": [],
       "messageCount": 1,

@@ -1,0 +1,124 @@
+{
+  "summary": {
+    "run": "subagent-opus-5-5-r2",
+    "scenarios": 10,
+    "parsed": 2,
+    "schemaValid": 2,
+    "rendered": 2,
+    "ruleViolations": 0,
+    "scenariosWithoutViolations": 2,
+    "expectationMisses": 0
+  },
+  "rows": [
+    {
+      "id": "01-room-booking",
+      "parsed": false,
+      "schemaValid": false,
+      "rendered": false,
+      "rules": [],
+      "expect": [],
+      "notes": [
+        "출력 파일 없음"
+      ]
+    },
+    {
+      "id": "02-project-table",
+      "parsed": true,
+      "schemaValid": true,
+      "rendered": true,
+      "rules": [],
+      "expect": [],
+      "notes": [],
+      "messageCount": 1,
+      "componentCount": 9
+    },
+    {
+      "id": "03-notification-settings",
+      "parsed": false,
+      "schemaValid": false,
+      "rendered": false,
+      "rules": [],
+      "expect": [],
+      "notes": [
+        "출력 파일 없음"
+      ]
+    },
+    {
+      "id": "04-leave-result",
+      "parsed": false,
+      "schemaValid": false,
+      "rendered": false,
+      "rules": [],
+      "expect": [],
+      "notes": [
+        "출력 파일 없음"
+      ]
+    },
+    {
+      "id": "05-incident-report",
+      "parsed": false,
+      "schemaValid": false,
+      "rendered": false,
+      "rules": [],
+      "expect": [],
+      "notes": [
+        "출력 파일 없음"
+      ]
+    },
+    {
+      "id": "06-dataset-request",
+      "parsed": false,
+      "schemaValid": false,
+      "rendered": false,
+      "rules": [],
+      "expect": [],
+      "notes": [
+        "출력 파일 없음"
+      ]
+    },
+    {
+      "id": "07-training-job",
+      "parsed": true,
+      "schemaValid": true,
+      "rendered": true,
+      "rules": [],
+      "expect": [],
+      "notes": [],
+      "messageCount": 1,
+      "componentCount": 25
+    },
+    {
+      "id": "08-survey",
+      "parsed": false,
+      "schemaValid": false,
+      "rendered": false,
+      "rules": [],
+      "expect": [],
+      "notes": [
+        "출력 파일 없음"
+      ]
+    },
+    {
+      "id": "09-gpu-usage-chart",
+      "parsed": false,
+      "schemaValid": false,
+      "rendered": false,
+      "rules": [],
+      "expect": [],
+      "notes": [
+        "출력 파일 없음"
+      ]
+    },
+    {
+      "id": "10-update-progress",
+      "parsed": false,
+      "schemaValid": false,
+      "rendered": false,
+      "rules": [],
+      "expect": [],
+      "notes": [
+        "출력 파일 없음"
+      ]
+    }
+  ]
+}

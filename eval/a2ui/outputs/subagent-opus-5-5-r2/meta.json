@@ -1,0 +1,7 @@
+{
+  "model": "claude-opus-5-5",
+  "run": "subagent-opus-5-5-r2",
+  "date": "2026-12-20",
+  "method": "subagent-opus-5-5 와 같은 방법. instructions 에 식별자를 지어내지 않는 규칙을 넣은 뒤, 첫 실행에서 식별자를 지어낸 02, 07 만 다시 생성했다.",
+  "limits": "시나리오 2개만 돌렸다. report.md 의 나머지 8개는 출력 파일이 없어 실패로 나온다."
+}

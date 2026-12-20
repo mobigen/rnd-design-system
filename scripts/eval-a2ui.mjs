@@ -165,6 +165,26 @@ function ruleViolations(surface, outputMessages, isUpdate) {
   return v
 }
 
+// R14 지어낸 식별자. 영문으로 시작하는 코드 모양 글(PRJ-A, job-001, P002)이 데이터 모델이나 액션 context 에 있는데
+// 요청과 맥락 메시지 어디에도 없으면 센다. 모양으로 고르는 근사치라 놓치거나 잘못 잡을 수 있다.
+const ID_SHAPE = /^[A-Za-z]+(?:[-_][A-Za-z0-9]+)+$|^[A-Za-z]+\d+$/
+function inventedIds(scenario, outputMessages) {
+  const known = scenario.request + JSON.stringify(scenario.context ?? [])
+  const found = new Set()
+  const collect = (value) => {
+    if (typeof value === 'string') {
+      if (ID_SHAPE.test(value) && !known.includes(value)) found.add(value)
+    } else if (Array.isArray(value)) value.forEach(collect)
+    else if (value && typeof value === 'object' && !('@path' in value)) Object.values(value).forEach(collect)
+  }
+  for (const m of outputMessages) {
+    collect(m.createSurface?.dataModel)
+    collect(m.updateDataModel?.value)
+    for (const c of [...(m.createSurface?.components ?? []), ...(m.updateComponents?.components ?? [])]) collect(c.action?.event?.context)
+  }
+  return [...found].map((id) => `R14 요청에 없는 식별자 ${id} 를 지어냈다`)
+}
+
 // 시나리오별 기대 조건
 function expectationMisses(scenario, surface, outputMessages) {
   const e = scenario.expect ?? {}
@@ -280,7 +300,7 @@ for (const scenario of scenarios) {
     continue
   }
   row.componentCount = surface.components.size
-  row.rules = ruleViolations(surface, messages, Boolean(scenario.context))
+  row.rules = [...ruleViolations(surface, messages, Boolean(scenario.context)), ...inventedIds(scenario, messages)]
   row.expect = expectationMisses(scenario, surface, messages)
 }
 

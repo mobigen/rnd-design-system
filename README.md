@@ -101,6 +101,10 @@ git push origin v0.3.0
 
 한 번 올린 태그는 옮기거나 지우지 않습니다. 이미 설치한 과제의 lock 파일이 그 태그의 커밋을 가리키기 때문입니다. 잘못 배포했으면 다음 패치 버전으로 고칩니다.
 
+### 문서 사이트
+
+문서 사이트는 GitHub Pages(<https://docs.iris.tools/rnd-design-system/>)에 있습니다. `main` 에 push 하면 `.github/workflows/docs.yml` 이 빌드해서 1 ~ 2분 안에 배포합니다. 저장소 Settings > Pages 의 Source 는 "GitHub Actions" 여야 합니다. 배포 결과는 저장소 Actions 탭의 Docs 에서 봅니다.
+
 `package.json` 의 `private: true` 는 레지스트리에 실수로 올리는 것을 막는 설정이며 Git 태그 설치에는 영향이 없습니다.
 
 ## 문서

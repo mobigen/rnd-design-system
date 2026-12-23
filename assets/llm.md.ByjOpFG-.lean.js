@@ -1,0 +1,1 @@
+import{y as s,b as i,d as t,I as e}from"./chunks/framework.C1BIbMux.js";const c=JSON.parse('{"title":"LLM으로 화면 만들기","description":"","frontmatter":{},"headers":[],"relativePath":"llm.md","filePath":"llm.md"}'),l={name:"llm.md"};function n(d,a,h,p,r,o){return i(),t("div",null,[...a[0]||(a[0]=[e("",8)])])}const E=s(l,[["render",n]]);export{c as __pageData,E as default};

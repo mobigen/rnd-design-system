@@ -39,9 +39,11 @@
   --color-amber-100: #ffdfb1;
   --color-amber-600: #da950b;
   --color-amber-700: #a45f00;
+  --color-amber-800: #855000;
   --color-amber-900: #5a3500; /* 다크 테마의 상태 배경용 */
   --color-red-50: #ffedeb;
   --color-red-100: #fed2cd;
+  --color-red-500: #bf4040;
   --color-red-600: #cc272e;
   --color-red-700: #a50d1c;
   --color-red-900: #5c0a12; /* 다크 테마의 상태 배경용 */
@@ -54,34 +56,74 @@
   /* Primitive / Badge hues, 4 steps each */
   --color-blue-50: #e7f2fe;
   --color-blue-100: #c8e1fe;
+
+  /* Primitive / Cover hues (글 카드 색 면용 300 단계) */
+  --color-blue-300: #9ccbfb;
+
+  /* Primitive / Badge hues, 4 steps each */
   --color-blue-700: #015093;
   --color-blue-900: #072747;
   --color-indigo-50: #edf0ff;
   --color-indigo-100: #d5dcff;
+
+  /* Primitive / Cover hues (글 카드 색 면용 300 단계) */
+  --color-indigo-300: #aab6fd;
+
+  /* Primitive / Badge hues, 4 steps each */
   --color-indigo-700: #3f439a;
   --color-indigo-900: #1e2248;
   --color-purple-50: #f4edfe;
   --color-purple-100: #e7d5ff;
+
+  /* Primitive / Cover hues (글 카드 색 면용 300 단계) */
+  --color-purple-300: #cfb0fb;
+
+  /* Primitive / Badge hues, 4 steps each */
   --color-purple-700: #62368c;
   --color-purple-900: #2e1c41;
   --color-pink-50: #feebf3;
   --color-pink-100: #fecee4;
+
+  /* Primitive / Cover hues (글 카드 색 면용 300 단계) */
+  --color-pink-300: #f5a8c4;
+
+  /* Primitive / Badge hues, 4 steps each */
   --color-pink-700: #84255a;
   --color-pink-900: #3e162b;
   --color-orange-50: #feede4;
   --color-orange-100: #fed4be;
+
+  /* Primitive / Cover hues (글 카드 색 면용 300 단계) */
+  --color-orange-300: #fbb48f;
+
+  /* Primitive / Badge hues, 4 steps each */
   --color-orange-700: #803702;
   --color-orange-900: #411902;
   --color-yellow-50: #f7f1d9;
   --color-yellow-100: #ecdeaa;
+
+  /* Primitive / Cover hues (글 카드 색 면용 300 단계) */
+  --color-yellow-300: #f7dc8c;
+
+  /* Primitive / Badge hues, 4 steps each */
   --color-yellow-700: #5f4f01;
   --color-yellow-900: #2f2601;
   --color-lime-50: #ebf5df;
   --color-lime-100: #d1e8b6;
+
+  /* Primitive / Cover hues (글 카드 색 면용 300 단계) */
+  --color-lime-300: #b5d98c;
+
+  /* Primitive / Badge hues, 4 steps each */
   --color-lime-700: #3e5a01;
   --color-lime-900: #1c2c00;
   --color-teal-50: #dbf8f2;
   --color-teal-100: #aaeee1;
+
+  /* Primitive / Cover hues (글 카드 색 면용 300 단계) */
+  --color-teal-300: #7fe0cd;
+
+  /* Primitive / Badge hues, 4 steps each */
   --color-teal-700: #035d53;
   --color-teal-900: #002e28;
   --color-brown-50: #f8efe8;
@@ -109,6 +151,7 @@
 
   /* Semantic / borders */
   --color-border-default: var(--color-slate-200);
+  --color-border-subtle: var(--color-slate-100);
   --color-border-strong: var(--color-slate-300);
   --color-border-disabled: var(--color-slate-200);
   --color-border-emphasis: var(--color-slate-400); /* 선택된 카드처럼 한 단계 더 강조하는 테두리 */
@@ -123,11 +166,11 @@
   --color-text-inverse-muted: var(--color-slate-100); /* 어두운 면 위의 보조 글자 */
 
   /* Semantic / action */
-  --color-action-primary: var(--color-primary-600);
-  --color-action-primary-hover: var(--color-primary-700);
-  --color-action-primary-active: var(--color-primary-700);
-  --color-action-danger: var(--color-red-700); /* 되돌릴 수 없는 동작의 버튼 배경 */
-  --color-action-danger-hover: var(--color-red-600);
+  --color-action-primary: var(--color-primary-500);
+  --color-action-primary-hover: var(--color-primary-600);
+  --color-action-primary-active: var(--color-primary-600);
+  --color-action-danger: var(--color-red-500); /* 되돌릴 수 없는 동작의 버튼 배경 */
+  --color-action-danger-hover: var(--color-red-700);
   --color-action-secondary-bg: var(--color-slate-0);
   --color-action-secondary-border: var(--color-slate-200);
   --color-action-secondary-text: var(--color-slate-700);
@@ -138,8 +181,22 @@
   --color-focus-ring-subtle: var(--color-primary-100); /* 입력 요소 포커스 시 테두리 바깥에 번지는 연한 링 */
 
   /* Semantic / link */
-  --color-link: var(--color-primary-600);
-  --color-link-hover: var(--color-primary-700);
+  --color-link: var(--color-primary-500);
+  --color-link-hover: var(--color-primary-600);
+
+  /* Semantic / navigation */
+  --color-nav-bg: var(--color-primary-700); /* 앱 주 메뉴의 면 (사이드바, 상단 막대). 브랜드 색은 이 면에 모은다 */
+  --color-nav-bg-active: var(--color-primary-800); /* 주 메뉴에서 현재 위치 항목의 면 */
+  --color-nav-border: var(--color-primary-600); /* 주 메뉴 면 안의 구분선 */
+  --color-nav-text: var(--color-primary-200); /* 주 메뉴의 기본 글자 */
+  --color-nav-text-active: var(--color-primary-0); /* 주 메뉴의 현재 위치, 올린 항목, 서비스 이름 글자 */
+  --color-nav-indicator: var(--color-primary-300); /* 주 메뉴 현재 위치 표시 막대 */
+
+  /* Semantic / timeline */
+  --color-timeline-elapsed: var(--color-primary-500); /* 간트 차트에서 오늘까지 지난 기간 */
+  --color-timeline-remaining: var(--color-primary-100); /* 간트 차트에서 남은 기간 */
+  --color-timeline-milestone: var(--color-primary-500); /* 간트 차트의 평가, 마감 같은 시점 표시 */
+  --color-timeline-today: var(--color-red-500); /* 간트 차트의 오늘 선 */
 
   /* Semantic / icon */
   --color-icon-default: var(--color-text-secondary);
@@ -148,12 +205,16 @@
 
   /* Semantic / status */
   --color-status-success-bg: var(--color-green-50);
+  --color-status-success-bg-strong: var(--color-green-100);
   --color-status-success-text: var(--color-green-700);
   --color-status-warning-bg: var(--color-amber-50);
-  --color-status-warning-text: var(--color-amber-700);
+  --color-status-warning-bg-strong: var(--color-amber-100);
+  --color-status-warning-text: var(--color-amber-800);
   --color-status-danger-bg: var(--color-red-50);
+  --color-status-danger-bg-strong: var(--color-red-100);
   --color-status-danger-text: var(--color-red-700);
   --color-status-info-bg: var(--color-cyan-50);
+  --color-status-info-bg-strong: var(--color-cyan-100);
   --color-status-info-text: var(--color-cyan-700);
   --color-status-success-border: var(--color-green-100);
   --color-status-warning-border: var(--color-amber-100);
@@ -161,7 +222,7 @@
   --color-status-info-border: var(--color-cyan-100);
   --color-status-success-solid: var(--color-green-600); /* 진행 막대, 상태 점, 차트처럼 면을 채우는 상태 색. 글자색(-text)은 채움용으로 쓰지 않는다 */
   --color-status-warning-solid: var(--color-amber-600); /* 진행 막대, 상태 점, 차트처럼 면을 채우는 상태 색. 글자색(-text)은 채움용으로 쓰지 않는다 */
-  --color-status-danger-solid: var(--color-red-600); /* 진행 막대, 상태 점, 차트처럼 면을 채우는 상태 색. 글자색(-text)은 채움용으로 쓰지 않는다 */
+  --color-status-danger-solid: var(--color-red-500); /* 진행 막대, 상태 점, 차트처럼 면을 채우는 상태 색. 글자색(-text)은 채움용으로 쓰지 않는다 */
   --color-status-info-solid: var(--color-cyan-600); /* 진행 막대, 상태 점, 차트처럼 면을 채우는 상태 색. 글자색(-text)은 채움용으로 쓰지 않는다 */
 
   /* Semantic / tone (배지 등 분류용 색) */
@@ -187,6 +248,18 @@
   --color-tone-teal-text: var(--color-teal-700);
   --color-tone-brown-bg: var(--color-brown-50);
   --color-tone-brown-text: var(--color-brown-700);
+
+  /* Semantic / cover (글 카드 위쪽 색 면) */
+  --color-cover-blue-from: var(--color-blue-300);
+  --color-cover-blue-to: var(--color-indigo-300);
+  --color-cover-purple-from: var(--color-indigo-300);
+  --color-cover-purple-to: var(--color-purple-300);
+  --color-cover-warm-from: var(--color-yellow-300);
+  --color-cover-warm-to: var(--color-pink-300);
+  --color-cover-green-from: var(--color-lime-300);
+  --color-cover-green-to: var(--color-teal-300);
+  --color-cover-neutral-from: var(--color-slate-100);
+  --color-cover-neutral-to: var(--color-slate-300);
 }
 [data-theme='dark'] {
   --color-bg-canvas: var(--color-slate-950);
@@ -199,6 +272,7 @@
   --color-bg-skeleton-a: var(--color-slate-800);
   --color-bg-skeleton-b: var(--color-slate-700);
   --color-border-default: var(--color-slate-700);
+  --color-border-subtle: var(--color-slate-800);
   --color-border-strong: var(--color-slate-600);
   --color-border-disabled: var(--color-slate-700);
   --color-border-emphasis: var(--color-slate-500);
@@ -218,12 +292,16 @@
   --color-link: var(--color-primary-300);
   --color-link-hover: var(--color-primary-200);
   --color-status-success-bg: var(--color-green-900);
+  --color-status-success-bg-strong: var(--color-green-900);
   --color-status-success-text: var(--color-green-100);
   --color-status-warning-bg: var(--color-amber-900);
+  --color-status-warning-bg-strong: var(--color-amber-900);
   --color-status-warning-text: var(--color-amber-100);
   --color-status-danger-bg: var(--color-red-900);
+  --color-status-danger-bg-strong: var(--color-red-900);
   --color-status-danger-text: var(--color-red-100);
   --color-status-info-bg: var(--color-cyan-900);
+  --color-status-info-bg-strong: var(--color-cyan-900);
   --color-status-info-text: var(--color-cyan-100);
   --color-bg-inverse: var(--color-slate-700);
   --color-bg-inverse-strong: var(--color-slate-800);
@@ -258,6 +336,25 @@
   --color-tone-teal-text: var(--color-teal-100);
   --color-tone-brown-bg: var(--color-brown-900);
   --color-tone-brown-text: var(--color-brown-100);
+  --color-nav-bg: var(--color-primary-900);
+  --color-nav-bg-active: var(--color-primary-800);
+  --color-nav-border: var(--color-primary-800);
+  --color-nav-text: var(--color-primary-200);
+  --color-nav-text-active: var(--color-primary-0);
+  --color-nav-indicator: var(--color-primary-300);
+  --color-timeline-elapsed: var(--color-primary-400);
+  --color-timeline-remaining: var(--color-primary-800);
+  --color-timeline-milestone: var(--color-primary-300);
+  --color-cover-blue-from: var(--color-blue-900);
+  --color-cover-blue-to: var(--color-indigo-700);
+  --color-cover-purple-from: var(--color-indigo-900);
+  --color-cover-purple-to: var(--color-purple-700);
+  --color-cover-warm-from: var(--color-yellow-900);
+  --color-cover-warm-to: var(--color-pink-700);
+  --color-cover-green-from: var(--color-lime-900);
+  --color-cover-green-to: var(--color-teal-700);
+  --color-cover-neutral-from: var(--color-slate-800);
+  --color-cover-neutral-to: var(--color-slate-700);
 }
 /* ===== typography ===== */
 :root {
@@ -319,6 +416,7 @@
   --row-comfortable: 40px;
   --row-spacious: 48px;
   --sidebar-width: 320px;
+  --nav-sidebar-width: 240px; /* 앱 주 메뉴 사이드바의 폭. sidebar-width(320px)는 필터, 상세 패널 같은 넓은 보조 영역에 쓴다 */
   --panel-width-sm: 360px;
 }
 /* ===== radius ===== */
@@ -345,14 +443,14 @@
 }
 /* ===== grid-breakpoint ===== */
 :root {
-  --layout-columns: 12;
-  --layout-gutter: var(--space-4);
-  --layout-margin: var(--space-6);
+  --layout-columns: 12; /* 본문 그리드 열 수. 대시보드 지표, 카드 목록처럼 칸을 나눌 때 기준이 된다 */
+  --layout-gutter: var(--space-4); /* 그리드 열 사이 간격 */
+  --layout-margin: var(--space-10); /* 본문(위쪽 막대 포함)의 좌우 여백 */
   --content-max-width-form: 720px;
   --content-max-width-table: none;
-  --bp-min: 1280px;
-  --bp-lg: 1440px;
-  --bp-xl: 1920px;
+  --bp-min: 1280px; /* 지원하는 최소 화면 폭. 이보다 좁으면 앱 틀에 min-width 를 걸어 가로 스크롤로 둔다 */
+  --bp-lg: 1440px; /* 설계 기준 화면 폭 */
+  --bp-xl: 1920px; /* 넓은 모니터. 본문 내용 폭은 늘리되 폼은 content-max-width-form 을 넘기지 않는다 */
 }
 /* ===== iconography ===== */
 :root {

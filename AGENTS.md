@@ -14,6 +14,7 @@
 | `figma/variables.json` | `tokens/*.json` | `npm run build:figma` |
 | `types/index.d.ts` | `components/A*.vue`, `scripts/types/*` | `npm run build:types` |
 | `ai/components/*.md` | `ai-src/components/*.md`, `docs/components/*.md`, `types/index.d.ts`, `BACKLOG.md` | `npm run build:ai` |
+| `ai/patterns/*.md` | `ai-src/patterns/*.md`, `docs/.vitepress/theme/demos/patterns/*.vue` | `npm run build:ai` |
 | `a2ui/catalog/catalog.json`, `a2ui/catalog/system-prompt.md` | `a2ui/core/catalog.js`, `a2ui/catalog/instructions.md`, `a2ui/catalog/protocol.md`, `a2ui/catalog/examples.js` | `npm run build:a2ui` |
 
 읽지 않아도 되는 곳: `.backup/`, `reference/`, `dist/`, `docs/.vitepress/dist/`, `docs/.vitepress/cache/`, `node_modules/`.
@@ -26,7 +27,7 @@
 2. 배열 항목 모양이 바뀌면 `scripts/types/shared.d.ts` 또는 `overrides.mjs` 를 고친다.
 3. `npm run build:types`
 4. `docs/components/A<이름>.md` 의 Props 표와 Notes, 필요하면 `docs/.vitepress/theme/playground/configs.js` 의 controls 를 고친다.
-5. `ai-src/components/A<이름>.md` 의 쓰는 경우, 쓰지 않는 경우, 규칙을 바뀐 동작에 맞게 고치고 `npm run build:ai` 를 실행한다. 화면 전체에 해당하는 규칙이면 `ai/rules.md`, 컴포넌트 선택 기준이 바뀌면 `ai/choosing.md` 를 고친다.
+5. `ai-src/components/A<이름>.md` 의 쓰는 경우, 쓰지 않는 경우, 규칙을 바뀐 동작에 맞게 고치고 `npm run build:ai` 를 실행한다. 바뀐 prop 을 화면 예시(`docs/.vitepress/theme/demos/patterns/*.vue`)에서 쓰고 있으면 함께 고친다. 화면 전체에 해당하는 규칙이면 `ai/rules.md`, 컴포넌트 선택 기준이 바뀌면 `ai/choosing.md` 를 고친다.
 6. `CHANGELOG.md` 의 `[Unreleased]` 에 적는다. 사용하는 쪽 코드를 고쳐야 하면 **호환성** 을 붙인다.
 
 ### 컴포넌트 추가
@@ -34,8 +35,8 @@
 위 절차에 더해 다음을 한다.
 
 - `components/index.js` 에 export 를 추가한다.
-- `docs/components/README.md` 목록 표에 한 줄을 넣는다(문서 사이트 메뉴가 이 표에서 만들어진다).
-- `docs/components/A<이름>.md` 를 같은 형식(설명 3문장, State, Code, Props, Events, Slots, Notes)으로 만든다.
+- `docs/components/list.md` 목록 표에 한 줄을 넣는다(문서 사이트 메뉴와 All Components 카드가 이 표에서 만들어진다).
+- `docs/components/A<이름>.md` 를 같은 형식(설명 1문장, State, Code, Props, Events, Slots, Notes)으로 만든다.
 - `ai-src/components/A<이름>.md` 를 만든다. 형식은 [ai-src/README.md](ai-src/README.md) 에 있다.
 - `ai/choosing.md` 의 알맞은 표에 넣는다. "아직 없는 것" 표에 있던 항목이면 거기서 뺀다.
 - Figma 라이브러리 반영이 필요한지 사용자에게 알린다.
@@ -74,7 +75,9 @@ npm run docs:build
 
 - 줄표(—)를 쓰지 않는다. 번역투("~를 통해", "~에 대해")를 피한다.
 - 작업 이력("~로 변경했다", "이번에 추가")을 문서에 남기지 않는다. 이력은 CHANGELOG 에만 쓴다.
-- 컴포넌트 문서 첫 설명은 합니다체 3문장이다: 무엇인지, 주로 어디에 쓰는지, 어떤 점이 좋은지.
+- 문서 사이트는 사람이 훑어보는 곳이다. 설명 글보다 데모를 앞에 두고, 자세한 규칙은 `ai-src/` 에 쓴다.
+- 컴포넌트 문서 첫 설명은 합니다체 1문장이다: 무엇인지. 어디에 쓰는지는 `ai-src` 의 쓰는 경우에 적는다. Notes 는 사이트에서 접혀 보인다(`build:ai` 가 읽으므로 원본에서 지우지 않는다).
+- 화면 예시 문서(`docs/patterns/*.md`)는 설명 1문장, 데모, `<PatternParts>`, 접은 코드만 둔다. 구성 설명은 `ai-src/patterns` 에 쓴다.
 - Notes, `ai/` 문서, CHANGELOG 는 한다체로 쓴다.
 - 확실하지 않은 내용은 "확인 필요" 로 표시한다.
 

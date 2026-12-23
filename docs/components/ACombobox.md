@@ -1,6 +1,6 @@
 # Combobox
 
-Combobox는 버튼을 누르면 옵션 목록이 펼쳐지고 그중 하나를 고르는 드롭다운입니다. 주로 정렬 기준이나 표시 개수처럼 라벨 없이 간단하게 값을 바꾸는 곳에 사용됩니다. 라벨이나 오류 표시가 필요한 폼 입력에는 Select를 사용합니다.
+Combobox는 버튼을 누르면 옵션 목록이 펼쳐지고 그중 하나를 고르는 드롭다운입니다.
 
 ## State
 
@@ -31,6 +31,7 @@ const value = ref('')
 | `disabled` | true, false |
 | `width` | String |
 | `ariaLabel` | String |
+| `size` | sm, md, lg, xl (기본 xl) |
 
 ## Events
 
@@ -41,3 +42,4 @@ const value = ref('')
 ## Notes
 
 - 옵션의 `key`로 값을 쓴다. 값이 중복되면 안 된다.
+- `size` 는 트리거 높이를 같은 값의 AInput, AButton `size` 와 맞춘다. 목록 위 도구 줄에서는 검색 입력과 같은 값(보통 `md`)을 준다. 글자는 모든 크기에서 `text-sm` 이다.

@@ -2,7 +2,7 @@
 
 # ASelectionBar
 
-Selection Bar는 목록에서 여러 항목을 고르면 화면 아래쪽에 나타나는 동작 막대입니다. 주로 여러 파일을 한꺼번에 내려받거나 삭제하는 것처럼 선택한 항목 전체에 같은 동작을 실행할 때 사용됩니다. 선택한 개수를 함께 보여 주고, 선택을 모두 해제하면 사라집니다.
+Selection Bar는 목록에서 여러 항목을 고르면 화면 아래쪽에 나타나는 동작 막대입니다.
 
 - 분류: 동작 실행
 - 관련: [AButton](AButton.md), [ACheckbox](ACheckbox.md), [ADataTable](ADataTable.md), [AAlertDialog](AAlertDialog.md), [ADropdownMenu](ADropdownMenu.md)
@@ -22,9 +22,10 @@ Selection Bar는 목록에서 여러 항목을 고르면 화면 아래쪽에 나
 
 - `count` 에 선택한 개수를 넘긴다. 0 이면 사라지므로 `v-if` 로 따로 감싸지 않는다.
 - 선택 해제는 `clearLabel="선택 해제"` 를 주고 `@clear` 에서 호출부가 선택 목록을 비운다.
-- 동작 버튼은 기본 슬롯에 `AButton` 으로 넣는다. `primary` 는 하나만 두고, 삭제는 `variant="danger"` 와 AAlertDialog 확인을 거친다.
+- 동작 버튼은 기본 슬롯에 `AButton variant="secondary"` 로 넣는다. 막대가 남색 면이라 같은 계열인 `primary` 는 묻히므로 쓰지 않는다. 삭제는 `variant="danger"` 와 AAlertDialog 확인을 거친다.
 - 개수 뒤 문구는 `label` 로 바꾼다. 기본값은 "건 선택됨" 이다.
 - 페이지 이동, 필터 변경으로 목록이 바뀌면 선택을 비울지 유지할지 정하고 `count` 를 그에 맞춘다.
+- 막대는 화면 아래에 떠서 페이지 맨 아래를 가린다. 컴포넌트를 목록 맨 아래(APagination 뒤)에 두면, 막대가 떠 있는 동안만 그 자리에 막대 높이만큼 빈 공간이 생겨 가려지지 않는다. 호출부가 `pb-20` 같은 여백을 따로 두지 않는다.
 - 표에서 고를 때는 `ADataTable` 에 `multiple` 을 켜고 `v-model` 배열의 `length` 를 `count` 로 넘긴다. 체크박스를 따로 만들지 않는다.
 
 ## 타입
@@ -35,6 +36,8 @@ interface ASelectionBarProps {
   label?: string
   /** 값이 있으면 그 문구의 "선택 해제" 버튼을 슬롯 앞에 그리고, 누르면 clear 이벤트를 낸다 */
   clearLabel?: string
+  /** 참이면 막대가 떠 있는 동안 컴포넌트를 놓은 자리에 막대 높이만큼 빈 공간을 둔다. 목록 맨 아래(쪽 넘기기 뒤)에 두면 가려지는 내용이 없다 */
+  reserveSpace?: boolean
 }
 
 interface ASelectionBarEmits {
@@ -58,7 +61,7 @@ const selectedCount = ref(2)
 
 <template>
   <ASelectionBar :count="selectedCount" clear-label="선택 해제" @clear="selectedCount = 0">
-    <AButton variant="primary">다운로드</AButton>
+    <AButton variant="secondary">다운로드</AButton>
   </ASelectionBar>
 </template>
 ```
@@ -66,7 +69,9 @@ const selectedCount = ref(2)
 ## 참고
 
 - `clearLabel`을 넘기면 "선택 해제" 버튼이 내장된다. 누르면 `clear` 이벤트만 발생하고, 선택을 비우는 것은 호출부가 한다.
-- 화면 하단에 고정되어 페이지 맨 아래 내용을 가린다. 가려지지 않게 하려면 호출부가 페이지 아래에 여백을 둬야 한다.
+- 막대는 두 테마 모두 상단 메뉴 막대와 같은 남색 면(`bg-nav-bg`)이다. 동작 버튼은 `variant="secondary"`, 삭제는 `variant="danger"` 로 둔다. `primary` 는 막대와 같은 계열의 파랑이라 묻힌다.
+- 막대는 화면 하단에 떠 있다. `reserveSpace` 가 참(기본)이면 막대가 떠 있는 동안만 컴포넌트를 놓은 자리에 막대 높이만큼 빈 공간이 생겨, 끝까지 스크롤하면 아래 내용이 가려지지 않는다. 그래서 목록 맨 아래(쪽 넘기기 뒤)에 둔다.
+- 막대는 `body` 로 옮겨 그리므로 빈 공간 말고는 놓은 자리의 레이아웃에 영향이 없다. 빈 공간이 필요 없는 곳이면 `reserveSpace` 를 끈다.
 
 ## 알려진 한계
 

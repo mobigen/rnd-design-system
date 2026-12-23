@@ -9,21 +9,26 @@
       <Search
         v-if="search"
         aria-hidden="true"
-        class="absolute left-2.5 text-icon-default pointer-events-none"
+        class="absolute text-icon-default pointer-events-none"
+        :class="filled ? 'left-3' : 'left-2.5'"
         :size="16"
         :stroke-width="2"
       />
       <input
         ref="inputEl"
         v-bind="inputAttrs()"
-        class="w-full rounded-md border text-text-primary bg-bg-surface box-border outline-none disabled:bg-bg-disabled disabled:text-text-disabled disabled:cursor-not-allowed"
+        class="w-full border text-text-primary box-border outline-none transition-colors duration-(--duration-fast) disabled:bg-bg-disabled disabled:text-text-disabled disabled:cursor-not-allowed"
         :class="[
           sizeClass,
-          search ? 'pl-8.5' : 'pl-2.5',
-          showClear ? 'pr-9' : 'pr-2.5',
+          filled ? 'rounded-lg' : 'rounded-md',
+          filled ? (search ? 'pl-9.5' : 'pl-3') : search ? 'pl-8.5' : 'pl-2.5',
+          showClear ? 'pr-9' : filled ? 'pr-3' : 'pr-2.5',
           error
-            ? 'border-status-danger-text ring-2! ring-status-danger-bg'
-            : 'border-border-default focus:border-focus-ring! focus:ring-2! focus:ring-focus-ring-subtle'
+            ? 'bg-bg-surface border-status-danger-text ring-2! ring-status-danger-bg'
+            : filled
+              ? // 채운 모양은 테두리 없이 회색 면으로 두고, 포커스하면 흰 면과 테두리로 바뀌어 입력 중임을 보인다
+                'bg-bg-surface-hover border-transparent hover:bg-bg-surface-hover-strong focus:bg-bg-surface focus:border-focus-ring! focus:ring-2! focus:ring-focus-ring-subtle'
+              : 'bg-bg-surface border-border-default focus:border-focus-ring! focus:ring-2! focus:ring-focus-ring-subtle'
         ]"
         :id="inputId"
         :aria-label="ariaLabel || undefined"
@@ -78,6 +83,12 @@ const props = defineProps({
   /* 참이면 라벨 뒤에 별표를 붙이고 입력 요소에 required 를 건다 */
   required: { type: Boolean, default: false },
   type: { type: String, default: 'text' },
+  /* outline 은 테두리, filled 는 회색으로 채운 모양. filled 는 검색창처럼 화면 위쪽에 홀로 놓이는 입력에 쓴다 */
+  variant: {
+    type: String,
+    default: 'outline',
+    validator: (v) => ['outline', 'filled'].includes(v)
+  },
   /* 기본 xl 은 size prop 이 없던 때의 모양과 같다 */
   size: {
     type: String,
@@ -95,6 +106,7 @@ const SIZE_CLASS = {
   xl: 'h-control-xl text-base'
 }
 const sizeClass = computed(() => SIZE_CLASS[props.size] || SIZE_CLASS.xl)
+const filled = computed(() => props.variant === 'filled')
 
 const attrs = useAttrs()
 const autoId = useId()

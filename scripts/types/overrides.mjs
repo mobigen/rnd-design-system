@@ -35,18 +35,47 @@ export const OVERRIDES = {
       columns: 'RndTableColumn[]',
       rows: 'RndTableRow[]',
       modelValue: 'string | number | (string | number)[] | null',
-      rowSelectLabel: 'string | ((row: RndTableRow) => string)'
+      rowSelectLabel: 'string | ((row: RndTableRow) => string)',
+      sort: 'RndTableSort | null'
     },
-    emits: { 'update:modelValue': '(value: string | number | (string | number)[] | null) => void' },
+    emits: {
+      'update:modelValue': '(value: string | number | (string | number)[] | null) => void',
+      'update:sort': '(value: RndTableSort | null) => void'
+    },
     slots: {
       '`header-${string}`': '{ column: RndTableColumn }',
       '`cell-${string}`': '{ row: RndTableRow; value: any }'
     }
   },
+  AGantt: {
+    props: { items: 'RndGanttItem[]' },
+    slots: { label: '{ item: RndGanttItem }', aside: '{ item: RndGanttItem }' }
+  },
+  ADescriptionList: {
+    props: { items: 'RndDescriptionItem[]' },
+    slots: { value: '{ item: RndDescriptionItem }' }
+  },
   ADialog: { slots: { footer: '{ close: () => void }' } },
   ADatePicker: {
     props: { format: '(date: Date) => string' },
     expose: { open: '() => void', close: '() => void' }
+  },
+  ASideNav: {
+    props: {
+      items: 'RndSideNavGroup[]',
+      modelValue: 'string | number | null',
+      links: 'RndSideNavLink[]',
+      user: 'RndSideNavUser | null',
+      userMenu: 'RndMenuItem[][]',
+      icon: 'any'
+    },
+    emits: {
+      'update:modelValue': '(value: string | number) => void',
+      select: '(item: RndSideNavItem | RndSideNavLink, event: MouseEvent) => void',
+      switch: '() => void',
+      search: '() => void',
+      'user-select': '(item: RndMenuItem) => void'
+    }
   },
   ADropdownMenu: {
     props: { sections: 'RndMenuItem[][]' },

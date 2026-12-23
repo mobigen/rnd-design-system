@@ -2,7 +2,7 @@
 
 # AContextMenu
 
-Context Menu는 영역을 우클릭하면 그 자리에 나타나는 메뉴입니다. 주로 파일, 표의 행, 캔버스 위 요소처럼 특정 대상에 바로 할 수 있는 동작을 모아 둘 때 사용됩니다. 키보드에서는 Shift+F10이나 메뉴 키로 열 수 있어 마우스 없이도 같은 동작을 실행할 수 있습니다.
+Context Menu는 영역을 우클릭하면 그 자리에 나타나는 메뉴입니다.
 
 - 분류: 동작 실행
 - 관련: [ADropdownMenu](ADropdownMenu.md), [ADataTable](ADataTable.md), [AAlertDialog](AAlertDialog.md)

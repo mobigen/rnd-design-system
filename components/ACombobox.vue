@@ -7,7 +7,8 @@
       :aria-label="ariaLabel || undefined"
       :aria-expanded="open"
       :aria-controls="open ? listId : undefined"
-      class="h-control-xl px-3 rounded-sm border border-border-default bg-bg-surface text-sm text-text-primary flex items-center gap-3 box-border outline-none focus-visible:border-focus-ring focus-visible:ring-2! focus-visible:ring-focus-ring-subtle disabled:bg-bg-disabled disabled:text-text-disabled disabled:cursor-not-allowed"
+      class="px-3 rounded-sm border border-border-default bg-bg-surface text-sm text-text-primary flex items-center gap-3 box-border outline-none focus-visible:border-focus-ring focus-visible:ring-2! focus-visible:ring-focus-ring-subtle disabled:bg-bg-disabled disabled:text-text-disabled disabled:cursor-not-allowed"
+      :class="sizeClass"
       :style="{ width }"
       :disabled="disabled"
       @click="toggle"
@@ -72,10 +73,25 @@ const props = defineProps({
   disabled: { type: Boolean, default: false },
   /* 트리거 너비(CSS 값). 목록은 트리거 너비를 따른다 */
   width: { type: String, default: '200px' },
-  ariaLabel: { type: String, default: '' }
+  ariaLabel: { type: String, default: '' },
+  /* 트리거 높이. 목록 위 도구 줄에서 AInput, AButton 의 같은 size 와 높이를 맞춘다. 기본 xl 은 size prop 이 없던 때의 모양과 같다 */
+  size: {
+    type: String,
+    default: 'xl',
+    validator: (v) => ['sm', 'md', 'lg', 'xl'].includes(v)
+  }
 })
 
 const emit = defineEmits(['update:modelValue'])
+
+/* 글자는 모든 크기에서 text-sm 이다. 원래 xl 트리거가 text-sm 이었고 목록 항목도 text-sm 이라 맞춘다 */
+const SIZE = {
+  sm: 'h-control-sm',
+  md: 'h-control-md',
+  lg: 'h-control-lg',
+  xl: 'h-control-xl'
+}
+const sizeClass = computed(() => SIZE[props.size] || SIZE.xl)
 
 const open = ref(false)
 const root = ref(null)

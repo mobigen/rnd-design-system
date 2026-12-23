@@ -2,7 +2,7 @@
 
 # AFilterChip
 
-Filter Chip은 누를 때마다 필터 값을 켜고 끄는 작은 버튼입니다. 주로 검색 결과나 목록 위에 놓여 유형, 상태, 분야 같은 조건으로 결과를 좁힐 때 사용됩니다. 각 값 옆에 해당하는 결과 개수를 함께 보여 줄 수 있어 사용자가 필터를 고르기 전에 결과량을 가늠할 수 있습니다.
+Filter Chip은 누를 때마다 필터 값을 켜고 끄는 작은 버튼입니다.
 
 - 분류: 선택
 - 관련: [ASegmentedControl](ASegmentedControl.md), [ACheckbox](ACheckbox.md), [APopover](APopover.md), [AEmptyState](AEmptyState.md)
@@ -27,11 +27,14 @@ Filter Chip은 누를 때마다 필터 값을 켜고 끄는 작은 버튼입니�
 - `count` 는 숫자로 넘긴다. 개수를 보이지 않을 때는 prop 을 빼거나 `null` 로 둔다.
 - `disabled` 는 고르면 결과가 0건이 되는 값에 쓴다. 이미 켜진 칩은 끌 수 있도록 `disabled` 를 주지 않는다.
 - 결과가 0건이 되면 목록 자리에 AEmptyState 와 "조건 모두 해제" 버튼을 둔다.
+- 기본 모양(`outline`)을 쓴다. 칩이 3~4개 이하로 적거나 `radio` 묶음이라 고른 값을 강하게 보여야 할 때만 `variant="solid"` 를 쓴다. 한 화면의 칩 묶음은 같은 모양으로 맞춘다.
 
 ## 타입
 
 ```ts
 interface AFilterChipProps {
+  /** outline 은 흰 면과 테두리, 고르면 옅은 주 색 면. solid 는 회색 면, 고르면 주 색으로 꽉 채운다 */
+  variant?: 'outline' | 'solid'
   label: string
   count?: number | null
   active?: boolean
@@ -87,6 +90,8 @@ function toggle(label) {
 ## 참고
 
 - 선택 상태를 내부에서 관리하지 않는다. `active`와 `click`을 호출부가 연결한다.
+- 알약 모양이다. 기본(`outline`)은 고르지 않은 칩이 흰 면과 테두리, 고른 칩이 옅은 주 색 면(`bg-tone-primary-bg`)에 주 색 테두리와 같은 색 굵은 글자다.
+- `variant="solid"` 는 고르지 않은 칩이 회색 면, 고른 칩이 주 색으로 꽉 찬 면에 흰 글자다.
 
 ## 알려진 한계
 

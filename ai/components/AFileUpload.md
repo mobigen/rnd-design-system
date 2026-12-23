@@ -2,7 +2,7 @@
 
 # AFileUpload
 
-File Upload는 파일을 끌어다 놓거나 파일 선택 창에서 골라 올리는 영역입니다. 주로 데이터 파일 등록, 첨부파일 제출처럼 사용자의 파일을 받아야 하는 화면에 사용됩니다. 고른 파일은 아래 목록에 이름과 크기로 표시되고, 업로드 진행률과 파일별 오류도 함께 보여 줄 수 있습니다.
+File Upload는 파일을 끌어다 놓거나 파일 선택 창에서 골라 올리는 영역입니다.
 
 - 분류: 값 입력
 - 관련: [AProgress](AProgress.md), [AAlert](AAlert.md), [AFormField](AFormField.md)
@@ -108,6 +108,7 @@ function onReject(list) {
 
 ## 참고
 
+- 아이콘 원은 옅은 하늘색(`bg-tone-blue-bg`)이다. 마우스를 올리면 면이 아주 옅은 하늘색으로, 파일을 끌어 오면 면이 하늘색, 테두리가 주 색 점선으로 바뀐다. 두 경우 모두 아이콘 원은 흰색이 된다.
 - 컴포넌트는 파일을 고르기만 하고 서버로 보내지 않는다. 업로드는 사용하는 쪽에서 처리하고 진행률은 `progress`로 넘긴다.
 - `accept`, `maxSize`, `maxFiles`에 맞지 않는 파일은 목록에 넣지 않고 `reject`로 알린다. `reason`은 type, size, count, duplicate 중 하나다.
 - `multiple`일 때 목록에 이미 있는 이름의 파일은 `duplicate`로 거절한다. `progress`와 `errors`를 파일 이름으로 찾기 때문이다. `multiple`이 아니면 새 파일이 기존 파일을 바꾼다.

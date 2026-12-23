@@ -2,7 +2,7 @@
 
 # ASwitch
 
-Switch는 설정을 켜고 끄는 요소입니다. 주로 알림 받기나 자동 저장처럼 저장 버튼 없이 누르는 즉시 적용되는 설정에 사용됩니다. 켜짐과 꺼짐 상태가 모양으로 분명하게 구분되어 현재 설정 상태를 바로 알 수 있습니다.
+Switch는 설정을 켜고 끄는 요소입니다.
 
 - 분류: 선택
 - 관련: [ACheckbox](ACheckbox.md), [ASegmentedControl](ASegmentedControl.md), [AButton](AButton.md)

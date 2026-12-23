@@ -2,7 +2,13 @@
 
 색상은 Primitive 토큰과 Semantic 토큰 두 계층으로 나뉩니다. 화면과 컴포넌트에서는 Semantic 토큰만 씁니다.
 
-사용 규칙은 [Token Guide](../tokens-guide.md)를, 전체 값은 [Token Reference](../tokens.md)를 참고하세요.
+전체 값은 [Token Reference](../tokens.md)에 있습니다.
+
+## Primitive
+
+Semantic 토큰이 참조하는 원본 값입니다. 직접 쓰지 않는 것이 원칙입니다.
+
+<FoundationColors layer="primitive" />
 
 ## Semantic
 
@@ -53,12 +59,6 @@
 배지와 태그에서 항목을 분류할 때 쓰는 색입니다. 상태(성공, 오류 등)를 나타낼 때는 Status 를 씁니다.
 
 <FoundationSemanticColors group="tone" />
-
-## Primitive
-
-Semantic 토큰이 참조하는 원본 값입니다. 직접 쓰지 않는 것이 원칙입니다.
-
-<FoundationColors layer="primitive" />
 
 ## 데이터 시각화
 

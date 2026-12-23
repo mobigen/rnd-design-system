@@ -7,17 +7,18 @@
       <span v-if="required" class="sr-only">{{ requiredLabel }}</span>
     </span>
 
-    <!-- 끌어다 놓는 영역. 누르면 파일 선택 창이 열린다 -->
+    <!-- 끌어다 놓는 영역. 누르면 파일 선택 창이 열린다.
+         평소에는 흰 면에 옅은 하늘색 아이콘 원만 두고, 올리거나 끌어 오면 면 전체를 하늘색으로 바꿔 놓을 수 있는 자리임을 보인다 -->
     <div
-      class="flex flex-col items-center justify-center gap-2 px-6 py-8 rounded-lg border border-dashed text-center transition-colors duration-(--duration-fast) ease-standard"
+      class="group flex flex-col items-center justify-center gap-2 px-6 py-8 rounded-lg border border-dashed text-center transition-colors duration-(--duration-fast) ease-standard"
       :class="
         disabled
           ? 'border-border-default bg-bg-disabled cursor-not-allowed'
           : dragging
-            ? 'border-focus-ring bg-bg-surface-selected cursor-pointer'
+            ? 'border-focus-ring bg-tone-blue-bg cursor-pointer'
             : error
-              ? 'border-status-danger-text bg-bg-surface cursor-pointer'
-              : 'border-border-default bg-bg-surface cursor-pointer hover:bg-bg-surface-hover'
+              ? 'border-status-danger-text bg-bg-surface cursor-pointer hover:bg-status-danger-bg'
+              : 'border-border-default bg-bg-surface cursor-pointer hover:border-border-strong hover:bg-tone-blue-bg/50'
       "
       @click="openPicker"
       @dragenter.prevent="onDragEnter"
@@ -25,9 +26,18 @@
       @dragleave.prevent="onDragLeave"
       @drop.prevent="onDrop"
     >
+      <!-- 면이 하늘색으로 바뀌면 원은 흰색으로 뒤집어 아이콘이 묻히지 않게 한다 -->
       <span
-        class="inline-flex items-center justify-center w-10 h-10 rounded-full"
-        :class="disabled ? 'bg-bg-surface text-icon-disabled' : 'bg-bg-surface-hover text-icon-default'"
+        class="inline-flex items-center justify-center w-10 h-10 rounded-full transition-colors duration-(--duration-fast) ease-standard"
+        :class="
+          disabled
+            ? 'bg-bg-surface text-icon-disabled'
+            : error
+              ? 'bg-status-danger-bg text-status-danger-text group-hover:bg-bg-surface'
+              : dragging
+                ? 'bg-bg-surface text-tone-blue-text'
+                : 'bg-tone-blue-bg text-tone-blue-text group-hover:bg-bg-surface'
+        "
       >
         <Upload aria-hidden="true" :size="20" :stroke-width="1.75" />
       </span>

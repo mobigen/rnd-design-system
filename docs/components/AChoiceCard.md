@@ -1,6 +1,6 @@
 # Choice Card
 
-Choice Card는 제목과 설명이 붙은 카드 가운데 하나를 고르는 선택 요소입니다. 주로 요금제, 배포 방식, 데이터 유형처럼 고르기 전에 선택지의 차이를 읽어 봐야 하는 경우에 사용됩니다. 설명을 함께 보여 주어 사용자가 각 선택지를 비교한 뒤 결정할 수 있습니다.
+Choice Card는 제목과 설명이 붙은 카드 가운데 하나나 여러 개를 고르는 선택 요소입니다.
 
 ## State
 
@@ -14,6 +14,7 @@ import { ref } from 'vue'
 import { AChoiceCard } from '@mobigen/rnd-design-system'
 
 const value = ref('kubernetes')
+const targets = ref(['kubernetes'])
 const options = [
   { value: 'kubernetes', title: 'Kubernetes', description: 'Run GPU workloads on a K8s cluster.' },
   { value: 'vm', title: 'Virtual Machine', description: 'Access a cluster to run GPU workloads.' },
@@ -24,6 +25,7 @@ const options = [
 <template>
   <AChoiceCard v-model="value" :options="options" />
   <AChoiceCard v-model="value" :options="options" orientation="horizontal" />
+  <AChoiceCard v-model="targets" :options="options" multiple aria-label="배포 대상" />
 </template>
 ```
 
@@ -31,15 +33,21 @@ const options = [
 
 | 속성 | 값 |
 | --- | --- |
-| `modelValue` | String, Number |
+| `modelValue` | String, Number, `multiple` 이면 Array |
 | `options` | `Array` (`{ value, title, description, disabled }[]`) (필수) |
 | `ariaLabel` | String |
 | `name` | String |
 | `orientation` | vertical, horizontal |
 | `disabled` | true, false |
+| `multiple` | true, false |
 
 ## Events
 
 | 이벤트 | 전달 값 |
 | --- | --- |
-| `update:modelValue` | 옵션의 `value` |
+| `update:modelValue` | 옵션의 `value`, `multiple` 이면 `value` 배열 |
+
+## Notes
+
+- `multiple` 이면 숨긴 checkbox 와 `role="group"` 을 쓰고, 표시는 원 안의 체크다. 하나만 고를 때의 라디오 점과 모양으로 구분된다.
+- `multiple` 의 `v-model` 배열은 고른 순서가 아니라 `options` 순서다.

@@ -14,6 +14,7 @@
 
 - 화면, 컴포넌트, 스타일을 만들거나 고치기 전에 `node_modules/@mobigen/rnd-design-system/ai/README.md` 를 읽고 안내된 순서를 따른다.
 - 디자인 시스템 컴포넌트와 토큰으로 안 되는 것을 직접 만들었으면 `docs/DS_GAPS.md` 에 기록한다. 형식은 `ai/rules.md` 의 "시스템에 없는 것" 에 있다.
+- 작업을 끝내기 전에 화면을 실제로 띄워 보고 `ai/checklist.md` 의 항목을 하나씩 확인한다.
 - 디자인 시스템을 바꾸려고 `node_modules` 를 고치지 않는다.
 ```
 

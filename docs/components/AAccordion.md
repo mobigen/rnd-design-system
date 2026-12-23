@@ -1,6 +1,6 @@
 # Accordion
 
-Accordion은 제목 목록을 먼저 보여 주고, 사용자가 누른 항목의 내용만 펼쳐 보여 주는 접이식 목록입니다. 주로 FAQ나 설정 그룹처럼 한 화면에 모두 펼치기에는 긴 내용을 정리할 때 사용됩니다. 필요한 항목만 열어 보게 하여 화면을 간결하게 유지하고, 사용자가 원하는 정보를 빠르게 찾도록 돕습니다.
+Accordion은 제목 목록을 먼저 보여 주고, 사용자가 누른 항목의 내용만 펼쳐 보여 주는 접이식 목록입니다.
 
 ## State
 
@@ -35,6 +35,7 @@ const items = [
 | `multiple` | true, false |
 | `modelValue` | Number, Array |
 | `defaultOpen` | Number, Array |
+| `marker` | String. 제목 앞 주 색 표시(예: `Q`) |
 
 ## Events
 
@@ -51,4 +52,6 @@ const items = [
 
 ## Notes
 
+- 열린 항목은 제목과 화살표가 주 색으로 바뀌고 내용은 옅은 주 색 면(`bg-bg-surface-selected`)에 놓인다.
+- `marker` 는 `aria-hidden` 이라 화면 낭독기는 제목만 읽는다.
 - `title` 슬롯 내용은 헤더 `<button>` 안에 들어간다. 슬롯에 버튼·링크 같은 대화형 요소를 넣으면 안 된다.

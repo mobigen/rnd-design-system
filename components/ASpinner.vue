@@ -1,8 +1,19 @@
 <template>
   <span role="status" class="inline-flex items-center gap-2 font-sans" :class="TEXT_CLASS[size]">
     <svg aria-hidden="true" class="spinner shrink-0" :width="PX[size]" :height="PX[size]" viewBox="0 0 24 24" fill="none">
-      <circle cx="12" cy="12" r="9.5" stroke="var(--color-border-default)" stroke-width="3" />
-      <path d="M21.5 12A9.5 9.5 0 0 0 12 2.5" stroke="var(--color-action-primary)" stroke-width="3" stroke-linecap="round" />
+      <!-- 선은 가늘게(24 기준 2, 실제 크기 16/24/32px 에서 1.3/2/2.7px) 두고 바탕 원은 옅은 구분선 색으로 눌러 움직이는 호만 보이게 한다 -->
+      <circle cx="12" cy="12" r="10" stroke="var(--color-border-subtle)" stroke-width="2" />
+      <!-- 둘레 62.8 가운데 약 100도(18)만 그린다 -->
+      <circle
+        cx="12"
+        cy="12"
+        r="10"
+        stroke="var(--color-action-primary)"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-dasharray="18 62.8"
+        transform="rotate(-90 12 12)"
+      />
     </svg>
     <!-- showLabel 이 거짓이어도 글자는 보조기기에 읽힌다 -->
     <span :class="showLabel ? 'text-text-secondary' : 'sr-only'">{{ label }}</span>

@@ -1,7 +1,7 @@
 // A2UI 렌더러 코어 확인. 브라우저 없이 Node 에서 fixture 시나리오를 돌려 송신 메시지와 데이터 모델을 확인한다.
 // 저장소에 테스트 러너가 없어 node:assert 만 쓴다. 실패하면 종료 코드 1.
 //
-// 확인하지 않는 것: Vue 화면(플레이그라운드 a2ui.html 에서 확인), 실제 LLM 출력(4단계)
+// 확인하지 않는 것: Vue 화면(npm run dev 확인 화면에서 확인), 실제 LLM 출력(4단계)
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { NodeResolver, getValue, ResolvedBinding, effect } from '@a2ui/web_core'

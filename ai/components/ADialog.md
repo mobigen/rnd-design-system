@@ -2,7 +2,7 @@
 
 # ADialog
 
-Dialog는 사용자가 특정 작업에 집중하도록 화면 중앙에 표시되는 창입니다. 주로 짧은 입력, 설정 변경, 내용 확인처럼 현재 화면을 벗어나지 않고 처리할 작업에 사용됩니다. 열려 있는 동안 뒤쪽 화면의 조작을 막아 사용자가 창 안의 작업을 먼저 마치도록 합니다.
+Dialog는 사용자가 특정 작업에 집중하도록 화면 중앙에 표시되는 창입니다.
 
 - 분류: 겹쳐 띄우기
 - 관련: [AAlertDialog](AAlertDialog.md), [ASheet](ASheet.md), [APopover](APopover.md), [AButton](AButton.md)

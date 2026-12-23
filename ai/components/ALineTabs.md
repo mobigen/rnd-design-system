@@ -2,7 +2,7 @@
 
 # ALineTabs
 
-Line Tabs는 같은 화면 안에서 보기를 전환하는 탭입니다. 주로 개요, 분석, 보고서처럼 한 대상에 대한 여러 정보를 나누어 보여 줄 때 사용됩니다. 선택한 탭 아래로 밑줄이 따라 움직여 지금 어떤 보기를 보고 있는지 알려 줍니다.
+Line Tabs는 같은 화면 안에서 보기를 전환하는 탭입니다.
 
 - 분류: 이동과 전환
 - 관련: [AMenubar](AMenubar.md), [ANavigationMenu](ANavigationMenu.md), [ASegmentedControl](ASegmentedControl.md), [ACard](ACard.md)

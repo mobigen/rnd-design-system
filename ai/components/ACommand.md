@@ -2,7 +2,7 @@
 
 # ACommand
 
-Command는 검색어를 입력하면 일치하는 명령이나 항목만 남겨 보여 주는 검색 목록입니다. 주로 단축키로 여는 빠른 실행 창이나 메뉴가 많은 화면의 항목 찾기에 사용됩니다. 메뉴를 하나씩 찾아 들어가지 않고도 원하는 기능으로 바로 이동할 수 있게 합니다.
+Command는 검색어를 입력하면 일치하는 명령이나 항목만 남겨 보여 주는 검색 목록입니다.
 
 - 분류: 동작 실행
 - 관련: [ADialog](ADialog.md), [ADropdownMenu](ADropdownMenu.md), [ASelect](ASelect.md), [AInput](AInput.md)

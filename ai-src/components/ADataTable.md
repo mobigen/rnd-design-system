@@ -21,4 +21,6 @@ related: APagination, AEmptyState, ASkeleton, ASheet, ASelectionBar
 - 상태는 `cell-<key>` 슬롯에 `ABadge` 로, 행 동작은 같은 슬롯에 `AButton size="sm"` 이나 ADropdownMenu 로 넣는다. 슬롯 안 버튼을 눌러도 행이 선택되지 않는다.
 - 열 너비는 `width` 에 grid 트랙 값(`'120px'`, `'2fr'`)으로 주고, 숫자 열은 `align: 'right'` 로 둔다.
 - 데이터가 없을 때는 `empty` 슬롯에 `AEmptyState` 를 `:bordered="false"` 로 넣는다. 불러오는 중에는 표 대신 ASkeleton 을 보인다.
-- 정렬과 쪽 넘기기 기능은 없다. 정렬은 호출부가 `rows` 를 정렬해 넘기고, 쪽 넘기기는 표 아래 APagination 으로 붙인다.
+- 정렬할 열은 `sortable: true` 로 두고 `v-model:sort` 로 상태(`{ key, direction }` 또는 `null`)를 받는다. 표는 머리 표시만 바꾸고 `rows` 를 정렬하지 않으므로, 호출부가 그 값으로 전체 데이터를 정렬한 뒤 지금 쪽의 행을 넘긴다. 기본 정렬이 있으면 `sort` 초깃값에 넣어 머리에 보이게 한다.
+- 이름, 날짜, 숫자 열처럼 기준이 분명한 열만 `sortable` 로 둔다. 배지, 행 동작 열에는 두지 않는다.
+- 쪽 넘기기 기능은 없다. 표 아래 APagination 으로 붙인다.

@@ -2,13 +2,16 @@
   "tokens": {
     "layout-columns": {
       "value": "12",
-      "kind": "other"
+      "kind": "other",
+      "comment": "본문 그리드 열 수. 대시보드 지표, 카드 목록처럼 칸을 나눌 때 기준이 된다"
     },
     "layout-gutter": {
-      "value": "{space-4}"
+      "value": "{space-4}",
+      "comment": "그리드 열 사이 간격"
     },
     "layout-margin": {
-      "value": "{space-6}"
+      "value": "{space-10}",
+      "comment": "본문(위쪽 막대 포함)의 좌우 여백"
     },
     "content-max-width-form": {
       "value": "720px"
@@ -18,13 +21,16 @@
       "kind": "other"
     },
     "bp-min": {
-      "value": "1280px"
+      "value": "1280px",
+      "comment": "지원하는 최소 화면 폭. 이보다 좁으면 앱 틀에 min-width 를 걸어 가로 스크롤로 둔다"
     },
     "bp-lg": {
-      "value": "1440px"
+      "value": "1440px",
+      "comment": "설계 기준 화면 폭"
     },
     "bp-xl": {
-      "value": "1920px"
+      "value": "1920px",
+      "comment": "넓은 모니터. 본문 내용 폭은 늘리되 폼은 content-max-width-form 을 넘기지 않는다"
     }
   }
 }

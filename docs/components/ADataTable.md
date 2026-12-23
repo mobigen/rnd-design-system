@@ -1,6 +1,6 @@
 # Data Table
 
-Data Table은 데이터를 행과 열로 정리해 보여 주는 표입니다. 주로 파일 목록, 작업 이력, 사용자 목록처럼 같은 형식의 항목을 비교해서 봐야 할 때 사용됩니다. 행 하나를 골라 상세 정보 화면과 함께 쓰거나, 여러 행을 골라 한꺼번에 처리하는 화면에 쓸 수 있습니다.
+Data Table은 데이터를 행과 열로 정리해 보여 주는 표입니다.
 
 ## State
 
@@ -63,8 +63,46 @@ const rows = [
     :rows="rows"
   />
   <ASelectionBar :count="checked.length" clear-label="선택 해제" @clear="checked = []">
-    <AButton variant="primary">다운로드</AButton>
+    <AButton variant="secondary">다운로드</AButton>
   </ASelectionBar>
+</template>
+```
+
+사람 열은 셀 슬롯에 이니셜 아바타와 이름을 나란히 둡니다.
+
+```vue
+<template #cell-name="{ row }">
+  <div class="flex items-center gap-2.5 min-w-0">
+    <AAvatar :initials="row.name.slice(0, 1)" size="md" aria-hidden="true" />
+    <div class="flex flex-col min-w-0">
+      <span class="truncate">{{ row.name }}</span>
+      <span class="truncate text-xs text-text-tertiary">{{ row.email }}</span>
+    </div>
+  </div>
+</template>
+```
+
+정렬할 열에 `sortable` 을 주고, `v-model:sort` 값으로 행을 정렬해 넘깁니다.
+
+```vue
+<script setup>
+import { ref, computed } from 'vue'
+
+const sort = ref({ key: 'updatedAt', direction: 'desc' })
+const columns = [
+  { key: 'name', label: '이름', sortable: true },
+  { key: 'updatedAt', label: '수정일', width: '120px', sortable: true }
+]
+const sorted = computed(() => {
+  if (!sort.value) return rows
+  const { key, direction } = sort.value
+  const sign = direction === 'asc' ? 1 : -1
+  return [...rows].sort((a, b) => String(a[key]).localeCompare(String(b[key])) * sign)
+})
+</script>
+
+<template>
+  <ADataTable v-model:sort="sort" :columns="columns" :rows="sorted" :selectable="false" />
 </template>
 ```
 
@@ -72,7 +110,7 @@ const rows = [
 
 | 속성 | 값 |
 | --- | --- |
-| `columns` | `Array` (`{ key, label, width, align, wrap }[]`) (필수) |
+| `columns` | `Array` (`{ key, label, width, align, wrap, sortable }[]`) (필수) |
 | `rows` | `Array` (`{ id, ...cells }[]`) (필수) |
 | `modelValue` | String, Number, Array (`multiple` 일 때 `id` 배열) |
 | `multiple` | true, false |
@@ -82,12 +120,14 @@ const rows = [
 | `selectable` | true, false |
 | `deselectable` | true, false |
 | `emptyText` | String |
+| `sort` | `{ key, direction: 'asc' \| 'desc' }`, null (`v-model:sort`) |
 
 ## Events
 
 | 이벤트 | 전달 값 |
 | --- | --- |
 | `update:modelValue` | 행의 `id` 또는 `null`. `multiple` 이면 `id` 배열 |
+| `update:sort` | `{ key, direction }` 또는 `null` |
 
 ## Slots
 
@@ -101,6 +141,8 @@ const rows = [
 
 - 밀도별 행 높이는 최소 높이다. 셀 슬롯에 이름과 이메일처럼 두 줄을 넣으면 행이 내용에 맞춰 늘어난다.
 - 열의 `wrap`을 `true`로 주면 긴 글을 말줄임하지 않고 여러 줄로 보여 준다.
+- 열의 `sortable`을 `true`로 주면 열 머리가 버튼이 된다. 누를 때마다 오름차순, 내림차순, 정렬 해제 순으로 `update:sort` 를 내보내고, 머리에 화살표와 `aria-sort` 를 표시한다.
+- 표는 `rows` 를 직접 정렬하지 않는다. 쪽 넘기기를 하면 `rows` 는 한 쪽 분량뿐이라 표 안에서 정렬하면 전체 순서가 틀리기 때문이다. `v-model:sort` 값으로 호출부(또는 서버)가 전체 데이터를 정렬한 뒤 해당 쪽을 넘긴다.
 - 셀 슬롯 안의 `button`, `a`, `input`, `select`, `textarea`, `label`, `[role=button]`, `[role=checkbox]`을 클릭하면 행 선택이 바뀌지 않는다. 그 요소에서 발생한 키 입력(Enter, Space, 방향키)도 표가 가로채지 않는다.
 - `multiple`을 켜면 맨 앞에 체크박스 열이 생기고 `v-model`은 `id` 배열이 된다. 행 클릭, Space, Enter는 그 행의 선택을 켜고 끈다. 방향키 이동과 Tab 정지는 단일 선택과 같고, 행 체크박스는 Tab 으로 멈추지 않는다.
 - 헤더 체크박스는 지금 `rows`에 있는 행만 모두 고르거나 푼다. 다른 쪽에서 고른 `id`는 배열에 그대로 남는다. 일부만 골랐으면 가로선(indeterminate)으로 보인다.

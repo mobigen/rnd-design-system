@@ -21,7 +21,7 @@ for (const [t, tok] of Object.entries(load('colors').tokens)) {
     rows.push({ t, c: 'Primitives', n: `${prim[1]}/${prim[2]}`, y: 'C', v: tok.value, s: [] })
     continue
   }
-  const m = t.match(/^color-(bg|border|text|action|focus|link|icon|status|tone)-?(.*)$/)
+  const m = t.match(/^color-(bg|border|text|action|focus|link|icon|status|tone|nav|timeline|cover)-?(.*)$/)
   const [, g, rest] = m
   let s
   if (g === 'bg') s = FILL
@@ -32,6 +32,10 @@ for (const [t, tok] of Object.entries(load('colors').tokens)) {
   else if (g === 'action')
     s = /-text$/.test(t) ? ['TEXT_FILL'] : /-border$/.test(t) ? ['STROKE_COLOR'] : [...FILL, 'STROKE_COLOR', 'TEXT_FILL']
   else if (g === 'status' || g === 'tone') s = /-bg$/.test(t) ? FILL : ['TEXT_FILL', 'SHAPE_FILL', 'STROKE_COLOR']
+  // 주 메뉴 면 토큰은 면, 선, 글자로 나뉜다. 간트 차트 색은 막대와 선을 칠한다
+  else if (g === 'nav') s = /-border$/.test(t) ? ['STROKE_COLOR'] : /-text/.test(t) ? ['TEXT_FILL'] : FILL
+  else if (g === 'timeline') s = [...FILL, 'STROKE_COLOR']
+  else if (g === 'cover') s = FILL
   rows.push({ t, c: 'Color', n: `${g}/${rest || 'default'}`, y: 'C', v: val(tok.value), s })
 }
 for (const [t, tok] of Object.entries(load('data-viz').tokens)) {

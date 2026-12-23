@@ -1,6 +1,6 @@
 # Filter Chip
 
-Filter Chip은 누를 때마다 필터 값을 켜고 끄는 작은 버튼입니다. 주로 검색 결과나 목록 위에 놓여 유형, 상태, 분야 같은 조건으로 결과를 좁힐 때 사용됩니다. 각 값 옆에 해당하는 결과 개수를 함께 보여 줄 수 있어 사용자가 필터를 고르기 전에 결과량을 가늠할 수 있습니다.
+Filter Chip은 누를 때마다 필터 값을 켜고 끄는 작은 버튼입니다.
 
 ## State
 
@@ -49,6 +49,7 @@ function toggle(label) {
 
 | 속성 | 값 |
 | --- | --- |
+| `variant` | outline, solid |
 | `label` | String (필수) |
 | `count` | Number |
 | `active` | true, false |
@@ -64,3 +65,5 @@ function toggle(label) {
 ## Notes
 
 - 선택 상태를 내부에서 관리하지 않는다. `active`와 `click`을 호출부가 연결한다.
+- 알약 모양이다. 기본(`outline`)은 고르지 않은 칩이 흰 면과 테두리, 고른 칩이 옅은 주 색 면(`bg-tone-primary-bg`)에 주 색 테두리와 같은 색 굵은 글자다.
+- `variant="solid"` 는 고르지 않은 칩이 회색 면, 고른 칩이 주 색으로 꽉 찬 면에 흰 글자다.

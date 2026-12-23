@@ -1,6 +1,7 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import ADataTable from '../../../../components/ADataTable.vue'
+import AAvatar from '../../../../components/AAvatar.vue'
 import ABadge from '../../../../components/ABadge.vue'
 import AButton from '../../../../components/AButton.vue'
 import ASelectionBar from '../../../../components/ASelectionBar.vue'
@@ -27,10 +28,18 @@ const fileRows = [
   { id: 3, name: '측정값 원본', type: 'CSV', size: '18MB' }
 ]
 const memberColumns = [
-  { key: 'name', label: '사용자', width: '1.4fr' },
+  { key: 'name', label: '사용자', width: '1.4fr', sortable: true },
   { key: 'note', label: '메모', width: '2fr', wrap: true },
-  { key: 'role', label: '권한', width: '80px' }
+  { key: 'role', label: '권한', width: '80px', sortable: true }
 ]
+/* 표는 정렬 상태만 알리고, 행 정렬은 여기서 한다 */
+const memberSort = ref(null)
+const sortedMembers = computed(() => {
+  if (!memberSort.value) return memberRows
+  const { key, direction } = memberSort.value
+  const sign = direction === 'asc' ? 1 : -1
+  return [...memberRows].sort((a, b) => String(a[key]).localeCompare(String(b[key]), 'ko') * sign)
+})
 const memberRows = [
   { id: 1, name: '김지', email: 'kimji@example.com', note: '데이터셋 검수 담당', role: '관리자' },
   {
@@ -79,22 +88,28 @@ const wideRows = [
         :rows="fileRows"
       />
       <ASelectionBar :count="checked.length" clear-label="선택 해제" @clear="checked = []">
-        <AButton variant="primary">다운로드</AButton>
+        <AButton variant="secondary">다운로드</AButton>
       </ASelectionBar>
       <span class="text-sm text-text-tertiary"
         >multiple 로 여러 행 고르기. 고른 수가 1 이상이면 화면 아래에 선택 막대가 뜬다. 선택된 id: {{ checked.join(', ') || '없음' }}</span
       >
     </div>
     <div class="flex flex-col gap-2">
-      <ADataTable :columns="memberColumns" :rows="memberRows" :selectable="false">
+      <ADataTable v-model:sort="memberSort" :columns="memberColumns" :rows="sortedMembers" :selectable="false">
         <template #cell-name="{ row }">
-          <div class="flex flex-col min-w-0">
-            <span class="truncate">{{ row.name }}</span>
-            <span class="truncate text-xs text-text-tertiary">{{ row.email }}</span>
+          <!-- 이름이 옆에 있으므로 아바타는 읽지 않게 숨긴다 -->
+          <div class="flex items-center gap-2.5 min-w-0">
+            <AAvatar :initials="row.name.slice(0, 1)" size="md" aria-hidden="true" />
+            <div class="flex flex-col min-w-0">
+              <span class="truncate">{{ row.name }}</span>
+              <span class="truncate text-xs text-text-tertiary">{{ row.email }}</span>
+            </div>
           </div>
         </template>
       </ADataTable>
-      <span class="text-sm text-text-tertiary">두 줄 셀과 wrap 열. 행 높이는 최소값이라 내용에 맞춰 늘어난다</span>
+      <span class="text-sm text-text-tertiary"
+        >아바타와 두 줄 셀, wrap 열, 열 머리 정렬(사용자, 권한). 행 높이는 최소값이라 내용에 맞춰 늘어난다</span
+      >
     </div>
     <div class="flex flex-col gap-2">
       <ADataTable :columns="columns" :rows="[]" empty-text="조건에 맞는 파일이 없습니다" />

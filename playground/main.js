@@ -1,5 +1,5 @@
 import { createApp } from 'vue'
-import DesignGuide from './DesignGuide.vue'
+import A2uiPlayground from './A2uiPlayground.vue'
 import './style.css'
 
-createApp(DesignGuide).mount('#app')
+createApp(A2uiPlayground).mount('#app')

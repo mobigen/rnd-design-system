@@ -2,7 +2,7 @@
 
 # ASelect
 
-Select는 목록을 펼쳐 값을 고르는 폼 입력 요소입니다. 주로 지역, 분류, 담당자처럼 정해진 선택지 가운데 값을 입력받을 때 사용됩니다. 여러 개를 고르거나 글자를 입력해 목록을 좁힐 수 있고, 라벨과 오류 문구를 함께 표시할 수 있습니다.
+Select는 목록을 펼쳐 값을 고르는 폼 입력 요소입니다.
 
 - 분류: 선택
 - 관련: [ACombobox](ACombobox.md), [ARadioGroup](ARadioGroup.md), [AChoiceCard](AChoiceCard.md), [ATagInput](ATagInput.md)

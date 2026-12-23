@@ -2,7 +2,7 @@
 
 # AInput
 
-Input은 한 줄짜리 글자를 입력받는 요소입니다. 주로 이름, 이메일, 검색어처럼 짧은 값을 받을 때 사용됩니다. 라벨, 도움말, 오류 문구를 함께 표시할 수 있어 무엇을 어떻게 입력해야 하는지 사용자에게 분명하게 알려 줍니다.
+Input은 한 줄짜리 글자를 입력받는 요소입니다.
 
 - 분류: 값 입력
 - 관련: [ATextarea](ATextarea.md), [ANumberInput](ANumberInput.md), [ATagInput](ATagInput.md), [ASelect](ASelect.md)
@@ -25,6 +25,7 @@ Input은 한 줄짜리 글자를 입력받는 요소입니다. 주로 이름, �
 - 오류와 도움말은 `error`, `hint` 로 넘긴다. `AFormField` 로 감싸지 않는다.
 - `name`, `autocomplete`, `maxlength`, `inputmode` 같은 속성은 그대로 주면 `<input>` 에 붙는다.
 - 검색 입력은 `search` 와 `clearable` 을 함께 켜고, `clear` 이벤트에서 결과를 처음 상태로 되돌린다.
+- 페이지나 패널 위쪽에 홀로 놓이는 검색창은 `variant="filled"` 로 둔다. 폼 안의 입력, 필터 칩이나 버튼과 한 줄에 놓인 검색은 `outline`(기본) 그대로 둔다.
 - 같은 폼의 다른 입력과 `size` 를 맞춘다. 툴바나 표 위에서는 주변 버튼 높이에 맞춰 줄인다.
 - 비밀번호는 `type="password"` 와 `autocomplete` 를 준다.
 
@@ -51,6 +52,8 @@ interface AInputProps {
   /** 참이면 라벨 뒤에 별표를 붙이고 입력 요소에 required 를 건다 */
   required?: boolean
   type?: string
+  /** outline 은 테두리, filled 는 회색으로 채운 모양. filled 는 검색창처럼 화면 위쪽에 홀로 놓이는 입력에 쓴다 */
+  variant?: 'outline' | 'filled'
   /** 기본 xl 은 size prop 이 없던 때의 모양과 같다 */
   size?: 'sm' | 'md' | 'lg' | 'xl'
 }
@@ -88,6 +91,8 @@ const keyword = ref('')
 
 ## 참고
 
+- 검색창은 `search clearable variant="filled"` 로 만든다. 채운 모양은 포커스하면 흰 면과 테두리로 바뀐다.
+- `filled` 는 화면 위쪽에 홀로 놓이는 검색창에 쓴다. 다른 입력과 나란히 놓이는 폼에서는 `outline` 으로 맞춘다.
 - `clearable`을 주면 값이 있을 때 오른쪽에 지우기 버튼이 생긴다. 누르면 값을 비우고 `clear` 이벤트를 보낸 뒤 입력에 포커스를 돌려준다. 비활성 상태에서는 보이지 않는다.
 - 지우기 버튼의 접근성 이름은 기본 "입력 지우기"이고 `clearLabel`로 바꾼다.
 - `modelValue`가 `String`만 허용한다. `type="number"`로 써도 값은 문자열로 전달된다.

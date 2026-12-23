@@ -29,7 +29,7 @@ body {
   margin-top: 0;
 }
 /* 본문 글 스타일은 예시 미리보기(.demo, .playground) 안으로 새지 않게 한다 — 예시 속 컴포넌트의 목록·링크·표가 본문 모양을 따라가면 안 된다 */
-@scope (.doc) to (.demo, .playground, .playground-gallery) {
+@scope (.doc) to (.demo, .playground, .playground-gallery, .component-gallery) {
   h1 {
     font-size: 36px;
     line-height: 1.2;
@@ -171,6 +171,51 @@ body {
   tr:hover td {
     background: var(--table-row-hover-bg);
   }
+  /* 따라 하는 순서 안내. <div class="steps"> 안의 h3 마다 번호 원을 붙이고, 원 사이를 세로선으로 잇는다.
+     선은 컨테이너 배경 한 줄로 그리고 원의 배경이 그 위를 덮는다 — 요소 사이 여백에서 선이 끊기지 않게 하려는 것이다 */
+  .steps {
+    counter-reset: step;
+    margin: 24px 0;
+    background: linear-gradient(var(--color-border-default), var(--color-border-default)) no-repeat 15px 16px / 1px calc(100% - 32px);
+  }
+  .steps > h3 {
+    counter-increment: step;
+    position: relative;
+    min-height: 32px;
+    padding-left: 48px;
+    margin: 40px 0 12px;
+    line-height: 32px;
+  }
+  .steps > h3:first-child {
+    margin-top: 0;
+  }
+  .steps > h3::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-full);
+    background: var(--color-bg-surface);
+    font-size: var(--text-sm-size);
+    font-weight: 600;
+  }
+  /* 번호 원 왼쪽에 앵커 기호가 겹치므로 단계 제목에서는 숨긴다 */
+  .steps > h3 .header-anchor {
+    display: none;
+  }
+  .steps > :not(h3) {
+    margin-left: 48px;
+  }
+  /* 본문 표는 width: 100% 라 들여 쓴 만큼 오른쪽으로 넘친다 */
+  .steps > table {
+    width: calc(100% - 48px);
+  }
   /* Props·Events·Slots 표는 이름·값 두 열뿐이라 본문 폭을 채우고 열 위치를 문서마다 같게 맞춘다 */
   :is(h2#props, h2#events, h2#slots) + table {
     display: table;
@@ -310,4 +355,65 @@ body {
   .sidebar-collapse {
     transition: none;
   }
+}
+
+/* 레이아웃 화면 예시는 실제 앱처럼 min-h-screen 으로 쓰여 있다. 문서 안 예시 상자에서는 화면 높이 대신 상자 높이를 채우게 한다 */
+.demo-frame .min-h-screen {
+  min-height: 100%;
+}
+
+/* 화면 예시의 코드, 컴포넌트 문서의 Notes 처럼 필요할 때만 펼쳐 보는 내용 */
+.code-fold,
+.notes-fold {
+  margin: 24px 0 0;
+}
+.code-fold > summary,
+.notes-fold > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md, 6px);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.code-fold > summary::-webkit-details-marker,
+.notes-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.code-fold > summary::before,
+.notes-fold > summary::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--duration-fast, 0.15s);
+}
+.code-fold[open] > summary::before,
+.notes-fold[open] > summary::before {
+  transform: rotate(45deg);
+}
+.code-fold > summary:hover,
+.notes-fold > summary:hover {
+  color: var(--color-text-primary);
+  background: var(--color-bg-surface-hover);
+}
+.code-fold > summary:focus-visible,
+.notes-fold > summary:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+.code-fold[open] > summary,
+.notes-fold[open] > summary {
+  margin-bottom: 12px;
+}
+.notes-fold {
+  margin-top: 8px;
 }

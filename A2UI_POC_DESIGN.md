@@ -365,12 +365,12 @@ a2ui/
   vue/primitives/      A2uiStack(Row, Column), A2uiText, A2uiDivider
   vue/useA2uiHost.js   Vue 용 래퍼 (surface 목록을 ref 로)
   fixtures/index.js    시나리오 5종 (플레이그라운드와 검사 스크립트가 함께 쓴다)
-playground/a2ui.html   목 에이전트 → 렌더링 → 송신 메시지, 데이터 모델 확인 화면
+playground/index.html  목 에이전트 → 렌더링 → 송신 메시지, 데이터 모델 확인 화면
 scripts/check-a2ui.mjs 브라우저 없는 검사 11건 (`npm run check:a2ui`, `release:check`에 포함)
 ```
 
 - `@a2ui/web_core`(0.18.0 고정)와 `zod`는 `devDependencies`에만 둔다. `a2ui/`는 `package.json`의 `files`, `exports`에 넣지 않아 배포 패키지에 들어가지 않는다(`npm pack --dry-run`으로 확인). 배포 진입점은 3단계에서 정한다.
-- 플레이그라운드는 카탈로그 개발 서버(`npm run dev`)의 `/a2ui.html`에서 연다.
+- 플레이그라운드는 `npm run dev`(`http://localhost:5173/`)에서 연다.
 - `spike/a2ui/`는 이 구성으로 옮겼으므로 지운다. 기록은 Git 이력과 16절에 남는다.
 
 ### 17.2 16.5절 발견 반영

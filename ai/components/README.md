@@ -34,7 +34,7 @@
 | 컴포넌트 | 대표 상황 |
 | --- | --- |
 | [ACheckbox](ACheckbox.md) | 저장 버튼을 눌러야 적용되는 켜고 끄기, 약관 동의 |
-| [AChoiceCard](AChoiceCard.md) | 요금제, 배포 방식, 데이터 유형처럼 고르기 전에 설명을 읽어야 하는 선택 |
+| [AChoiceCard](AChoiceCard.md) | 요금제, 배포 방식, 데이터 유형처럼 고르기 전에 설명을 읽어야 하는 선택(`multiple` 이면 여러 개) |
 | [ACombobox](ACombobox.md) | 툴바에서 라벨 없이 정렬 기준, 표시 개수를 바꾸는 경우 |
 | [AFilterChip](AFilterChip.md) | 검색 결과나 목록 위에서 유형, 상태, 분야 같은 조건을 켜고 끄며 결과를 좁히는 경우 |
 | [ARadioGroup](ARadioGroup.md) | 폼에서 선택지 2 ~ 5개 가운데 하나를 고르고, 모두 펼쳐 비교해야 하는 경우 |
@@ -52,6 +52,7 @@
 | [AMenubar](AMenubar.md) | 한 화면 안에서 작업 영역이나 모드를 전환하는 상단 메뉴 막대 |
 | [ANavigationMenu](ANavigationMenu.md) | 화면 상단에 놓는 서비스의 주 메뉴 |
 | [APagination](APagination.md) | 표, 검색 결과처럼 항목이 많은 목록 아래에서 쪽을 넘기는 경우 |
+| [ASideNav](ASideNav.md) | 사이드바형 레이아웃의 왼쪽 주 메뉴. 메뉴가 6개를 넘거나 과제, 관리처럼 묶음으로 나눠야 하는 업무 시스템 |
 | [AStepper](AStepper.md) | 데이터 등록, 신청서 작성, 초기 설정처럼 순서대로 입력하는 여러 단계 화면의 위쪽 |
 
 ## 겹쳐 띄우기
@@ -83,6 +84,9 @@
 | --- | --- |
 | [AAccordion](AAccordion.md) | FAQ처럼 제목을 먼저 보여 주고 내용은 필요할 때만 펼치는 경우 |
 | [AAvatar](AAvatar.md) | 댓글 작성자, 담당자, 참여자 목록처럼 사람을 구분해 보여 주는 곳 |
-| [ACard](ACard.md) | 설정 묶음, 요약 정보처럼 관련 내용을 한 덩어리로 묶는 경우 |
+| [ACard](ACard.md) | 대시보드에서 요약 정보를 칸 단위로 나누는 경우 |
 | [ACodeBlock](ACodeBlock.md) | API 요청과 응답 예시, 연동 설정값, 쿼리 예시처럼 그대로 복사해 쓰는 내용 |
 | [ADataTable](ADataTable.md) | 파일 목록, 작업 이력, 사용자 목록처럼 같은 형식의 항목을 행과 열로 비교하는 경우 |
+| [ADescriptionList](ADescriptionList.md) | 상세 화면에서 한 대상의 기본 정보(번호, 기관, 기간, 담당자)를 이름과 값으로 보이는 경우 |
+| [AGantt](AGantt.md) | 과제, 사업, 계약처럼 기간이 있는 항목 여러 개를 같은 시간 축에서 비교하는 경우 |
+| [AMediaCard](AMediaCard.md) | 자료실, 성과물(논문, 특허, SW), 공지, 가이드처럼 같은 형식의 글을 격자로 훑어보는 경우 |

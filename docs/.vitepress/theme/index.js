@@ -1,10 +1,13 @@
 import Layout from './Layout.vue'
 import Demo from './components/Demo.vue'
 import Playground from './components/Playground.vue'
+import ComponentGallery from './components/ComponentGallery.vue'
+import PatternParts from './components/PatternParts.vue'
 import FigmaLink from './components/FigmaLink.vue'
 import FoundationColors from './components/FoundationColors.vue'
 import FoundationTypography from './components/FoundationTypography.vue'
 import FoundationSpacing from './components/FoundationSpacing.vue'
+import FoundationLayout from './components/FoundationLayout.vue'
 import FoundationIcons from './components/FoundationIcons.vue'
 import FoundationSemanticColors from './components/FoundationSemanticColors.vue'
 import './style.css'
@@ -51,10 +54,13 @@ export default {
     if (typeof window !== 'undefined') setupCopyButtons()
     app.component('Demo', Demo)
     app.component('Playground', Playground)
+    app.component('ComponentGallery', ComponentGallery)
+    app.component('PatternParts', PatternParts)
     app.component('FigmaLink', FigmaLink)
     app.component('FoundationColors', FoundationColors)
     app.component('FoundationTypography', FoundationTypography)
     app.component('FoundationSpacing', FoundationSpacing)
+    app.component('FoundationLayout', FoundationLayout)
     app.component('FoundationIcons', FoundationIcons)
     app.component('FoundationSemanticColors', FoundationSemanticColors)
   }

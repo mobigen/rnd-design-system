@@ -18,3 +18,4 @@ related: ASegmentedControl, ACheckbox, APopover, AEmptyState
 - `count` 는 숫자로 넘긴다. 개수를 보이지 않을 때는 prop 을 빼거나 `null` 로 둔다.
 - `disabled` 는 고르면 결과가 0건이 되는 값에 쓴다. 이미 켜진 칩은 끌 수 있도록 `disabled` 를 주지 않는다.
 - 결과가 0건이 되면 목록 자리에 AEmptyState 와 "조건 모두 해제" 버튼을 둔다.
+- 기본 모양(`outline`)을 쓴다. 칩이 3~4개 이하로 적거나 `radio` 묶음이라 고른 값을 강하게 보여야 할 때만 `variant="solid"` 를 쓴다. 한 화면의 칩 묶음은 같은 모양으로 맞춘다.

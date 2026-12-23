@@ -89,6 +89,39 @@ export interface RndBreadcrumbItem {
   [key: string]: any
 }
 
+/** Description List 한 항목 */
+export interface RndDescriptionItem {
+  label: string
+  /** 비어 있으면(null, undefined, '') emptyText 를 보인다 */
+  value?: string | number | null
+  /** value 슬롯에서 항목을 고를 때 쓰는 이름 */
+  key?: string
+  /** 차지할 열 수. columns 보다 크면 columns 로 줄인다 */
+  span?: number
+}
+
+/** Gantt 막대의 시점 표시 (평가, 마감) */
+export interface RndGanttMilestone {
+  /** 'YYYY-MM-DD' 또는 Date */
+  date: string | Date
+  label: string
+}
+
+/** Gantt 막대 한 줄 */
+export interface RndGanttItem {
+  id?: string | number
+  label: string
+  description?: string
+  /** 'YYYY-MM-DD' 또는 Date */
+  start: string | Date
+  /** 'YYYY-MM-DD' 또는 Date */
+  end: string | Date
+  /** 지난 기간 막대 색. 일정이 늦어진 항목만 지정한다 */
+  tone?: 'warning' | 'danger'
+  milestones?: RndGanttMilestone[]
+  [key: string]: any
+}
+
 /** Data Table 열 */
 export interface RndTableColumn {
   key: string
@@ -98,6 +131,14 @@ export interface RndTableColumn {
   align?: 'left' | 'right' | 'center'
   /** true 면 긴 글을 말줄임하지 않고 여러 줄로 줄바꿈한다 */
   wrap?: boolean
+  /** true 면 열 머리를 눌러 정렬 상태를 바꾼다. 행 정렬은 호출부가 한다 */
+  sortable?: boolean
+}
+
+/** Data Table 정렬 상태 */
+export interface RndTableSort {
+  key: string
+  direction: 'asc' | 'desc'
 }
 
 /** Data Table 행. id 는 선택 상태를 구분하는 키다 */
@@ -132,4 +173,46 @@ export interface RndTreeNode {
 export interface RndRejectedFile {
   file: File
   reason: 'type' | 'size' | 'count' | 'duplicate'
+}
+
+/** Side Nav 메뉴 항목 */
+export interface RndSideNavItem {
+  value: RndValue
+  label: string
+  /** @lucide/vue 아이콘 컴포넌트 */
+  icon?: any
+  /** 있으면 링크 주소. 없으면 기본 이동을 막는다 */
+  href?: string
+  /** 메뉴 끝 옅은 숫자 */
+  count?: number
+  /** 메뉴 끝 배지 글자("D-3"). count 보다 앞선다 */
+  badge?: string
+  badgeTone?: string
+  /** 하위 메뉴. 있으면 이 항목은 펼침 버튼이 된다 */
+  children?: RndSideNavItem[]
+  [key: string]: any
+}
+
+/** Side Nav 메뉴 묶음 */
+export interface RndSideNavGroup {
+  group?: string
+  items: RndSideNavItem[]
+}
+
+/** Side Nav 보조 링크 */
+export interface RndSideNavLink {
+  value: RndValue
+  label: string
+  icon?: any
+  href?: string
+  /** 참이면 새 글 점을 찍는다 */
+  dot?: boolean
+}
+
+/** Side Nav 계정 줄 */
+export interface RndSideNavUser {
+  name: string
+  role?: string
+  src?: string
+  initials?: string
 }

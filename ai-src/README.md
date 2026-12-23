@@ -42,3 +42,21 @@ related: ACombobox, ARadioGroup
 - prop, 값, 이벤트는 타입 선언에 실제로 있는 것만 쓴다.
 - docs 의 Notes 와 같은 내용은 반복하지 않는다. 생성 파일에 Notes 가 함께 들어간다.
 - 숫자 기준은 `ai/choosing.md` 와 맞춘다.
+
+## 화면 예시
+
+`patterns/<이름>.md` 는 LLM용 화면 예시 `ai/patterns/<이름>.md` 의 원본이다. 코드는 문서 사이트 데모 `docs/.vitepress/theme/demos/patterns/<이름>.vue` 에서 가져온다. 같은 이름의 두 파일이 함께 있어야 하고, 하나만 있으면 `build:ai` 와 `release:check` 가 실패한다.
+
+```markdown
+title: 목록 화면
+summary: 여러 건을 검색하고 걸러서 표로 보고, 골라서 한꺼번에 처리하는 화면
+
+## 쓰는 경우
+## 화면 구성
+## 규칙
+## 흔한 실수
+```
+
+- 네 제목이 모두 있어야 한다. `summary` 는 `ai/patterns/README.md` 목록에 실린다.
+- 데모 `.vue` 는 과제 코드와 같게 `@mobigen/rnd-design-system` 에서 import 한다. `vue`, `@lucide/vue` 말고 다른 곳을 import 하면 빌드가 실패한다.
+- 화면 예시를 추가하면 문서 사이트 `docs/patterns/<이름>.md` 와 `docs/patterns/index.md`, 사이드바(`docs/.vitepress/config.mjs`)에도 넣는다.

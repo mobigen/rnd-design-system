@@ -2,7 +2,7 @@
 
 # ABreadcrumb
 
-Breadcrumb는 현재 페이지가 전체 메뉴 구조에서 어디에 있는지 보여 주는 경로입니다. 주로 메뉴가 여러 단계로 깊어지는 관리 화면의 페이지 제목 위에 사용됩니다. 상위 단계를 누르면 바로 그 페이지로 이동할 수 있어 뒤로 가기를 여러 번 누르지 않아도 됩니다.
+Breadcrumb는 현재 페이지가 전체 메뉴 구조에서 어디에 있는지 보여 주는 경로입니다.
 
 - 분류: 이동과 전환
 - 관련: [ANavigationMenu](ANavigationMenu.md), [AStepper](AStepper.md), [ALineTabs](ALineTabs.md)

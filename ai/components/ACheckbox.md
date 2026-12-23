@@ -2,7 +2,7 @@
 
 # ACheckbox
 
-Checkbox는 항목을 선택하거나 해제하는 요소입니다. 주로 약관 동의, 알림 설정, 목록에서 여러 항목 고르기처럼 각각 독립적으로 켜고 끄는 값에 사용됩니다. 일부만 선택된 상태를 표시할 수 있어 전체 선택과 하위 항목을 함께 다룰 때도 상태를 정확하게 보여 줍니다.
+Checkbox는 항목을 선택하거나 해제하는 요소입니다.
 
 - 분류: 선택
 - 관련: [ASwitch](ASwitch.md), [AFormField](AFormField.md), [ARadioGroup](ARadioGroup.md), [ASelect](ASelect.md)

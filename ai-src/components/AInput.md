@@ -16,5 +16,6 @@ related: ATextarea, ANumberInput, ATagInput, ASelect
 - 오류와 도움말은 `error`, `hint` 로 넘긴다. `AFormField` 로 감싸지 않는다.
 - `name`, `autocomplete`, `maxlength`, `inputmode` 같은 속성은 그대로 주면 `<input>` 에 붙는다.
 - 검색 입력은 `search` 와 `clearable` 을 함께 켜고, `clear` 이벤트에서 결과를 처음 상태로 되돌린다.
+- 페이지나 패널 위쪽에 홀로 놓이는 검색창은 `variant="filled"` 로 둔다. 폼 안의 입력, 필터 칩이나 버튼과 한 줄에 놓인 검색은 `outline`(기본) 그대로 둔다.
 - 같은 폼의 다른 입력과 `size` 를 맞춘다. 툴바나 표 위에서는 주변 버튼 높이에 맞춰 줄인다.
 - 비밀번호는 `type="password"` 와 `autocomplete` 를 준다.

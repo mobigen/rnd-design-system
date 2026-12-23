@@ -2,11 +2,11 @@
 
 > 자동 생성 문서입니다. 직접 수정하지 말고 `tokens/*.json` 을 고친 뒤 `npm run build:tokens` 를 실행하세요.
 
-전체 278개. CSS 에서는 `var(--이름)` 으로 사용합니다.
+전체 314개. CSS 에서는 `var(--이름)` 으로 사용합니다.
 
 ## colors
 
-원본: `tokens/colors.json` · 161개
+원본: `tokens/colors.json` · 196개
 
 | 토큰 | 값 | 실제 값 | 비고 |
 |---|---|---|---|
@@ -43,9 +43,11 @@
 | `--color-amber-100` | `#ffdfb1` |  | Primitive / Semantic state colors, 4 steps each |
 | `--color-amber-600` | `#da950b` |  | Primitive / Semantic state colors, 4 steps each |
 | `--color-amber-700` | `#a45f00` |  | Primitive / Semantic state colors, 4 steps each |
+| `--color-amber-800` | `#855000` |  | Primitive / Semantic state colors, 4 steps each |
 | `--color-amber-900` | `#5a3500` |  | Primitive / Semantic state colors, 4 steps each · 다크 테마의 상태 배경용 |
 | `--color-red-50` | `#ffedeb` |  | Primitive / Semantic state colors, 4 steps each |
 | `--color-red-100` | `#fed2cd` |  | Primitive / Semantic state colors, 4 steps each |
+| `--color-red-500` | `#bf4040` |  | Primitive / Semantic state colors, 4 steps each |
 | `--color-red-600` | `#cc272e` |  | Primitive / Semantic state colors, 4 steps each |
 | `--color-red-700` | `#a50d1c` |  | Primitive / Semantic state colors, 4 steps each |
 | `--color-red-900` | `#5c0a12` |  | Primitive / Semantic state colors, 4 steps each · 다크 테마의 상태 배경용 |
@@ -56,34 +58,42 @@
 | `--color-cyan-900` | `#003c4d` |  | Primitive / Semantic state colors, 4 steps each · 다크 테마의 상태 배경용 |
 | `--color-blue-50` | `#e7f2fe` |  | Primitive / Badge hues, 4 steps each |
 | `--color-blue-100` | `#c8e1fe` |  | Primitive / Badge hues, 4 steps each |
+| `--color-blue-300` | `#9ccbfb` |  | Primitive / Cover hues (글 카드 색 면용 300 단계) |
 | `--color-blue-700` | `#015093` |  | Primitive / Badge hues, 4 steps each |
 | `--color-blue-900` | `#072747` |  | Primitive / Badge hues, 4 steps each |
 | `--color-indigo-50` | `#edf0ff` |  | Primitive / Badge hues, 4 steps each |
 | `--color-indigo-100` | `#d5dcff` |  | Primitive / Badge hues, 4 steps each |
+| `--color-indigo-300` | `#aab6fd` |  | Primitive / Cover hues (글 카드 색 면용 300 단계) |
 | `--color-indigo-700` | `#3f439a` |  | Primitive / Badge hues, 4 steps each |
 | `--color-indigo-900` | `#1e2248` |  | Primitive / Badge hues, 4 steps each |
 | `--color-purple-50` | `#f4edfe` |  | Primitive / Badge hues, 4 steps each |
 | `--color-purple-100` | `#e7d5ff` |  | Primitive / Badge hues, 4 steps each |
+| `--color-purple-300` | `#cfb0fb` |  | Primitive / Cover hues (글 카드 색 면용 300 단계) |
 | `--color-purple-700` | `#62368c` |  | Primitive / Badge hues, 4 steps each |
 | `--color-purple-900` | `#2e1c41` |  | Primitive / Badge hues, 4 steps each |
 | `--color-pink-50` | `#feebf3` |  | Primitive / Badge hues, 4 steps each |
 | `--color-pink-100` | `#fecee4` |  | Primitive / Badge hues, 4 steps each |
+| `--color-pink-300` | `#f5a8c4` |  | Primitive / Cover hues (글 카드 색 면용 300 단계) |
 | `--color-pink-700` | `#84255a` |  | Primitive / Badge hues, 4 steps each |
 | `--color-pink-900` | `#3e162b` |  | Primitive / Badge hues, 4 steps each |
 | `--color-orange-50` | `#feede4` |  | Primitive / Badge hues, 4 steps each |
 | `--color-orange-100` | `#fed4be` |  | Primitive / Badge hues, 4 steps each |
+| `--color-orange-300` | `#fbb48f` |  | Primitive / Cover hues (글 카드 색 면용 300 단계) |
 | `--color-orange-700` | `#803702` |  | Primitive / Badge hues, 4 steps each |
 | `--color-orange-900` | `#411902` |  | Primitive / Badge hues, 4 steps each |
 | `--color-yellow-50` | `#f7f1d9` |  | Primitive / Badge hues, 4 steps each |
 | `--color-yellow-100` | `#ecdeaa` |  | Primitive / Badge hues, 4 steps each |
+| `--color-yellow-300` | `#f7dc8c` |  | Primitive / Cover hues (글 카드 색 면용 300 단계) |
 | `--color-yellow-700` | `#5f4f01` |  | Primitive / Badge hues, 4 steps each |
 | `--color-yellow-900` | `#2f2601` |  | Primitive / Badge hues, 4 steps each |
 | `--color-lime-50` | `#ebf5df` |  | Primitive / Badge hues, 4 steps each |
 | `--color-lime-100` | `#d1e8b6` |  | Primitive / Badge hues, 4 steps each |
+| `--color-lime-300` | `#b5d98c` |  | Primitive / Cover hues (글 카드 색 면용 300 단계) |
 | `--color-lime-700` | `#3e5a01` |  | Primitive / Badge hues, 4 steps each |
 | `--color-lime-900` | `#1c2c00` |  | Primitive / Badge hues, 4 steps each |
 | `--color-teal-50` | `#dbf8f2` |  | Primitive / Badge hues, 4 steps each |
 | `--color-teal-100` | `#aaeee1` |  | Primitive / Badge hues, 4 steps each |
+| `--color-teal-300` | `#7fe0cd` |  | Primitive / Cover hues (글 카드 색 면용 300 단계) |
 | `--color-teal-700` | `#035d53` |  | Primitive / Badge hues, 4 steps each |
 | `--color-teal-900` | `#002e28` |  | Primitive / Badge hues, 4 steps each |
 | `--color-brown-50` | `#f8efe8` |  | Primitive / Badge hues, 4 steps each |
@@ -107,6 +117,7 @@
 | `--color-bg-inverse` | → `color-slate-800` | `#292e34` | Semantic / surfaces · 밝은 화면 위에 뜨는 어두운 면 (툴팁, 기본 배지) |
 | `--color-bg-inverse-strong` | → `color-slate-900` | `#11161d` | Semantic / surfaces · 가장 어두운 면 (선택 막대) |
 | `--color-border-default` | → `color-slate-200` | `#dbdee2` | Semantic / borders |
+| `--color-border-subtle` | → `color-slate-100` | `#eceff2` | Semantic / borders |
 | `--color-border-strong` | → `color-slate-300` | `#c1c4c9` | Semantic / borders |
 | `--color-border-disabled` | → `color-slate-200` | `#dbdee2` | Semantic / borders |
 | `--color-border-emphasis` | → `color-slate-400` | `#a1a5aa` | Semantic / borders · 선택된 카드처럼 한 단계 더 강조하는 테두리 |
@@ -117,29 +128,43 @@
 | `--color-text-disabled` | → `color-slate-400` | `#a1a5aa` | Semantic / text |
 | `--color-text-inverse` | → `color-slate-0` | `#feffff` | Semantic / text |
 | `--color-text-inverse-muted` | → `color-slate-100` | `#eceff2` | Semantic / text · 어두운 면 위의 보조 글자 |
-| `--color-action-primary` | → `color-primary-600` | `#233577` | Semantic / action |
-| `--color-action-primary-hover` | → `color-primary-700` | `#182762` | Semantic / action |
-| `--color-action-primary-active` | → `color-primary-700` | `#182762` | Semantic / action |
-| `--color-action-danger` | → `color-red-700` | `#a50d1c` | Semantic / action · 되돌릴 수 없는 동작의 버튼 배경 |
-| `--color-action-danger-hover` | → `color-red-600` | `#cc272e` | Semantic / action |
+| `--color-action-primary` | → `color-primary-500` | `#4667b9` | Semantic / action |
+| `--color-action-primary-hover` | → `color-primary-600` | `#233577` | Semantic / action |
+| `--color-action-primary-active` | → `color-primary-600` | `#233577` | Semantic / action |
+| `--color-action-danger` | → `color-red-500` | `#bf4040` | Semantic / action · 되돌릴 수 없는 동작의 버튼 배경 |
+| `--color-action-danger-hover` | → `color-red-700` | `#a50d1c` | Semantic / action |
 | `--color-action-secondary-bg` | → `color-slate-0` | `#feffff` | Semantic / action |
 | `--color-action-secondary-border` | → `color-slate-200` | `#dbdee2` | Semantic / action |
 | `--color-action-secondary-text` | → `color-slate-700` | `#43484e` | Semantic / action |
 | `--color-focus-ring` | → `color-primary-500` | `#4667b9` | Semantic / focus |
 | `--color-focus-ring-on-primary` | → `color-slate-0` | `#feffff` | Semantic / focus |
 | `--color-focus-ring-subtle` | → `color-primary-100` | `#d4e9ff` | Semantic / focus · 입력 요소 포커스 시 테두리 바깥에 번지는 연한 링 |
-| `--color-link` | → `color-primary-600` | `#233577` | Semantic / link |
-| `--color-link-hover` | → `color-primary-700` | `#182762` | Semantic / link |
+| `--color-link` | → `color-primary-500` | `#4667b9` | Semantic / link |
+| `--color-link-hover` | → `color-primary-600` | `#233577` | Semantic / link |
+| `--color-nav-bg` | → `color-primary-700` | `#182762` | Semantic / navigation · 앱 주 메뉴의 면 (사이드바, 상단 막대). 브랜드 색은 이 면에 모은다 |
+| `--color-nav-bg-active` | → `color-primary-800` | `#101c4c` | Semantic / navigation · 주 메뉴에서 현재 위치 항목의 면 |
+| `--color-nav-border` | → `color-primary-600` | `#233577` | Semantic / navigation · 주 메뉴 면 안의 구분선 |
+| `--color-nav-text` | → `color-primary-200` | `#b2d4fe` | Semantic / navigation · 주 메뉴의 기본 글자 |
+| `--color-nav-text-active` | → `color-primary-0` | `#f7fbfe` | Semantic / navigation · 주 메뉴의 현재 위치, 올린 항목, 서비스 이름 글자 |
+| `--color-nav-indicator` | → `color-primary-300` | `#8ab6f7` | Semantic / navigation · 주 메뉴 현재 위치 표시 막대 |
+| `--color-timeline-elapsed` | → `color-primary-500` | `#4667b9` | Semantic / timeline · 간트 차트에서 오늘까지 지난 기간 |
+| `--color-timeline-remaining` | → `color-primary-100` | `#d4e9ff` | Semantic / timeline · 간트 차트에서 남은 기간 |
+| `--color-timeline-milestone` | → `color-primary-500` | `#4667b9` | Semantic / timeline · 간트 차트의 평가, 마감 같은 시점 표시 |
+| `--color-timeline-today` | → `color-red-500` | `#bf4040` | Semantic / timeline · 간트 차트의 오늘 선 |
 | `--color-icon-default` | → `color-text-secondary` | `#5f646a` | Semantic / icon |
 | `--color-icon-muted` | → `color-text-tertiary` | `#7c8186` | Semantic / icon |
 | `--color-icon-disabled` | → `color-text-disabled` | `#a1a5aa` | Semantic / icon |
 | `--color-status-success-bg` | → `color-green-50` | `#e6f8e6` | Semantic / status |
+| `--color-status-success-bg-strong` | → `color-green-100` | `#c9edc9` | Semantic / status |
 | `--color-status-success-text` | → `color-green-700` | `#186a23` | Semantic / status |
 | `--color-status-warning-bg` | → `color-amber-50` | `#fff3df` | Semantic / status |
-| `--color-status-warning-text` | → `color-amber-700` | `#a45f00` | Semantic / status |
+| `--color-status-warning-bg-strong` | → `color-amber-100` | `#ffdfb1` | Semantic / status |
+| `--color-status-warning-text` | → `color-amber-800` | `#855000` | Semantic / status |
 | `--color-status-danger-bg` | → `color-red-50` | `#ffedeb` | Semantic / status |
+| `--color-status-danger-bg-strong` | → `color-red-100` | `#fed2cd` | Semantic / status |
 | `--color-status-danger-text` | → `color-red-700` | `#a50d1c` | Semantic / status |
 | `--color-status-info-bg` | → `color-cyan-50` | `#e4f5fb` | Semantic / status |
+| `--color-status-info-bg-strong` | → `color-cyan-100` | `#bae7f5` | Semantic / status |
 | `--color-status-info-text` | → `color-cyan-700` | `#006a88` | Semantic / status |
 | `--color-status-success-border` | → `color-green-100` | `#c9edc9` | Semantic / status |
 | `--color-status-warning-border` | → `color-amber-100` | `#ffdfb1` | Semantic / status |
@@ -147,7 +172,7 @@
 | `--color-status-info-border` | → `color-cyan-100` | `#bae7f5` | Semantic / status |
 | `--color-status-success-solid` | → `color-green-600` | `#308639` | Semantic / status · 진행 막대, 상태 점, 차트처럼 면을 채우는 상태 색. 글자색(-text)은 채움용으로 쓰지 않는다 |
 | `--color-status-warning-solid` | → `color-amber-600` | `#da950b` | Semantic / status · 진행 막대, 상태 점, 차트처럼 면을 채우는 상태 색. 글자색(-text)은 채움용으로 쓰지 않는다 |
-| `--color-status-danger-solid` | → `color-red-600` | `#cc272e` | Semantic / status · 진행 막대, 상태 점, 차트처럼 면을 채우는 상태 색. 글자색(-text)은 채움용으로 쓰지 않는다 |
+| `--color-status-danger-solid` | → `color-red-500` | `#bf4040` | Semantic / status · 진행 막대, 상태 점, 차트처럼 면을 채우는 상태 색. 글자색(-text)은 채움용으로 쓰지 않는다 |
 | `--color-status-info-solid` | → `color-cyan-600` | `#0089ab` | Semantic / status · 진행 막대, 상태 점, 차트처럼 면을 채우는 상태 색. 글자색(-text)은 채움용으로 쓰지 않는다 |
 | `--color-tone-neutral-bg` | → `color-slate-100` | `#eceff2` | Semantic / tone (배지 등 분류용 색) |
 | `--color-tone-neutral-text` | → `color-slate-700` | `#43484e` | Semantic / tone (배지 등 분류용 색) |
@@ -171,6 +196,16 @@
 | `--color-tone-teal-text` | → `color-teal-700` | `#035d53` | Semantic / tone (배지 등 분류용 색) |
 | `--color-tone-brown-bg` | → `color-brown-50` | `#f8efe8` | Semantic / tone (배지 등 분류용 색) |
 | `--color-tone-brown-text` | → `color-brown-700` | `#68482e` | Semantic / tone (배지 등 분류용 색) |
+| `--color-cover-blue-from` | → `color-blue-300` | `#9ccbfb` | Semantic / cover (글 카드 위쪽 색 면) |
+| `--color-cover-blue-to` | → `color-indigo-300` | `#aab6fd` | Semantic / cover (글 카드 위쪽 색 면) |
+| `--color-cover-purple-from` | → `color-indigo-300` | `#aab6fd` | Semantic / cover (글 카드 위쪽 색 면) |
+| `--color-cover-purple-to` | → `color-purple-300` | `#cfb0fb` | Semantic / cover (글 카드 위쪽 색 면) |
+| `--color-cover-warm-from` | → `color-yellow-300` | `#f7dc8c` | Semantic / cover (글 카드 위쪽 색 면) |
+| `--color-cover-warm-to` | → `color-pink-300` | `#f5a8c4` | Semantic / cover (글 카드 위쪽 색 면) |
+| `--color-cover-green-from` | → `color-lime-300` | `#b5d98c` | Semantic / cover (글 카드 위쪽 색 면) |
+| `--color-cover-green-to` | → `color-teal-300` | `#7fe0cd` | Semantic / cover (글 카드 위쪽 색 면) |
+| `--color-cover-neutral-from` | → `color-slate-100` | `#eceff2` | Semantic / cover (글 카드 위쪽 색 면) |
+| `--color-cover-neutral-to` | → `color-slate-300` | `#c1c4c9` | Semantic / cover (글 카드 위쪽 색 면) |
 
 **재정의: `[data-theme='dark']`**
 
@@ -186,6 +221,7 @@
 | `--color-bg-skeleton-a` | → `color-slate-800` | `#292e34` |
 | `--color-bg-skeleton-b` | → `color-slate-700` | `#43484e` |
 | `--color-border-default` | → `color-slate-700` | `#43484e` |
+| `--color-border-subtle` | → `color-slate-800` | `#292e34` |
 | `--color-border-strong` | → `color-slate-600` | `#5f646a` |
 | `--color-border-disabled` | → `color-slate-700` | `#43484e` |
 | `--color-border-emphasis` | → `color-slate-500` | `#7c8186` |
@@ -205,12 +241,16 @@
 | `--color-link` | → `color-primary-300` | `#8ab6f7` |
 | `--color-link-hover` | → `color-primary-200` | `#b2d4fe` |
 | `--color-status-success-bg` | → `color-green-900` | `#0f3d16` |
+| `--color-status-success-bg-strong` | → `color-green-900` | `#0f3d16` |
 | `--color-status-success-text` | → `color-green-100` | `#c9edc9` |
 | `--color-status-warning-bg` | → `color-amber-900` | `#5a3500` |
+| `--color-status-warning-bg-strong` | → `color-amber-900` | `#5a3500` |
 | `--color-status-warning-text` | → `color-amber-100` | `#ffdfb1` |
 | `--color-status-danger-bg` | → `color-red-900` | `#5c0a12` |
+| `--color-status-danger-bg-strong` | → `color-red-900` | `#5c0a12` |
 | `--color-status-danger-text` | → `color-red-100` | `#fed2cd` |
 | `--color-status-info-bg` | → `color-cyan-900` | `#003c4d` |
+| `--color-status-info-bg-strong` | → `color-cyan-900` | `#003c4d` |
 | `--color-status-info-text` | → `color-cyan-100` | `#bae7f5` |
 | `--color-bg-inverse` | → `color-slate-700` | `#43484e` |
 | `--color-bg-inverse-strong` | → `color-slate-800` | `#292e34` |
@@ -245,6 +285,25 @@
 | `--color-tone-teal-text` | → `color-teal-100` | `#aaeee1` |
 | `--color-tone-brown-bg` | → `color-brown-900` | `#312318` |
 | `--color-tone-brown-text` | → `color-brown-100` | `#eedacb` |
+| `--color-nav-bg` | → `color-primary-900` | `#091235` |
+| `--color-nav-bg-active` | → `color-primary-800` | `#101c4c` |
+| `--color-nav-border` | → `color-primary-800` | `#101c4c` |
+| `--color-nav-text` | → `color-primary-200` | `#b2d4fe` |
+| `--color-nav-text-active` | → `color-primary-0` | `#f7fbfe` |
+| `--color-nav-indicator` | → `color-primary-300` | `#8ab6f7` |
+| `--color-timeline-elapsed` | → `color-primary-400` | `#6791de` |
+| `--color-timeline-remaining` | → `color-primary-800` | `#101c4c` |
+| `--color-timeline-milestone` | → `color-primary-300` | `#8ab6f7` |
+| `--color-cover-blue-from` | → `color-blue-900` | `#072747` |
+| `--color-cover-blue-to` | → `color-indigo-700` | `#3f439a` |
+| `--color-cover-purple-from` | → `color-indigo-900` | `#1e2248` |
+| `--color-cover-purple-to` | → `color-purple-700` | `#62368c` |
+| `--color-cover-warm-from` | → `color-yellow-900` | `#2f2601` |
+| `--color-cover-warm-to` | → `color-pink-700` | `#84255a` |
+| `--color-cover-green-from` | → `color-lime-900` | `#1c2c00` |
+| `--color-cover-green-to` | → `color-teal-700` | `#035d53` |
+| `--color-cover-neutral-from` | → `color-slate-800` | `#292e34` |
+| `--color-cover-neutral-to` | → `color-slate-700` | `#43484e` |
 
 ## typography
 
@@ -304,7 +363,7 @@
 
 ## sizing
 
-원본: `tokens/sizing.json` · 11개
+원본: `tokens/sizing.json` · 12개
 
 | 토큰 | 값 | 실제 값 | 비고 |
 |---|---|---|---|
@@ -318,6 +377,7 @@
 | `--row-comfortable` | `40px` |  |  |
 | `--row-spacious` | `48px` |  |  |
 | `--sidebar-width` | `320px` |  |  |
+| `--nav-sidebar-width` | `240px` |  | 앱 주 메뉴 사이드바의 폭. sidebar-width(320px)는 필터, 상세 패널 같은 넓은 보조 영역에 쓴다 |
 | `--panel-width-sm` | `360px` |  |  |
 
 ## radius
@@ -360,14 +420,14 @@
 
 | 토큰 | 값 | 실제 값 | 비고 |
 |---|---|---|---|
-| `--layout-columns` | `12` |  |  |
-| `--layout-gutter` | → `space-4` | `16px` |  |
-| `--layout-margin` | → `space-6` | `24px` |  |
+| `--layout-columns` | `12` |  | 본문 그리드 열 수. 대시보드 지표, 카드 목록처럼 칸을 나눌 때 기준이 된다 |
+| `--layout-gutter` | → `space-4` | `16px` | 그리드 열 사이 간격 |
+| `--layout-margin` | → `space-10` | `40px` | 본문(위쪽 막대 포함)의 좌우 여백 |
 | `--content-max-width-form` | `720px` |  |  |
 | `--content-max-width-table` | `none` |  |  |
-| `--bp-min` | `1280px` |  |  |
-| `--bp-lg` | `1440px` |  |  |
-| `--bp-xl` | `1920px` |  |  |
+| `--bp-min` | `1280px` |  | 지원하는 최소 화면 폭. 이보다 좁으면 앱 틀에 min-width 를 걸어 가로 스크롤로 둔다 |
+| `--bp-lg` | `1440px` |  | 설계 기준 화면 폭 |
+| `--bp-xl` | `1920px` |  | 넓은 모니터. 본문 내용 폭은 늘리되 폼은 content-max-width-form 을 넘기지 않는다 |
 
 ## iconography
 

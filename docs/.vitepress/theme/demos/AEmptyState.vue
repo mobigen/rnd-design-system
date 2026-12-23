@@ -24,7 +24,7 @@ const cleared = ref(0)
     >
       <AButton variant="secondary" @click="cleared++">조건 모두 해제</AButton>
     </AEmptyState>
-    <AEmptyState :bordered="false" :icon="SearchX" title="테두리 없는 빈 상태" description="bordered 를 끄면 점선이 사라집니다." />
+    <AEmptyState bordered :icon="SearchX" title="점선 테두리" description="bordered 를 켜면 점선으로 자리를 구분합니다." />
     <AEmptyState title="아이콘 없는 빈 상태" description="icon 을 넘기지 않으면 문구만 표시됩니다." />
     <span class="text-sm text-text-tertiary">해제 버튼 클릭: {{ cleared }}회</span>
   </div>

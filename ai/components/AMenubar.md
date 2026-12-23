@@ -2,7 +2,7 @@
 
 # AMenubar
 
-Menubar는 가로로 늘어선 항목 중 현재 선택된 하나를 강조해 보여 주는 메뉴 막대입니다. 주로 화면 안에서 영역이나 모드를 전환하는 상단 메뉴에 사용됩니다. 선택된 항목이 항상 표시되어 사용자가 현재 위치를 쉽게 알 수 있습니다.
+Menubar는 가로로 늘어선 항목 중 현재 선택된 하나를 강조해 보여 주는 메뉴 막대입니다.
 
 - 분류: 이동과 전환
 - 관련: [ANavigationMenu](ANavigationMenu.md), [ALineTabs](ALineTabs.md), [ASegmentedControl](ASegmentedControl.md)

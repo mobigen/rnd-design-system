@@ -31,6 +31,10 @@
     "sidebar-width": {
       "value": "320px"
     },
+    "nav-sidebar-width": {
+      "value": "240px",
+      "comment": "앱 주 메뉴 사이드바의 폭. sidebar-width(320px)는 필터, 상세 패널 같은 넓은 보조 영역에 쓴다"
+    },
     "panel-width-sm": {
       "value": "360px"
     }

@@ -106,18 +106,16 @@ import ARadioGroup from '../../../../components/ARadioGroup.vue'
 import ASlider from '../../../../components/ASlider.vue'
 import ASegmentedControl from '../../../../components/ASegmentedControl.vue'
 import configs from '../playground/configs.js'
+import { buildBound as buildBoundFrom, buildSlots, initialModels as modelsOf, initialValues } from '../playground/state.js'
 
 const props = defineProps({ name: { type: String, required: true } })
 const config = computed(() => configs[props.name])
 
-const initial = () => Object.fromEntries((config.value?.controls ?? []).map((c) => [c.prop, c.initial ?? c.default]))
+const initial = () => initialValues(config.value)
 const values = reactive(initial())
 const slotText = ref(config.value?.slot ?? '')
 /* v-model 로 연결되는 값들. model 은 modelValue 하나만 쓸 때의 줄임 표기다 */
-const initialModels = () => {
-  const c = config.value ?? {}
-  return { ...('model' in c ? { modelValue: c.model } : {}), ...(c.models ?? {}) }
-}
+const initialModels = () => modelsOf(config.value)
 const models = reactive(initialModels())
 const resetKey = ref(0)
 /* 슬롯 렌더 함수와 이벤트 처리기에 넘기는 값 */
@@ -150,19 +148,7 @@ const slotFns = computed(() => {
 
 /* 옵션 값(values)과 v-model 값(models)으로 컴포넌트에 넘길 props 를 만든다. 전체 보기의 칸도 같은 방식으로 만든다 */
 function buildBound(vals, mods, context) {
-  const out = { ...(config.value.fixed ?? {}) }
-  for (const c of config.value.controls) {
-    if (!c.virtual && vals[c.prop] !== null && vals[c.prop] !== undefined) out[c.prop] = vals[c.prop]
-  }
-  Object.assign(out, config.value.props?.(vals) ?? {})
-  for (const key of Object.keys(mods)) {
-    out[key] = mods[key]
-    out[`onUpdate:${key}`] = (v) => (mods[key] = v)
-  }
-  for (const [event, handler] of Object.entries(config.value.on ?? {})) {
-    out[`on${event[0].toUpperCase()}${event.slice(1)}`] = (...args) => handler(context, ...args)
-  }
-  return out
+  return buildBoundFrom(config.value, vals, mods, context)
 }
 
 const bound = computed(() => buildBound(values, models, ctx))
@@ -201,12 +187,7 @@ const labelOf = (row, col) => [col.label, row.label].filter(Boolean).join(' · '
 const GalleryCell = (p) => {
   const { vals, mods, text } = p.cell
   const context = { values: vals, models: mods }
-  const s = config.value.slots
-  const fns = (typeof s === 'function' ? s(vals) : s) ?? {}
-  const slots = {}
-  if (config.value.slot !== undefined) slots.default = () => text
-  for (const [name, fn] of Object.entries(fns)) slots[name] = (slotProps) => fn(slotProps, context)
-  return h(config.value.component, buildBound(vals, mods, context), slots)
+  return h(config.value.component, buildBound(vals, mods, context), buildSlots(config.value, vals, context, text))
 }
 GalleryCell.props = ['cell']
 

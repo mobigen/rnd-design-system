@@ -2,7 +2,7 @@
 
 # ADatePicker
 
-Date Picker는 입력칸을 누르면 달력이 열리고, 달력에서 고른 날짜가 입력칸에 표시되는 선택 요소입니다. 주로 조회 기간 설정, 등록일이나 마감일 입력처럼 날짜를 받아야 하는 양식에 사용됩니다. `range`를 켜면 시작일과 종료일을 차례로 눌러 기간을 고를 수 있습니다.
+Date Picker는 입력칸을 누르면 달력이 열리고, 달력에서 고른 날짜가 입력칸에 표시되는 선택 요소입니다.
 
 - 분류: 값 입력
 - 관련: [ACalendar](ACalendar.md), [AInput](AInput.md), [ASegmentedControl](ASegmentedControl.md)

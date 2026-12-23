@@ -38,27 +38,23 @@
           :aria-label="fullFormat.format(date)"
           :aria-pressed="isEdge(date)"
           :aria-current="isToday(date) ? 'date' : undefined"
-          class="relative aspect-square w-full max-w-9 p-0 rounded-full text-xs border-none flex items-center justify-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring"
+          class="relative aspect-square w-full max-w-9 p-0 rounded-full text-xs border border-solid flex items-center justify-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring"
           :class="
             isDisabled(date)
-              ? 'bg-transparent text-text-disabled cursor-not-allowed'
+              ? 'bg-transparent border-transparent text-text-disabled cursor-not-allowed'
               : isEdge(date)
-                ? 'bg-action-primary text-text-inverse font-semibold cursor-pointer'
+                ? 'bg-action-primary border-transparent text-text-inverse font-semibold cursor-pointer'
                 : isToday(date)
-                  ? 'bg-transparent text-action-primary font-bold cursor-pointer hover:bg-bg-surface-hover'
-                  : 'bg-transparent text-text-primary cursor-pointer hover:bg-bg-surface-hover'
+                  ? // 오늘은 주 색 테두리 원으로 표시한다. 선택(채운 원), 올림(옅은 면)과 모양이 겹치지 않는다.
+                    // ring(box-shadow)은 styles/base.css 의 button 리셋에 덮여 border 로 그린다
+                    'bg-transparent text-action-primary font-semibold border-action-primary cursor-pointer hover:bg-bg-surface-hover'
+                  : 'bg-transparent border-transparent text-text-primary cursor-pointer hover:bg-bg-surface-hover'
           "
           @click="selectDate(date)"
           @mouseenter="hovered = date"
           @focus="onDateFocus(date)"
         >
           {{ date.getDate() }}
-          <!-- 오늘 표시 — 선택된 날짜(채워진 원) 위에서도 보이도록 점은 글자색을 따른다 -->
-          <span
-            v-if="isToday(date)"
-            aria-hidden="true"
-            class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-current"
-          ></span>
         </button>
       </div>
     </div>

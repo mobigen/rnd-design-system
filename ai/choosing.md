@@ -11,7 +11,7 @@
 | 삭제처럼 되돌릴 수 없는 동작 | `AButton variant="danger"` → `AAlertDialog` 로 확인 | 확인 없이 바로 실행 |
 | 자주 쓰지 않는 동작 여러 개(더보기) | `ADropdownMenu` | 버튼 여러 개 나열 |
 | 특정 대상(행, 파일)에 대한 우클릭 동작 | `AContextMenu` (같은 동작을 다른 경로로도 제공) | 우클릭으로만 제공 |
-| 목록에서 여러 개를 골라 한꺼번에 처리 | `ASelectionBar` (`ADataTable` 은 한 행만 고르므로 여러 행 선택은 셀 슬롯의 `ACheckbox` 로 호출부가 만든다) | 표 위에 버튼 고정 |
+| 목록에서 여러 개를 골라 한꺼번에 처리 | `ADataTable multiple` + `ASelectionBar` | 표 위에 버튼 고정, 셀 슬롯에 `ACheckbox` 직접 넣기 |
 | 이름으로 명령 찾기, 빠른 실행 | `ACommand` | |
 
 ## 값 입력
@@ -50,6 +50,7 @@
 | 상황 | 쓰는 것 |
 | --- | --- |
 | 서비스의 큰 기능 영역 사이 이동 (상단 주 메뉴) | `ANavigationMenu` |
+| 메뉴가 많은 업무 시스템의 왼쪽 주 메뉴 | `ASideNav` |
 | 한 화면 안에서 영역, 모드 전환 (상단 메뉴 막대) | `AMenubar` |
 | 한 대상의 여러 정보를 나눠 보기 (개요, 분석, 이력) | `ALineTabs` (탭 패널은 호출부가 그린다) |
 | 현재 위치 경로 | `ABreadcrumb` (페이지 제목 위) |
@@ -85,10 +86,13 @@
 | 상황 | 쓰는 것 |
 | --- | --- |
 | 같은 형식의 항목을 행과 열로 비교 | `ADataTable` (두 줄 셀은 셀 슬롯, 긴 글은 열 `wrap`) |
+| 한 대상의 속성을 이름과 값으로 나열 (기본 정보, 상세 정보) | `ADescriptionList` |
 | 관련 내용 한 덩어리 (설정 묶음, 요약) | `ACard` |
+| 같은 형식의 글을 격자로 훑어보기 (자료실, 성과물, 공지) | `AMediaCard` |
 | 긴 내용을 접어서 정리 (FAQ, 설정 그룹) | `AAccordion` |
 | 사람 표시 | `AAvatar` (목록 28 ~ 40px, 프로필 `xl` `2xl`) |
 | 코드, 설정값, API 예시 | `ACodeBlock` |
+| 여러 항목의 기간과 평가 시점 비교 (과제 일정, 사업 기간) | `AGantt` |
 | 입력 요소의 이름 (라벨 기능이 없는 입력) | `ALabel` 또는 `AFormField` |
 
 ## 아직 없는 것
@@ -97,7 +101,7 @@
 
 | 필요한 것 | 조합 방법 |
 | --- | --- |
-| 앱 셸 (사이드바, 상단 막대) | 사이드바 폭 `w-(--sidebar-width)`, 면 `bg-bg-surface`, 구분선 `border-border-default`, 본문 `bg-bg-canvas` |
-| 페이지 헤더 (제목, 설명, 주요 버튼) | `ABreadcrumb` + 제목 `text-2xl` + 설명 `text-sm text-text-secondary` + 오른쪽 `AButton` |
-| 차트 | 범주 색은 `--color-viz-1` ~ `--color-viz-8` 를 순서대로 쓴다 |
+| 위쪽 막대 (경로, 알림) | `h-16 px-(--layout-margin) border-b border-border-subtle` 안에 `ABreadcrumb` 와 알림 `AButton`. 사이드바는 `ASideNav` 다. 코드는 [patterns/layout-sidebar.md](patterns/layout-sidebar.md), 상단 메뉴형은 [patterns/layout-topnav.md](patterns/layout-topnav.md) |
+| 페이지 헤더 (제목, 설명, 주요 버튼) | `ABreadcrumb` + 제목 `text-3xl font-bold` + 설명 `text-base text-text-secondary` + 오른쪽 `AButton`. 코드는 [patterns/list.md](patterns/list.md) |
+| 차트 (추이, 범주 비교) | 범주 색은 `--color-viz-1` ~ `--color-viz-8` 를 순서대로 쓴다. 기간 비교는 `AGantt` 다. 지표 줄은 [patterns/dashboard.md](patterns/dashboard.md) 에 예가 있다 |
 | 토스트 쌓기, 자동 사라짐 | `AToast` 를 고정 위치 컨테이너(`z-(--z-modal)`, 대화상자 위에도 보이도록)에 넣고 타이머로 지운다 |

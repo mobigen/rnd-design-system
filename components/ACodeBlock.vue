@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-col rounded-lg border border-border-default bg-bg-canvas overflow-hidden font-sans">
-    <div class="flex items-center gap-2 h-10 pl-4 pr-1.5 border-b border-border-default bg-bg-surface">
+    <div class="flex items-center gap-2 h-10 pl-4 pr-1.5 border-b border-border-subtle bg-bg-surface">
       <span class="min-w-0 flex-1 truncate text-sm font-medium text-text-secondary">{{ title || language }}</span>
       <span v-if="title && language" class="shrink-0 text-xs text-text-tertiary">{{ language }}</span>
       <button

@@ -25,10 +25,11 @@ import { computed } from 'vue'
 import { LoaderCircle } from '@lucide/vue'
 
 const props = defineProps({
+  /* outline 은 흰 면에 주 색 테두리와 글자다. primary 다음으로 중요한 동작에 쓴다 */
   variant: {
     type: String,
     default: 'primary',
-    validator: (v) => ['primary', 'secondary', 'danger', 'ghost'].includes(v)
+    validator: (v) => ['primary', 'outline', 'secondary', 'danger', 'ghost'].includes(v)
   },
   /* 기본 xl 은 size prop 이 없던 때의 모양과 같다 */
   size: {
@@ -72,6 +73,10 @@ const VARIANT = {
   primary: {
     base: 'border-none bg-action-primary text-text-inverse disabled:bg-bg-disabled',
     interactive: 'hover:bg-action-primary-hover active:bg-action-primary-active disabled:hover:bg-bg-disabled'
+  },
+  outline: {
+    base: 'border border-action-primary bg-bg-surface text-action-primary disabled:bg-bg-disabled disabled:border-border-disabled',
+    interactive: 'hover:bg-tone-primary-bg enabled:active:bg-bg-surface-selected disabled:hover:bg-bg-disabled'
   },
   secondary: {
     base: 'border border-action-secondary-border bg-action-secondary-bg text-action-secondary-text disabled:bg-bg-disabled disabled:border-border-disabled',

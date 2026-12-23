@@ -19,14 +19,14 @@
       <span
         v-for="(tag, i) in modelValue"
         :key="tagKeys[i]"
-        class="inline-flex items-center gap-0.5 max-w-full h-6 pl-2 rounded-sm border border-border-default bg-bg-surface text-xs"
-        :class="disabled ? 'pr-2 text-text-disabled' : 'pr-0.5 text-text-primary'"
+        class="inline-flex items-center gap-0.5 max-w-full h-6 pl-2 rounded-sm text-xs font-medium"
+        :class="disabled ? 'pr-2 bg-bg-surface-hover text-text-disabled' : 'pr-0.5 bg-tone-blue-bg text-tone-blue-text'"
       >
         <span class="min-w-0 truncate">{{ tag }}</span>
         <button
           v-if="!disabled"
           type="button"
-          class="inline-flex items-center justify-center w-5 h-5 p-0 shrink-0 border-none bg-transparent rounded-sm text-icon-muted cursor-pointer hover:bg-bg-surface-hover hover:text-text-primary focus-visible:outline-2 focus-visible:outline-focus-ring"
+          class="inline-flex items-center justify-center w-5 h-5 p-0 shrink-0 border-none bg-transparent rounded-sm text-tone-blue-text opacity-70 cursor-pointer hover:opacity-100 hover:bg-bg-surface focus-visible:outline-2 focus-visible:outline-focus-ring"
           :aria-label="`${tag} ${removeLabel}`"
           @click.stop="removeAt(i)"
         >

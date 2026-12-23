@@ -1,6 +1,6 @@
 # Button
 
-Button은 사용자가 눌러서 저장, 제출, 삭제 같은 동작을 실행하는 요소입니다. 한 화면의 가장 중요한 동작에는 `primary`를, 보조 동작에는 `secondary`나 `ghost`를, 되돌리기 어려운 동작에는 `danger`를 사용합니다. 종류별로 강조 정도가 달라 사용자가 화면에서 먼저 할 일을 자연스럽게 알아볼 수 있습니다.
+Button은 사용자가 눌러서 저장, 제출, 삭제 같은 동작을 실행하는 요소입니다.
 
 ## State
 
@@ -16,6 +16,7 @@ import { AButton } from '@mobigen/rnd-design-system'
 
 <template>
   <AButton variant="primary" @click="save">Save changes</AButton>
+  <AButton variant="outline">Export</AButton>
   <AButton variant="secondary">Cancel</AButton>
   <AButton variant="primary" disabled>Disabled</AButton>
   <AButton variant="danger" size="md">Delete</AButton>
@@ -31,7 +32,7 @@ import { AButton } from '@mobigen/rnd-design-system'
 
 | 속성 | 값 |
 | --- | --- |
-| `variant` | primary, secondary, danger, ghost |
+| `variant` | primary, outline, secondary, danger, ghost |
 | `size` | sm, md, lg, xl |
 | `disabled` | true, false |
 | `loading` | true, false |
@@ -52,4 +53,5 @@ import { AButton } from '@mobigen/rnd-design-system'
 
 ## Notes
 
+- `outline` 은 흰 면에 주 색 테두리와 같은 색 글자다. 마우스를 올리면 옅은 주 색 면이 된다.
 - `iconOnly`는 접근성 이름을 만들어 주지 않는다. `aria-label`을 주고, 안의 아이콘에는 `aria-hidden="true"`를 붙인다.

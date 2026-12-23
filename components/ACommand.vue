@@ -9,13 +9,13 @@
       :aria-label="ariaLabel || placeholder"
       :aria-controls="listId"
       :aria-activedescendant="filtered[highlighted] ? `${listId}-${highlighted}` : undefined"
-      class="block box-border w-full p-4 border-b border-border-default text-sm text-text-primary outline-none placeholder:text-text-tertiary"
+      class="block box-border w-full p-4 border-b border-border-subtle text-sm text-text-primary outline-none placeholder:text-text-tertiary"
       :placeholder="placeholder"
       @keydown.down.prevent="move(1)"
       @keydown.up.prevent="move(-1)"
       @keydown.enter.prevent="select(filtered[highlighted])"
     />
-    <div class="flex flex-col px-1.5 pb-1.5">
+    <div class="flex flex-col px-1.5 pb-1.5" :class="groupLabel ? '' : 'pt-1.5'">
       <div v-if="groupLabel" class="text-2xs text-text-tertiary px-2 pt-2 pb-1">{{ groupLabel }}</div>
       <div :id="listId" ref="listEl" role="listbox" class="flex flex-col overflow-y-auto" :style="{ maxHeight }">
         <div

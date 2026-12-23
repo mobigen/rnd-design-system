@@ -25,10 +25,24 @@
         v-for="col in columns"
         :key="col.key"
         role="columnheader"
+        :aria-sort="col.sortable ? ariaSort(col) : undefined"
         class="min-w-0 truncate text-xs text-table-header-text"
         :class="alignClass(col)"
       >
-        <slot :name="`header-${col.key}`" :column="col">{{ col.label }}</slot>
+        <!-- 정렬 가능한 열은 머리 전체를 버튼으로 만든다. 상태는 columnheader 의 aria-sort 가 읽어 주므로 버튼 이름에는 열 이름만 둔다 -->
+        <button
+          v-if="col.sortable"
+          type="button"
+          class="inline-flex items-center gap-1 max-w-full p-0 border-none bg-transparent rounded-sm font-sans text-xs cursor-pointer hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+          :class="sortDir(col) ? 'text-text-primary font-semibold' : 'text-table-header-text'"
+          @click="toggleSort(col)"
+        >
+          <span class="truncate"
+            ><slot :name="`header-${col.key}`" :column="col">{{ col.label }}</slot></span
+          >
+          <component :is="sortIcon(col)" aria-hidden="true" :size="14" class="shrink-0" :class="sortDir(col) ? '' : 'text-icon-disabled'" />
+        </button>
+        <slot v-else :name="`header-${col.key}`" :column="col">{{ col.label }}</slot>
       </span>
     </div>
     <div
@@ -37,7 +51,7 @@
       role="row"
       :tabindex="selectable ? (row.id === tabStop ? 0 : -1) : undefined"
       :aria-selected="selectable ? isSelected(row) : undefined"
-      class="grid gap-6 px-4 box-border items-center border-b border-border-default last:border-b-0"
+      class="grid gap-6 px-4 box-border items-center border-b border-border-subtle last:border-b-0"
       :class="[
         densityClass,
         selectable
@@ -93,6 +107,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import { ArrowUp, ArrowDown, ChevronsUpDown } from '@lucide/vue'
 import { moveFocus } from './utils/focus.js'
 import ACheckbox from './ACheckbox.vue'
 
@@ -100,7 +115,7 @@ const props = defineProps({
   columns: {
     type: Array,
     required: true
-    // [{ key, label, width, align, wrap }] — width 는 grid 트랙 값('120px', '2fr'), align 은 'left' | 'right' | 'center', wrap 은 말줄임 대신 줄바꿈
+    // [{ key, label, width, align, wrap, sortable }] — width 는 grid 트랙 값('120px', '2fr'), align 은 'left' | 'right' | 'center', wrap 은 말줄임 대신 줄바꿈, sortable 은 열 머리를 눌러 정렬
   },
   rows: {
     type: Array,
@@ -124,10 +139,28 @@ const props = defineProps({
   selectable: { type: Boolean, default: true },
   /* 선택된 행을 다시 누르면 선택을 푼다(null 을 내보낸다). multiple 에서는 늘 토글이라 쓰이지 않는다 */
   deselectable: { type: Boolean, default: false },
-  emptyText: { type: String, default: '데이터가 없습니다' }
+  emptyText: { type: String, default: '데이터가 없습니다' },
+  /* 지금 정렬 상태 { key, direction: 'asc' | 'desc' }. null 이면 정렬 표시가 없다. 표는 rows 를 직접 정렬하지 않고 v-model:sort 로 바뀐 값만 알린다 */
+  sort: { type: Object, default: null }
 })
 
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits(['update:modelValue', 'update:sort'])
+
+/* 행을 직접 정렬하지 않는 이유: 쪽 넘기기를 하면 rows 는 한 쪽 분량뿐이라 표 안에서 정렬하면 전체 순서가 틀린다. 정렬은 데이터를 가진 호출부(또는 서버)가 한다 */
+function sortDir(col) {
+  return props.sort?.key === col.key ? props.sort.direction : null
+}
+function ariaSort(col) {
+  return { asc: 'ascending', desc: 'descending' }[sortDir(col)] ?? 'none'
+}
+function sortIcon(col) {
+  return { asc: ArrowUp, desc: ArrowDown }[sortDir(col)] ?? ChevronsUpDown
+}
+/* 같은 열을 누를 때마다 오름차순, 내림차순, 정렬 해제 순으로 돈다. 다른 열을 누르면 그 열의 오름차순부터 시작한다 */
+function toggleSort(col) {
+  const dir = sortDir(col)
+  emit('update:sort', dir === 'asc' ? { key: col.key, direction: 'desc' } : dir === 'desc' ? null : { key: col.key, direction: 'asc' })
+}
 
 const root = ref(null)
 /* 방향키로 마지막에 머문 행 — Tab 으로 돌아왔을 때 그 행으로 들어가게 한다 */

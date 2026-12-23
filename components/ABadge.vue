@@ -1,14 +1,15 @@
 <template>
+  <!-- 좁은 칸에서 글자가 한 자씩 줄바꿈되지 않게 줄이지 않는다 -->
   <span
-    class="inline-flex items-center rounded-full font-sans"
+    class="inline-flex shrink-0 items-center whitespace-nowrap rounded-full font-sans"
     :class="[
       size === 'sm' ? 'px-2 py-0.5 text-2xs' : 'px-2.5 py-1 text-xs',
       {
-        'bg-bg-inverse text-text-inverse': tone === 'default',
-        'bg-status-success-bg text-status-success-text': tone === 'success',
-        'bg-status-danger-bg text-status-danger-text': tone === 'danger',
-        'bg-status-warning-bg text-status-warning-text': tone === 'warning',
-        'bg-status-info-bg text-status-info-text': tone === 'info',
+        'bg-tone-primary-bg text-tone-primary-text': tone === 'default',
+        'bg-status-success-bg-strong text-status-success-text': tone === 'success',
+        'bg-status-danger-bg-strong text-status-danger-text': tone === 'danger',
+        'bg-status-warning-bg-strong text-status-warning-text': tone === 'warning',
+        'bg-status-info-bg-strong text-status-info-text': tone === 'info',
         'bg-tone-neutral-bg text-tone-neutral-text': tone === 'neutral',
         'bg-tone-primary-bg text-tone-primary-text': tone === 'primary',
         'bg-tone-blue-bg text-tone-blue-text': tone === 'blue',

@@ -62,7 +62,7 @@ const slots = useSlots()
 /* 탭이 폭을 넘치면 잘리지 않고 가로로 스크롤한다. 스크롤 영역은 테두리를 자르므로 아래 선은 안쪽 그림자로 그린다 */
 const LIST_CLASS =
   'flex gap-6 relative overflow-x-auto overflow-y-hidden font-sans shadow-[inset_0_-1px_0_var(--color-border-default)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
-const UNDERLINE_CLASS = 'absolute bottom-0 h-0.5 bg-text-primary transition-[left,width] duration-(--duration-base) ease-standard'
+const UNDERLINE_CLASS = 'absolute bottom-0 h-0.5 bg-action-primary transition-[left,width] duration-(--duration-base) ease-standard'
 const TAB_CLASS =
   'shrink-0 bg-transparent border-none py-2 px-0.5 pb-3 text-base whitespace-nowrap focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring'
 
@@ -131,11 +131,9 @@ function updateUnderline() {
   }
   const el = tabRefs.value[i]
   if (!el || !wrap.value) return
-  const wr = wrap.value.getBoundingClientRect()
-  const tr = el.getBoundingClientRect()
-  /* 스크롤된 만큼 더해야 밑줄이 탭과 함께 움직인다 */
-  const left = tr.left - wr.left + wrap.value.scrollLeft
-  underlineStyle.value = { left: left + 2 + 'px', width: tr.width - 4 + 'px' }
+  /* 화면 좌표(getBoundingClientRect)는 부모에 transform: scale 이 걸리면 줄어든 값이 나와 밑줄이 어긋난다.
+     wrap 기준 레이아웃 값(offsetLeft)을 써야 배율과 스크롤에 상관없이 탭 아래에 맞는다 */
+  underlineStyle.value = { left: el.offsetLeft + 2 + 'px', width: el.offsetWidth - 4 + 'px' }
 }
 
 /* 선택된 탭이 스크롤 밖에 있으면 보이는 곳으로 옮긴다. scrollIntoView 는 페이지까지 세로로 움직일 수 있어 가로만 직접 맞춘다 */

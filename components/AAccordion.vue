@@ -1,22 +1,27 @@
 <template>
   <div class="flex flex-col font-sans">
-    <div v-for="(item, i) in items" :key="i" class="border-b border-border-default">
+    <div v-for="(item, i) in items" :key="i" class="border-b border-border-subtle">
       <button
         :id="`${id}-header-${i}`"
         type="button"
-        class="flex justify-between items-center w-full box-border py-3 text-base font-medium text-text-primary cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+        class="flex justify-between items-center gap-4 w-full box-border px-4 py-4 bg-transparent border-none text-left text-base font-medium cursor-pointer transition-colors duration-(--duration-fast) hover:bg-bg-surface-hover-subtle focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring"
+        :class="isOpen(i) ? 'text-action-primary' : 'text-text-primary'"
         :aria-expanded="isOpen(i)"
         :aria-controls="`${id}-panel-${i}`"
         @click="toggle(i)"
       >
-        <span>
-          <slot name="title" :item="item" :index="i" :open="isOpen(i)">{{ item.title }}</slot>
+        <!-- 열린 항목은 제목을 주 색으로 바꿔 지금 읽는 항목을 표시한다 -->
+        <span class="flex items-baseline gap-3 min-w-0">
+          <span v-if="marker" aria-hidden="true" class="shrink-0 w-4 font-semibold text-action-primary">{{ marker }}</span>
+          <span class="min-w-0">
+            <slot name="title" :item="item" :index="i" :open="isOpen(i)">{{ item.title }}</slot>
+          </span>
         </span>
         <ChevronDown
           aria-hidden="true"
-          class="transition-transform duration-(--duration-base) ease-standard"
-          :class="{ 'rotate-180': isOpen(i) }"
-          :size="14"
+          class="shrink-0 transition-transform duration-(--duration-base) ease-standard"
+          :class="isOpen(i) ? 'rotate-180 text-action-primary' : 'text-icon-muted'"
+          :size="16"
           :stroke-width="2"
         />
       </button>
@@ -29,7 +34,9 @@
         :class="isOpen(i) ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
       >
         <div class="overflow-hidden">
-          <div class="pb-3 text-sm text-text-tertiary">
+          <!-- 내용은 옅은 주 색 면에 두어 열린 제목과 한 덩어리로 보이게 한다. 회색 바탕 위에서도 보이도록 회색 대신 주 색 면을 쓴다.
+               marker 가 있으면 왼쪽 여백(px-4 + 표시 w-4 + gap-3 = pl-11)으로 제목 글자 시작에 맞춘다 -->
+          <div class="py-4 pr-4 bg-bg-surface-selected text-sm leading-relaxed text-text-secondary" :class="marker ? 'pl-11' : 'pl-4'">
             <slot name="content" :item="item" :index="i">{{ item.content }}</slot>
           </div>
         </div>
@@ -53,7 +60,9 @@ const props = defineProps({
   /* 열린 항목 인덱스 — multiple 이면 배열, 아니면 숫자(-1 은 모두 닫힘). 넘기지 않으면 내부 상태로 동작한다 */
   modelValue: { type: [Number, Array], default: undefined },
   /* v-model 없이 쓸 때 처음에 열어 둘 인덱스(숫자 또는 배열) */
-  defaultOpen: { type: [Number, Array], default: -1 }
+  defaultOpen: { type: [Number, Array], default: -1 },
+  /* 제목 앞에 주 색으로 붙일 짧은 표시(예: FAQ 의 'Q'). 화면 낭독기는 읽지 않는다 */
+  marker: { type: String, default: '' }
 })
 
 const emit = defineEmits(['update:modelValue'])

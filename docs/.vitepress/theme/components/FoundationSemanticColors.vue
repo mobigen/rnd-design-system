@@ -82,7 +82,8 @@ const USAGE = {
   'bg-skeleton-b': '스켈레톤 로딩의 반짝이는 면',
   'bg-inverse': '밝은 화면 위에 뜨는 어두운 면 (툴팁, 기본 배지)',
   'bg-inverse-strong': '가장 어두운 면',
-  'border-default': '카드, 표, 구분선 등 기본 테두리',
+  'border-default': '카드, 표, 팝오버처럼 영역을 둘러싸는 기본 테두리',
+  'border-subtle': '영역 사이 구분선, 표와 목록의 행 사이 선, 메뉴 묶음 사이 선, 패널 머리와 바닥 선',
   'border-strong': '입력창 등 컨트롤의 테두리',
   'border-disabled': '비활성 컨트롤의 테두리',
   'border-emphasis': '선택된 카드처럼 한 단계 강조하는 테두리',
@@ -100,6 +101,26 @@ const USAGE = {
   'action-secondary-text': '보조 버튼의 글자',
   link: '본문 속 링크',
   'link-hover': '링크의 hover',
+  'nav-bg': '앱 주 메뉴 면(사이드바, 로그인 브랜드 면). 브랜드 색은 이 면에 모은다',
+  'nav-bg-active': '주 메뉴의 현재 위치 항목 면',
+  'nav-border': '주 메뉴 면 안의 구분선',
+  'nav-text': '주 메뉴의 기본 글자, 묶음 제목',
+  'nav-text-active': '주 메뉴의 현재 위치, 올린 항목, 서비스 이름. 남색 면 위의 포커스 링',
+  'nav-indicator': '주 메뉴 현재 위치 왼쪽 표시 막대',
+  'timeline-elapsed': '간트 차트에서 오늘까지 지난 기간',
+  'timeline-remaining': '간트 차트에서 남은 기간',
+  'timeline-milestone': '간트 차트의 평가, 마감 시점 표시',
+  'timeline-today': '간트 차트의 오늘 선',
+  'cover-blue-from': '글 카드(AMediaCard) 파랑 표지의 시작색',
+  'cover-blue-to': '글 카드(AMediaCard) 파랑 표지의 끝색',
+  'cover-purple-from': '글 카드(AMediaCard) 보라 표지의 시작색',
+  'cover-purple-to': '글 카드(AMediaCard) 보라 표지의 끝색',
+  'cover-warm-from': '글 카드(AMediaCard) 노랑에서 분홍 표지의 시작색',
+  'cover-warm-to': '글 카드(AMediaCard) 노랑에서 분홍 표지의 끝색',
+  'cover-green-from': '글 카드(AMediaCard) 연두에서 청록 표지의 시작색',
+  'cover-green-to': '글 카드(AMediaCard) 연두에서 청록 표지의 끝색',
+  'cover-neutral-from': '글 카드(AMediaCard) 회색 표지의 시작색',
+  'cover-neutral-to': '글 카드(AMediaCard) 회색 표지의 끝색',
   'focus-ring': '키보드 포커스 링',
   'focus-ring-on-primary': '주 색상 면 위의 포커스 링',
   'focus-ring-subtle': '입력창 포커스 때 테두리 바깥에 번지는 연한 링'
@@ -161,6 +182,9 @@ function usageOf(short) {
   if (USAGE[short]) return USAGE[short]
   const solid = short.match(/^status-(\w+)-solid$/)
   if (solid) return `${STATUS_NAME[solid[1]]} 상태의 진행 막대, 상태 점 등 채움`
+  /* 넓은 면(알림)은 옅은 bg, 작은 면(배지)은 한 단계 진한 bg-strong 을 쓴다 */
+  const strong = short.match(/^status-(\w+)-bg-strong$/)
+  if (strong) return `${STATUS_NAME[strong[1]]} 상태 배지처럼 작은 면`
   const s = short.match(/^status-(\w+)-(bg|text|border)$/)
   if (s) return `${STATUS_NAME[s[1]]} 상태 알림·배지의 ${PART_NAME[s[2]]}`
   const t = short.match(/^tone-(\w+)-(bg|text)$/)
@@ -170,7 +194,7 @@ function usageOf(short) {
 
 function utilityOf(short, prefix) {
   const p =
-    short.endsWith('-bg') || short.endsWith('-solid')
+    short.endsWith('-bg') || short.endsWith('-bg-strong') || short.endsWith('-solid')
       ? 'bg'
       : short.endsWith('-border')
         ? 'border'

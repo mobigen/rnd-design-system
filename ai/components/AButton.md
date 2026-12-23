@@ -2,7 +2,7 @@
 
 # AButton
 
-Button은 사용자가 눌러서 저장, 제출, 삭제 같은 동작을 실행하는 요소입니다. 한 화면의 가장 중요한 동작에는 `primary`를, 보조 동작에는 `secondary`나 `ghost`를, 되돌리기 어려운 동작에는 `danger`를 사용합니다. 종류별로 강조 정도가 달라 사용자가 화면에서 먼저 할 일을 자연스럽게 알아볼 수 있습니다.
+Button은 사용자가 눌러서 저장, 제출, 삭제 같은 동작을 실행하는 요소입니다.
 
 - 분류: 동작 실행
 - 관련: [AAlertDialog](AAlertDialog.md), [ADropdownMenu](ADropdownMenu.md), [ATooltip](ATooltip.md)
@@ -23,6 +23,7 @@ Button은 사용자가 눌러서 저장, 제출, 삭제 같은 동작을 실행�
 ## 규칙
 
 - 한 영역(대화상자, 카드, 폼, 페이지 헤더)에 `variant="primary"` 는 하나만 둔다. 나머지는 `secondary`, 덜 중요하면 `ghost` 다.
+- `outline` 은 primary 다음으로 눈에 띄어야 하는 동작(내보내기, 미리보기, 조회)에 쓴다. 한 영역에 하나만 두고, 취소나 닫기처럼 물러나는 동작에는 `secondary` 를 쓴다.
 - 되돌릴 수 없는 동작은 `variant="danger"` 로 두고, 누르면 AAlertDialog 로 확인받은 뒤 실행한다.
 - 버튼 순서는 오른쪽 끝에 primary, 그 왼쪽에 secondary 다.
 - 폼 제출 버튼은 `type="submit"` 을 명시한다. 기본값은 `button` 이다.
@@ -35,7 +36,8 @@ Button은 사용자가 눌러서 저장, 제출, 삭제 같은 동작을 실행�
 
 ```ts
 interface AButtonProps {
-  variant?: 'primary' | 'secondary' | 'danger' | 'ghost'
+  /** outline 은 흰 면에 주 색 테두리와 글자다. primary 다음으로 중요한 동작에 쓴다 */
+  variant?: 'primary' | 'outline' | 'secondary' | 'danger' | 'ghost'
   /** 기본 xl 은 size prop 이 없던 때의 모양과 같다 */
   size?: 'sm' | 'md' | 'lg' | 'xl'
   disabled?: boolean
@@ -66,6 +68,7 @@ import { AButton } from '@mobigen/rnd-design-system'
 
 <template>
   <AButton variant="primary" @click="save">Save changes</AButton>
+  <AButton variant="outline">Export</AButton>
   <AButton variant="secondary">Cancel</AButton>
   <AButton variant="primary" disabled>Disabled</AButton>
   <AButton variant="danger" size="md">Delete</AButton>
@@ -79,6 +82,7 @@ import { AButton } from '@mobigen/rnd-design-system'
 
 ## 참고
 
+- `outline` 은 흰 면에 주 색 테두리와 같은 색 글자다. 마우스를 올리면 옅은 주 색 면이 된다.
 - `iconOnly`는 접근성 이름을 만들어 주지 않는다. `aria-label`을 주고, 안의 아이콘에는 `aria-hidden="true"`를 붙인다.
 
 ## 알려진 한계

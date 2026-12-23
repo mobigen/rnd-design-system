@@ -17,7 +17,7 @@
         :class="side === 'left' ? 'left-0 border-r border-border-default' : 'right-0 border-l border-border-default'"
         :style="{ width }"
       >
-        <div v-if="title || description || showClose" class="flex items-start gap-4 px-6 pt-5 pb-4 shrink-0 border-b border-border-default">
+        <div v-if="title || description || showClose" class="flex items-start gap-4 px-6 pt-5 pb-4 shrink-0 border-b border-border-subtle">
           <div class="min-w-0 flex-1 flex flex-col gap-1">
             <div v-if="title" :id="titleId" class="text-lg font-semibold text-text-primary">{{ title }}</div>
             <div v-if="description" :id="descId" class="text-sm text-text-tertiary">{{ description }}</div>
@@ -38,7 +38,7 @@
             <slot />
           </div>
         </div>
-        <div v-if="$slots.footer" class="flex justify-end gap-2 px-6 py-4 shrink-0 border-t border-border-default">
+        <div v-if="$slots.footer" class="flex justify-end gap-2 px-6 py-4 shrink-0 border-t border-border-subtle">
           <slot name="footer" :close="close" />
         </div>
       </div>

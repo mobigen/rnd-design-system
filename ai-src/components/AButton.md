@@ -14,6 +14,7 @@ related: AAlertDialog, ADropdownMenu, ATooltip
 
 ## 규칙
 - 한 영역(대화상자, 카드, 폼, 페이지 헤더)에 `variant="primary"` 는 하나만 둔다. 나머지는 `secondary`, 덜 중요하면 `ghost` 다.
+- `outline` 은 primary 다음으로 눈에 띄어야 하는 동작(내보내기, 미리보기, 조회)에 쓴다. 한 영역에 하나만 두고, 취소나 닫기처럼 물러나는 동작에는 `secondary` 를 쓴다.
 - 되돌릴 수 없는 동작은 `variant="danger"` 로 두고, 누르면 AAlertDialog 로 확인받은 뒤 실행한다.
 - 버튼 순서는 오른쪽 끝에 primary, 그 왼쪽에 secondary 다.
 - 폼 제출 버튼은 `type="submit"` 을 명시한다. 기본값은 `button` 이다.

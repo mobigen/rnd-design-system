@@ -2,7 +2,7 @@
 
 # AEmptyState
 
-Empty State는 보여 줄 내용이 없을 때 그 자리에 표시하는 안내 요소입니다. 주로 검색 결과가 없거나 아직 등록한 데이터가 없는 경우에 사용됩니다. 빈 화면 대신 내용이 없는 이유와 다음에 할 수 있는 일을 알려 주어 사용자가 당황하지 않도록 합니다.
+Empty State는 보여 줄 내용이 없을 때 그 자리에 표시하는 안내 요소입니다.
 
 - 분류: 알림과 상태
 - 관련: [ADataTable](ADataTable.md), [ASkeleton](ASkeleton.md), [AAlert](AAlert.md), [AButton](AButton.md)
@@ -23,7 +23,9 @@ Empty State는 보여 줄 내용이 없을 때 그 자리에 표시하는 안내
 
 - `title` 에는 상황을, `description` 에는 이유와 다음에 할 수 있는 일을 쓴다.
 - 다음 동작이 있으면 `default` 슬롯에 `AButton variant="secondary"` 로 넣는다(필터 해제, 첫 항목 만들기).
-- 카드나 표처럼 이미 테두리가 있는 곳 안에서는 `:bordered="false"` 로 점선을 끈다. ADataTable 은 `empty` 슬롯에 넣는다.
+- 점선 테두리(`bordered`)는 기본으로 꺼져 있다. 카드나 표 안에서는 켜지 않는다. ADataTable 은 `empty` 슬롯에 넣는다.
+- md 크기는 아이콘을 겹친 카드 그림으로 그린다. 상황에 맞는 아이콘을 준다(검색 결과 없음 `SearchX`, 받은 것 없음 `Inbox`, 파일 없음 `FileX`).
+- 설명 문장 안에 짧은 복구 동작을 넣을 때는 `description` 슬롯에 글자 버튼(`button` 에 `underline`)을 넣는다. 동작이 화면의 주요 다음 단계면 `default` 슬롯의 AButton 을 쓴다.
 - `icon` 에는 `@lucide/vue` 컴포넌트를 넘긴다(`:icon="SearchX"`). 문자열 이름은 그려지지 않는다.
 - `description` 의 줄바꿈은 `\n` 문자로 넣는다. HTML 태그는 글자로 보인다.
 - 사이드바처럼 좁은 자리에는 `size="sm"` 을 쓰고 설명 한 줄만 둔다.
@@ -36,11 +38,12 @@ interface AEmptyStateProps {
   title?: string
   description?: string
   size?: 'sm' | 'md'
-  /** 다른 테두리 안(카드·표)에 넣을 때 점선을 끈다 */
+  /** 점선 테두리. 본문 빈자리를 따로 구분해야 할 때만 켠다. 카드, 표 안에서는 끈다 */
   bordered?: boolean
 }
 
 interface AEmptyStateSlots {
+  description?: (props: Record<string, never>) => any
   default?: (props: Record<string, never>) => any
 }
 ```
@@ -49,15 +52,19 @@ interface AEmptyStateSlots {
 
 ```vue
 <script setup>
-import { Lock, SearchX } from '@lucide/vue'
+import { Inbox, Lock, SearchX } from '@lucide/vue'
 import { AEmptyState, AButton } from '@mobigen/rnd-design-system'
+
+function clearFilters() {
+  // 검색어와 필터를 비운다
+}
 </script>
 
 <template>
   <!-- sm: 아이콘 + 설명 한 줄 -->
   <AEmptyState size="sm" :icon="Lock" description="상위 조건을 선택하면 열립니다" />
 
-  <!-- md(기본): 아이콘 + 제목 + 설명 + 액션 -->
+  <!-- md(기본): 겹친 카드 그림 + 제목 + 설명 + 액션 -->
   <AEmptyState
     :icon="SearchX"
     title="조건에 해당하는 파일이 없습니다"
@@ -65,5 +72,20 @@ import { AEmptyState, AButton } from '@mobigen/rnd-design-system'
   >
     <AButton variant="secondary">조건 모두 해제</AButton>
   </AEmptyState>
+
+  <!-- 설명 문장 안의 글자 버튼: description 슬롯 -->
+  <AEmptyState :icon="Inbox" title="검색 결과가 없습니다">
+    <template #description>
+      다른 검색어로 찾거나
+      <button type="button" class="p-0 border-none bg-transparent font-sans text-sm font-medium text-text-primary underline underline-offset-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring" @click="clearFilters">조건을 모두 해제</button>
+      해 보세요.
+    </template>
+  </AEmptyState>
 </template>
 ```
+
+## 참고
+
+- md 크기는 아이콘을 겹친 카드 그림 안에 그린다. 아이콘이 없으면 그림 없이 문구만 보인다.
+- `bordered` 기본값은 `false` 다. 본문 빈자리를 점선으로 따로 구분해야 할 때만 켠다.
+- 설명 문장 안에 글자 버튼("조건을 모두 해제")을 넣으려면 `description` 슬롯을 쓴다. 이때 `description` prop 은 쓰지 않는다.

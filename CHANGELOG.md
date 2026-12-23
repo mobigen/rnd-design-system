@@ -11,6 +11,13 @@
 
 ### 추가
 
+- LLM 안내 `ai/quality.md`(프로토타입처럼 보이는 실수, 위계, 예시 데이터 작성 기준)와 `ai/checklist.md`(끝내기 전 화면 띄워 보기, 상태별 확인, 키보드, 코드 검색, 결과 보고). `ai/rules.md` 에 "데이터 표기"(날짜, 일시, 기간, 수량, 금액, 빈 값)와 "화면 동작"(필터 변경, 중복 제출, 삭제 확인, 이탈 확인, 오류 포커스) 절을 더했다. 지침 파일 붙여 넣기 문구에 점검 한 줄을 더했다.
+- `ASideNav`: 앱 왼쪽 주 메뉴. 과제 전환 머리(`title`, `subtitle`, `icon`, `switchable`), 메뉴 검색(`searchLabel`), 묶음 메뉴와 하위 메뉴(`items`), 건수와 배지(`count`, `badge`), 보조 링크(`links`), 계정 줄(`user`, `userMenu`). 사이드바형 레이아웃 예시가 이 컴포넌트를 쓴다.
+- `ADataTable`: 열 머리 정렬. 열 옵션 `sortable` 과 `v-model:sort`(`{ key, direction }` 또는 `null`). 표는 화살표와 `aria-sort` 만 바꾸고 행 정렬은 호출부가 한다.
+- `ACombobox`: 트리거 높이 `size`(sm, md, lg, xl, 기본 xl). 목록 위 도구 줄에서 검색 입력, 버튼과 높이를 맞춘다.
+- `ADropdownMenu`: `iconOnly`. 트리거가 높이와 같은 폭의 정사각형이 되어 표의 행 메뉴로 쓴다.
+- `ASelectionBar`: `reserveSpace`(기본 켬). 막대가 떠 있는 동안만 놓인 자리에 막대 높이만큼 빈 공간을 둬서 페이지 맨 아래 내용이 가려지지 않는다. 막대를 목록 맨 아래가 아닌 곳에 두었다면 위치를 옮기거나 이 값을 끈다.
+- `ADescriptionList`: 항목 이름과 값을 짝지어 늘어놓는 읽기 전용 목록. `columns`(1~4), `layout`(horizontal, vertical), 빈 값 표시, `value` 슬롯, 항목별 `span`. 상세 화면 예시의 기본 정보를 이 컴포넌트로 바꿨다.
 - LLM 작업 안내 `ai/` 를 패키지에 넣는다. 지켜야 할 규칙(`rules.md`), 상황별 컴포넌트 선택표(`choosing.md`), 과제 프로젝트 연결 방법(`setup.md`), 컴포넌트별 문서(`components/`)가 있다. 컴포넌트별 문서는 쓰는 경우, 쓰지 않는 경우, 규칙, 타입, 예시, 알려진 한계를 한 파일에 모은 것이다.
 - 상태 채움 색 토큰 `color-status-{success,warning,danger,info}-solid`. 진행 막대, 상태 점처럼 면을 채울 때 쓴다. 글자색 토큰(`-text`)을 채움에 대신 쓰지 않는다.
 - `AProgress`: `tone` prop(primary, success, warning, danger, info).
@@ -18,21 +25,67 @@
 - `ADataTable`: 열 옵션 `wrap`. 긴 글을 말줄임하지 않고 줄바꿈한다.
 - `ADataTable`: `multiple` prop 으로 여러 행을 고른다. 맨 앞에 체크박스 열과 전체 선택이 생기고 `v-model` 은 id 배열이 된다. 문구는 `selectAllLabel`, `rowSelectLabel` 로 바꾼다. `ASelectionBar` 와 함께 쓴다.
 - `AAlertDialog`: `loading`, `closeOnConfirm` prop. `closeOnConfirm` 을 끄면 확인을 눌러도 닫히지 않아 처리 중 표시를 창 안에 보여 줄 수 있다.
-- `ADropdownMenu`: 트리거 `size`(sm, md, lg, xl), 트리거 접근성 이름 `ariaLabel`.
+- `ADropdownMenu`: 트리거 `size`(sm, md, lg, xl), 트리거 접근성 이름 `ariaLabel`, 트리거 모양 `variant`(secondary, ghost). ghost 는 테두리와 배경이 없다.
 - `ALineTabs`: 패널 슬롯. 슬롯을 주면 `role="tabpanel"` 패널을 그리고 탭과 연결한다. 접근성 이름 `ariaLabel`.
 - `AMenubar`: 접근성 이름 `ariaLabel`. 루트에 `role="toolbar"` 를 붙인다.
 - `ACalendar`, `ADatePicker`: `locale` prop.
 - `ATreeView`: 지연 로딩. 노드의 `hasChildren`, `loading` 과 `expand` 이벤트로 펼칠 때 하위 항목을 불러온다.
 - `ATagInput`: `maxReachedLabel`. 최대 개수에 닿으면 입력칸을 읽기 전용으로 바꾸고 알린다.
 - `AFileUpload`: `ariaLabel`, `requiredLabel`. 여러 파일을 받을 때 같은 이름의 파일은 `reject`(사유 `duplicate`)로 거절한다.
-- A2UI 렌더러 PoC `@mobigen/rnd-design-system/a2ui`. 에이전트가 보낸 A2UI v1.0 메시지를 디자인 시스템 컴포넌트로 그린다. 카탈로그는 14종이고, 에이전트에 줄 카탈로그 문서 `a2ui/catalog.json`(작성 규칙 포함), 프레임워크와 무관한 `a2ui/core`, 확인용 `a2ui/fixtures`도 내보낸다. `@a2ui/web_core`(~0.18.0)와 `zod`는 선택 peer 의존성이라 A2UI를 쓰지 않는 과제는 설치하지 않아도 된다. 사용법은 `a2ui/README.md`, 설계와 한계는 `A2UI_POC_DESIGN.md`에 있다. 저장소에서는 `npm run build:a2ui`, `npm run check:a2ui`(`release:check`에 포함)를 쓰고, 카탈로그 개발 서버의 `/a2ui.html`에서 확인한다.
+- A2UI 렌더러 PoC `@mobigen/rnd-design-system/a2ui`. 에이전트가 보낸 A2UI v1.0 메시지를 디자인 시스템 컴포넌트로 그린다. 카탈로그는 14종이고, 에이전트에 줄 카탈로그 문서 `a2ui/catalog.json`(작성 규칙 포함), 프레임워크와 무관한 `a2ui/core`, 확인용 `a2ui/fixtures`도 내보낸다. `@a2ui/web_core`(~0.18.0)와 `zod`는 선택 peer 의존성이라 A2UI를 쓰지 않는 과제는 설치하지 않아도 된다. 사용법은 `a2ui/README.md`, 설계와 한계는 `A2UI_POC_DESIGN.md`에 있다. 저장소에서는 `npm run build:a2ui`, `npm run check:a2ui`(`release:check`에 포함)를 쓰고, `npm run dev` 확인 화면에서 확인한다.
 - A2UI 에이전트 시스템 프롬프트 `@mobigen/rnd-design-system/a2ui/system-prompt.md`. 메시지 형식 요약(`a2ui/catalog/protocol.md`)과 `catalog.json`을 합친 생성물로, LLM 을 부르는 서버가 그대로 넣는다. 사용법은 `a2ui/README.md`의 "에이전트 쪽"에 있다.
+- `AMediaCard`: 위쪽 이미지(없으면 옅은 색 면)와 분류, 제목, 요약을 담은 글 카드. `href` 를 주면 카드 전체가 링크가 되고, `bookmarkable` 과 `v-model:bookmarked` 로 오른쪽 위 저장 버튼을 둔다.
+- `AEmptyState`: md 크기의 아이콘을 겹친 카드 그림 안에 그리고 제목을 `text-lg` 로 키웠다. 설명 문장 안에 글자 버튼을 넣는 `description` 슬롯을 추가했다. **호환성**: `bordered` 기본값이 `false` 로 바뀌었다. 점선이 필요한 곳은 `bordered` 를 준다.
+- `ASelectionBar`: 막대를 어두운 면(`bg-inverse-strong`)으로 바꿨다. 흰 본문 위에서 더 잘 보인다. 다크 테마의 밝기는 그대로다. **호환성**: 슬롯에 `variant="primary"` 버튼을 넣었다면 `secondary` 로 바꾼다. 짙은 남색이 막대에 묻힌다.
+- 구분선 색 토큰 `color-border-subtle`(라이트 slate-100, 다크 slate-800). `border-default` 보다 옅다. 영역 사이 구분선과 표, 목록의 행 사이 선에 쓴다. `ADataTable` 행 사이, `AGantt` 행과 눈금, `AAccordion` 항목 사이 선과 화면 예시의 구분선을 이 토큰으로 바꿨다.
+- 글 카드 표지 색 토큰 `color-cover-{blue,purple,warm,green,neutral}-{from,to}` 과 Primitive `color-{yellow,pink,orange,blue,indigo,purple,lime,teal}-300`. `AMediaCard` 의 이미지 없는 위쪽 면에 쓴다.
+- `AGantt`: 여러 항목의 수행 기간과 평가 시점을 한 시간 축에 막대로 놓는 일정 차트. 오늘 선 기준으로 지난 기간과 남은 기간을 나누고, 늦어진 항목만 `tone` 으로 표시한다. 행 오른쪽 `aside` 슬롯에 D-day 나 상태를 둔다.
+- 주 메뉴 면 토큰 `color-nav-{bg,bg-active,border,text,text-active,indicator}`. 사이드바와 로그인 브랜드 면에 쓰며 브랜드 색을 이 면에 모은다.
+- 간트 차트 색 토큰 `color-timeline-{elapsed,remaining,milestone,today}`.
+- 앱 주 메뉴 사이드바 폭 `nav-sidebar-width`(240px). 기존 `sidebar-width`(320px)는 필터, 상세 패널 같은 넓은 보조 영역에 쓴다.
+- 화면 예시 7종(목록, 상세, 입력 폼, 대시보드, 로그인, 사이드바형 레이아웃, 상단 메뉴형 레이아웃). LLM 용 `ai/patterns/` 에 화면 구성, 규칙, 흔한 실수와 전체 코드를 넣고, 문서 사이트 Patterns 메뉴(`/patterns`)에서 같은 코드를 실제로 그려 보인다. 코드 원본은 문서 사이트 데모 하나이고 `npm run build:ai` 가 `ai/patterns/` 를 만든다. `check:ai` 가 원본과 생성물이 맞는지, 예시가 패키지 밖 모듈을 import 하지 않는지 검사한다. 문서 사이트 데모는 `@mobigen/rnd-design-system` 이름으로 컴포넌트를 import 할 수 있다.
+- 문서 사이트에 "LLM으로 화면 만들기" 페이지(`/llm`). 과제 저장소에 `ai/` 를 연결하는 방법, 요청 예시와 결과 코드, 결과 점검표, A2UI 와의 차이를 안내한다. 사이드바 AI 묶음에서 A2UI 보다 앞에 둔다. 시작하기 페이지의 같은 절은 요약과 링크로 줄였다.
 - 문서 사이트에 A2UI 페이지(`/a2ui`). 언제 쓰는지, 설치, 프론트와 서버 설정, 카탈로그 대응표와 라이브 예시가 있다.
+- A2UI 확인 화면(`npm run dev`)에 "예시 요청". 요청 글 4개(회의실 예약, 과제 목록 표, 장애 신고, 학습 작업 상세)와 그 글로 LLM 이 만든 결과를 짝지어 두고, 고르면 결과 화면을 그린다. LLM 을 부르지 않으므로 API 키가 필요 없다. 예시는 `playground/a2ui-samples/` 에 있다.
+- 문서 사이트 A2UI 페이지에 "직접 실행해 보기". 저장소를 받아 확인 화면을 띄우고, 예시 메시지와 예시 요청으로 화면을 만들어 보는 순서를 단계별로 안내한다. 문서 본문에 단계 번호 표시(`<div class="steps">`)를 쓸 수 있다.
 - A2UI LLM 평가 도구. `eval/a2ui/`의 시나리오 10개를 `npm run eval:a2ui:generate`(Claude API)로 생성하고 `npm run eval:a2ui`로 스키마, 렌더, 작성 규칙을 채점한다. 패키지에는 넣지 않는다.
 - 문서 사이트를 https://rnd-design-system.pages.dev/ (Cloudflare Pages)에 공개한다. GitHub Pages 용 워크플로 `.github/workflows/docs.yml` 도 두며, 하위 경로는 빌드할 때 `DOCS_BASE` 로 준다.
 
 ### 변경
 
+- 문서 사이트 Icons 가이드: 크기와 색을 실제로 쓰이는 장면으로 보이고, 뜻별 아이콘 묶음(동작, 찾기와 정리, 이동, 상태, 대상)과 Do/Don't 를 더했다.
+- A2UI 문서: 확인 화면에서 내가 쓰는 LLM 의 답(JSONL)을 붙여 넣어 그려 보는 방법을 더했다.
+- 로그인 화면 예시: 브랜드 면을 화면 안쪽으로 들인 둥근 주 색 패널로 바꾸고, 빛 번짐, 기관 이름 알약, 다가오는 마감 카드 3개(가장 급한 것만 흰 카드)를 넣었다. 입력은 채움형(`variant="filled"`)이다.
+- 사이드바형 레이아웃 예시: 사이드바를 흰 면으로 바꾸고 위쪽 선을 본문과 잇는다. 과제 전환, 메뉴 검색, 하위 메뉴 펼침, 건수와 마감 배지, 도움말, 사이드바 아래 계정 줄을 넣고, 현재 위치에 왼쪽 막대를 더했다. 계정 메뉴는 위쪽 막대에서 사이드바 아래로 옮겼다.
+- `AFilterChip`: 고른 칩(`outline`)의 글자색을 진한 주 색에서 테두리와 같은 주 색(`text-action-primary`)으로 바꿨다.
+- `ARadioGroup`, `AChoiceCard`: 고른 라디오 표시를 파란 테두리 원과 파란 점에서 주 색으로 채운 원과 흰 점으로 바꿨다.
+- 화면 예시: 목록의 연구책임자 열과 상세의 참여 인력 이름 열에 이니셜 아바타(`AAvatar size="sm"`)를 넣었다.
+- `AChoiceCard`: `multiple` prop 추가. 여러 카드를 고르며 `v-model` 은 value 배열, 표시는 원 안의 체크다.
+- `ATagInput`: 태그를 흰 면과 테두리에서 옅은 파랑 면(`bg-tone-blue-bg`)에 파란 글자(`text-tone-blue-text`)로 바꿨다. 비활성 태그는 회색 면이다.
+- `AButton`: `variant="outline"` 추가. 흰 면에 주 색 테두리와 글자이며, primary 다음으로 중요한 동작에 쓴다.
+- `ASelectionBar`: 면을 검정에 가까운 색(`bg-inverse-strong`)에서 상단 메뉴 막대와 같은 남색(`nav-bg`)으로 바꿨다. 구분선과 테두리는 `nav-border`, 선택 해제 글자는 `nav-text` 다.
+- `AFileUpload`: 아이콘 원을 옅은 하늘색(`bg-tone-blue-bg`)으로, 마우스를 올리면 면을 더 옅은 하늘색(`bg-tone-blue-bg/50`)으로, 파일을 끌어 오면 하늘색 면에 주 색 점선 테두리로 바꿨다. 오류일 때 아이콘 원은 옅은 빨강이다.
+- `AFilterChip`: `variant` prop 추가. `solid` 는 고른 칩을 주 색으로 꽉 채운다. 기본값 `outline` 은 지금 모양 그대로다.
+- 문서 사이트: Layout 페이지에 그리드 구성 그림(여백, 열, 열 사이), 화면 폭 치수를 넣은 앱 틀 그림, 사용 기준(Do, Don't)을 추가했다.
+- `AFilterChip`: 알약 모양으로 바꿨다. 고르지 않은 칩은 회색 면에서 흰 면과 테두리로, 고른 칩은 꽉 찬 주 색에서 옅은 주 색 면과 주 색 테두리, 글자로 바꿨다. 개수 글자의 임의 색 값을 토큰으로 바꿨다.
+- **호환성** 토큰: `layout-margin` 을 24px 에서 40px(`space-10`)로 바꿨다. 화면 예시와 `ai/` 규칙이 써 온 본문 좌우 여백(`px-10`)과 맞추고, 이제 `px-(--layout-margin)` 으로 쓴다. `layout-margin` 을 직접 쓴 화면은 여백이 넓어진다.
+- 문서 사이트: Foundations 에 Layout 페이지를 추가했다(PC 전용, 화면 폭, 앱 틀, 12열 그리드). `ai/rules.md` 에 최소 폭(`min-w-(--bp-min)`)과 그리드 규칙을 넣었다.
+- `ASpinner`: 선을 가늘게(24 기준 3 → 2) 하고 바탕 원을 `border-subtle` 로 옅게 했다. 움직이는 호는 약 100도다.
+- 구분선을 `border-subtle` 로 맞췄다: `ADropdownMenu`, `AContextMenu` 의 묶음 사이 선과 제목 아래 선, `ASheet` 머리와 바닥 선, `ACommand` 검색칸 아래 선, `ACodeBlock` 머리 아래 선. 바깥 테두리와 입력 테두리는 그대로다.
+- `AInput`: 회색으로 채운 모양 `variant="filled"` 를 추가했다. 검색창(`search clearable variant="filled"`)에 쓴다. 기본은 `outline` 이라 기존 화면은 그대로다.
+- `AAccordion`: 열린 항목의 제목과 화살표를 주 색으로, 내용을 옅은 면에 둔다. 좌우 여백과 행 높이를 늘렸고 내용 글자색을 `text-text-secondary` 로 올렸다. 제목 앞 표시 `marker` prop(예: FAQ 의 `Q`)을 추가했다.
+- 문서 사이트: 화면 예시 문서의 구성 표와 공통 원칙을 빼고, 쓰인 컴포넌트 칩(`PatternParts`)과 접은 코드로 바꿨다. 컴포넌트 문서의 첫 설명을 1문장으로 줄이고 Notes 를 접어 보인다. 같은 내용은 `ai/` 에 그대로 있다.
+- 문서 사이트: LLM, A2UI, Installation, Icons 문서를 단계와 표 중심으로 줄이고 부가 설명은 접었다. Token Guide 는 Installation 의 "토큰 쓰기" 로 합쳐 지웠다.
+- **호환성** 색: 위험 동작(`action-danger`), 위험 채움(`status-danger-solid`), 오늘 선(`timeline-today`)을 새 Primitive `red-500`(#bf4040)으로 바꿨다. 채도를 낮춰 주 색(`primary-500`)과 무게를 맞췄고 흰 글자 대비는 5.2:1 이다. `action-danger-hover` 는 `red-700` 이다. 상태 글자(`status-danger-text`)는 대비 때문에 `red-700` 그대로다.
+- `ACalendar`, `ADatePicker`: 오늘 표시를 숫자 아래 점에서 주 색 테두리 원으로 바꿨다. 오늘을 선택하면 다른 선택 날짜와 같은 채운 원이다.
+- 화면 예시: 사이드바형 레이아웃의 메뉴를 남색 면에서 옅은 회색 면(`bg-bg-canvas`)으로 바꾸고 현재 위치를 옅은 주 색 면으로 표시한다. 목록 화면의 상태 열은 모두 `ABadge` 로 보인다. `ai/rules.md` 의 색 규칙도 같이 고쳤다.
+- **호환성** 색: 동작 색을 한 단계 밝혔다. `action-primary`, `link`, `timeline-elapsed`, `timeline-milestone` 이 `primary-600` 에서 `primary-500`(#4667b9)으로, hover, active 가 `primary-600` 으로 바뀌었다. 작은 버튼과 체크가 검정처럼 보이던 문제다. 메뉴 면(`nav-bg`)은 그대로다.
+- **호환성** 색: 배지처럼 작은 면에 쓰는 `status-*-bg-strong`(100 단계)을 추가하고 `ABadge` 의 상태 톤이 이를 쓴다. 넓은 알림 면(`status-*-bg`)은 50 단계 그대로다. 대비를 지키려고 `status-warning-text` 를 새 Primitive `amber-800`(#855000)으로 바꿨다.
+- **호환성** `ABadge`: `tone="default"` 가 검정 면에서 옅은 주 색 면(`tone-primary-*`)으로 바뀌었다.
+- `ALineTabs`: 선택 밑줄이 글자색에서 `action-primary` 로 바뀌었다.
+- **호환성** `ACard`: 기본 제목을 `text-2xl` 에서 `text-base` 로, 머리글과 본문 사이 간격을 `gap-6` 에서 `gap-4` 로 줄였다. 화면 안에 놓이는 묶음이 대화상자처럼 보이던 문제다. 큰 제목이 필요하면 `header` 슬롯에 직접 넣는다.
+- 화면 예시 7종의 시각 방향을 바꿨다. 본문은 흰 바탕에 카드 대신 소제목, 여백, 가는 선으로 영역을 나누고, 페이지 제목은 `text-3xl font-bold` 다. 지표는 한 줄에 구분선으로 놓고 판단 문장을 붙인다. 브랜드 남색은 주 메뉴 면에만 쓴다. 예시 데이터는 국책 과제(연차, 전문기관, 사업비 집행률, 평가 일정)로 바꿨고 대시보드에 `AGantt` 를 넣었다. `ai/rules.md` 의 화면 구성 규칙도 같은 원칙으로 고쳤다.
+- `npm run dev`(포트 5173)는 A2UI 확인 화면을 바로 연다. 문서 사이트와 내용이 겹치던 컴포넌트 카탈로그(`playground/DesignGuide.vue`)는 지웠다. 컴포넌트와 토큰은 문서 사이트(`npm run docs:dev`)에서 본다. 주소 `/a2ui.html` 은 없어지고 `/` 로 바뀌었다.
 - A2UI 렌더러: `updateDataModel`이 배열, 객체 안쪽 경로를 고쳐도 상위 경로에 묶인 컴포넌트(`DataTable` rows 등)가 다시 그려진다. web_core 0.18.0 이 값을 제자리에서 바꿔 변경을 놓치던 문제를 호스트에서 피한다.
 - A2UI 렌더러: `Column` 안 `Badge`가 화면 폭으로 늘어나지 않는다.
 - A2UI 공식 문서(v1.0 명세, Basic Catalog 가이드, 연동 가이드)와 대조해 보완했다.
@@ -60,6 +113,9 @@
 
 ### 수정
 
+- `ABadge`: 좁은 칸에서 글자가 한 자씩 줄바꿈되던 문제.
+- `ALineTabs`: 부모에 `transform: scale` 이 걸리면 밑줄이 선택한 탭과 어긋나던 문제.
+- `ACommand`: `groupLabel` 이 없을 때 검색칸 구분선과 첫 항목이 붙어 보이던 문제.
 - A2UI: `updateDataModel`의 `value: null`이 안쪽 경로(`/form/name`)에서 키를 지우지 않고 `null`로 남기던 문제.
 - A2UI: 함수 호출 오류에 `surfaceId`를 붙여 보내던 문제. v1.0 에서 `surfaceId`와 `functionCallId`는 함께 올 수 없다.
 - `ADataTable`: 셀 슬롯 안의 `ACheckbox` 라벨을 눌러도 행이 함께 선택되지 않는다.

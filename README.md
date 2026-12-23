@@ -11,8 +11,8 @@
 | `styles/tokens.css`                       | CSS 변수                                                                    | 자동 생성(수정 금지) |
 | `styles/theme.css`                        | Tailwind v4 `@theme` 브릿지                                                 | 자동 생성(수정 금지) |
 | `styles/index.css`                        | 스타일 진입점 (테마 + 토큰 + 폰트 + 기본 리셋)                              | 직접 수정            |
-| `components/`                             | Vue 3 컴포넌트 48개 (`A` 접두사)                                            | 직접 수정            |
-| `playground/`                             | 컴포넌트 카탈로그 (개발·확인용, 배포 대상 아님)                             | 직접 수정            |
+| `components/`                             | Vue 3 컴포넌트 50개 (`A` 접두사)                                            | 직접 수정            |
+| `playground/`                             | A2UI 확인 화면 (개발·확인용, 배포 대상 아님)                                | 직접 수정            |
 | `figma/tokens.json`                       | 토큰 전체를 실제 값으로 풀어 둔 JSON                                        | 자동 생성(수정 금지) |
 | `figma/variables.json`                    | Figma 변수 등록용 데이터 (`npm run build:figma`)                            | 자동 생성(수정 금지) |
 | `docs/`                                   | 가이드 문서이자 문서 사이트의 원본 (`docs/tokens.md` 는 자동 생성)          | 직접 수정            |
@@ -20,7 +20,7 @@
 | `scripts/build-tokens.mjs`                | 토큰 빌드·검증 스크립트                                                     | 직접 수정            |
 | `types/index.d.ts`                        | 컴포넌트 TypeScript 선언 (`npm run build:types`)                            | 자동 생성(수정 금지) |
 | `scripts/types/`                          | 타입 생성에 쓰는 공통 항목 타입(`shared.d.ts`)과 보강 목록(`overrides.mjs`) | 직접 수정            |
-| `ai/`                                     | 과제 프로젝트의 LLM이 읽는 안내 (규칙, 컴포넌트 선택표). 패키지에 포함      | 직접 수정            |
+| `ai/`                                     | 과제 프로젝트의 LLM이 읽는 안내 (규칙, 선택표, 화면 예시). 패키지에 포함    | 직접 수정            |
 | `a2ui/`                                   | A2UI 렌더러 (`…/a2ui`). 사용법은 `a2ui/README.md`                           | 직접 수정            |
 | `a2ui/catalog/*.json`, `system-prompt.md` | 에이전트에 줄 A2UI 카탈로그와 시스템 프롬프트 (`npm run build:a2ui`)        | 자동 생성(수정 금지) |
 | `eval/a2ui/`                              | A2UI LLM 평가 시나리오, 프롬프트, 출력과 채점 결과. 패키지에 넣지 않는다    | 직접 수정            |
@@ -39,7 +39,7 @@
 
 | 명령어                        | 용도                                                                |
 | ----------------------------- | ------------------------------------------------------------------- |
-| `npm run dev`                 | 토큰 빌드 후 카탈로그 실행 (기본 `http://localhost:5173`)           |
+| `npm run dev`                 | 토큰 빌드 후 A2UI 확인 화면 실행 (기본 `http://localhost:5173`)     |
 | `npm run build:tokens`        | `tokens/*.json` → CSS · Tailwind 테마 · Figma JSON · 토큰 문서 생성 |
 | `npm run check:tokens`        | 생성 파일이 원본과 일치하는지 검사 (파일 변경 없음)                 |
 | `npm run build:figma`         | Figma 변수 등록용 데이터 생성 → `figma/variables.json`              |
@@ -61,7 +61,7 @@
 `docs/` 의 Markdown 을 VitePress 로 묶은 사이트입니다. `npm run docs:dev` 로 띄웁니다.
 
 - 사이트 화면(상단 메뉴, 사이드바, 목차, 홈)은 RND 토큰과 컴포넌트로 만들었습니다.
-- 컴포넌트 메뉴는 `docs/components/README.md` 의 목록 표에서 자동으로 만들어집니다. 컴포넌트를 추가하면 그 표에 한 줄을 넣습니다.
+- 컴포넌트 메뉴는 `docs/components/list.md` 의 목록 표에서 자동으로 만들어집니다. 컴포넌트를 추가하면 그 표에 한 줄을 넣습니다.
 - 컴포넌트 페이지의 라이브 예시는 `docs/.vitepress/theme/demos/<컴포넌트명>.vue` 이고, 문서에서 `<Demo name="AButton" />` 으로 넣습니다.
 - 상단의 해·달 버튼으로 라이트·다크 테마를 전환합니다. 선택은 브라우저에 저장되고, 저장값이 없으면 시스템 설정을 따릅니다.
 - 검색은 빌드 때 만드는 로컬 색인으로 브라우저 안에서 동작합니다(서버 불필요). 상단 검색 버튼, `⌘K` / `Ctrl+K`, `/` 로 엽니다.
@@ -108,7 +108,6 @@ git push origin v0.3.0
 - [시작하기](docs/getting-started.md): 서비스에 설치하고 쓰는 방법
 - [LLM 작업 안내](ai/README.md): 과제 프로젝트에서 LLM으로 화면을 만들 때 읽는 규칙과 컴포넌트 선택표
 - [변경 이력](CHANGELOG.md): 버전별 변경 사항
-- [토큰 가이드](docs/tokens-guide.md): 토큰 구조, 사용 규칙, 추가·변경 절차
 - [토큰 레퍼런스](docs/tokens.md): 전체 토큰 값 (자동 생성)
 - [컴포넌트](docs/components/README.md): 컴포넌트별 props · 사용 예
 - [서비스 전환 메모](MIGRATION.md): 기존 `web` 저장소를 이 패키지로 전환할 때 달라지는 점. 전환이 끝나면 지운다

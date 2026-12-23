@@ -14,7 +14,7 @@
         @focusout="onFocusout"
       >
         <template v-for="(item, i) in items" :key="i">
-          <div v-if="item.divider" class="h-px shrink-0 bg-border-default my-1" role="separator" />
+          <div v-if="item.divider" class="h-px shrink-0 bg-border-subtle my-1" role="separator" />
           <button
             v-else
             type="button"

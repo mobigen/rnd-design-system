@@ -2,7 +2,7 @@
 
 # AAccordion
 
-Accordion은 제목 목록을 먼저 보여 주고, 사용자가 누른 항목의 내용만 펼쳐 보여 주는 접이식 목록입니다. 주로 FAQ나 설정 그룹처럼 한 화면에 모두 펼치기에는 긴 내용을 정리할 때 사용됩니다. 필요한 항목만 열어 보게 하여 화면을 간결하게 유지하고, 사용자가 원하는 정보를 빠르게 찾도록 돕습니다.
+Accordion은 제목 목록을 먼저 보여 주고, 사용자가 누른 항목의 내용만 펼쳐 보여 주는 접이식 목록입니다.
 
 - 분류: 데이터 보여 주기
 - 관련: [ALineTabs](ALineTabs.md), [ACard](ACard.md), [ATreeView](ATreeView.md)
@@ -23,6 +23,7 @@ Accordion은 제목 목록을 먼저 보여 주고, 사용자가 누른 항목�
 
 - `items` 는 `{ title, content }` 배열이다. 내용이 글자가 아니면(목록, 표, 입력) `content` 슬롯 `#content="{ item, index }"` 로 그린다.
 - 열린 상태는 항목 인덱스다. `multiple` 이 아니면 `v-model` 은 숫자이고 모두 닫힘은 `-1` 이다. `multiple` 이면 숫자 배열이고 모두 닫힘은 `[]` 이다.
+- FAQ 는 `marker="Q"` 를 준다. 제목 앞에 주 색 Q 가 붙고 내용이 제목 글자 시작에 맞춰진다. 그 밖의 목록에는 주지 않는다.
 - 열린 상태를 읽거나 바꿀 일이 없으면 `v-model` 없이 `defaultOpen` 으로 처음 열 항목만 정한다.
 - 열린 상태를 인덱스로 기억하므로 검색이나 필터로 `items` 를 바꾸면 다른 항목이 열린다. `items` 를 바꿀 때 `v-model` 값을 함께 초기화한다.
 
@@ -37,6 +38,8 @@ interface AAccordionProps {
   modelValue?: number | number[]
   /** v-model 없이 쓸 때 처음에 열어 둘 인덱스(숫자 또는 배열) */
   defaultOpen?: number | number[]
+  /** 제목 앞에 주 색으로 붙일 짧은 표시(예: FAQ 의 'Q'). 화면 낭독기는 읽지 않는다 */
+  marker?: string
 }
 
 interface AAccordionEmits {
@@ -74,4 +77,6 @@ const items = [
 
 ## 참고
 
+- 열린 항목은 제목과 화살표가 주 색으로 바뀌고 내용은 옅은 주 색 면(`bg-bg-surface-selected`)에 놓인다.
+- `marker` 는 `aria-hidden` 이라 화면 낭독기는 제목만 읽는다.
 - `title` 슬롯 내용은 헤더 `<button>` 안에 들어간다. 슬롯에 버튼·링크 같은 대화형 요소를 넣으면 안 된다.

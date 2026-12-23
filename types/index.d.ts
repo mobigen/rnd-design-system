@@ -91,6 +91,39 @@ export interface RndBreadcrumbItem {
   [key: string]: any
 }
 
+/** Description List 한 항목 */
+export interface RndDescriptionItem {
+  label: string
+  /** 비어 있으면(null, undefined, '') emptyText 를 보인다 */
+  value?: string | number | null
+  /** value 슬롯에서 항목을 고를 때 쓰는 이름 */
+  key?: string
+  /** 차지할 열 수. columns 보다 크면 columns 로 줄인다 */
+  span?: number
+}
+
+/** Gantt 막대의 시점 표시 (평가, 마감) */
+export interface RndGanttMilestone {
+  /** 'YYYY-MM-DD' 또는 Date */
+  date: string | Date
+  label: string
+}
+
+/** Gantt 막대 한 줄 */
+export interface RndGanttItem {
+  id?: string | number
+  label: string
+  description?: string
+  /** 'YYYY-MM-DD' 또는 Date */
+  start: string | Date
+  /** 'YYYY-MM-DD' 또는 Date */
+  end: string | Date
+  /** 지난 기간 막대 색. 일정이 늦어진 항목만 지정한다 */
+  tone?: 'warning' | 'danger'
+  milestones?: RndGanttMilestone[]
+  [key: string]: any
+}
+
 /** Data Table 열 */
 export interface RndTableColumn {
   key: string
@@ -100,6 +133,14 @@ export interface RndTableColumn {
   align?: 'left' | 'right' | 'center'
   /** true 면 긴 글을 말줄임하지 않고 여러 줄로 줄바꿈한다 */
   wrap?: boolean
+  /** true 면 열 머리를 눌러 정렬 상태를 바꾼다. 행 정렬은 호출부가 한다 */
+  sortable?: boolean
+}
+
+/** Data Table 정렬 상태 */
+export interface RndTableSort {
+  key: string
+  direction: 'asc' | 'desc'
 }
 
 /** Data Table 행. id 는 선택 상태를 구분하는 키다 */
@@ -136,6 +177,48 @@ export interface RndRejectedFile {
   reason: 'type' | 'size' | 'count' | 'duplicate'
 }
 
+/** Side Nav 메뉴 항목 */
+export interface RndSideNavItem {
+  value: RndValue
+  label: string
+  /** @lucide/vue 아이콘 컴포넌트 */
+  icon?: any
+  /** 있으면 링크 주소. 없으면 기본 이동을 막는다 */
+  href?: string
+  /** 메뉴 끝 옅은 숫자 */
+  count?: number
+  /** 메뉴 끝 배지 글자("D-3"). count 보다 앞선다 */
+  badge?: string
+  badgeTone?: string
+  /** 하위 메뉴. 있으면 이 항목은 펼침 버튼이 된다 */
+  children?: RndSideNavItem[]
+  [key: string]: any
+}
+
+/** Side Nav 메뉴 묶음 */
+export interface RndSideNavGroup {
+  group?: string
+  items: RndSideNavItem[]
+}
+
+/** Side Nav 보조 링크 */
+export interface RndSideNavLink {
+  value: RndValue
+  label: string
+  icon?: any
+  href?: string
+  /** 참이면 새 글 점을 찍는다 */
+  dot?: boolean
+}
+
+/** Side Nav 계정 줄 */
+export interface RndSideNavUser {
+  name: string
+  role?: string
+  src?: string
+  initials?: string
+}
+
 export interface AAccordionProps {
   items: RndAccordionItem[]
   /** 여러 항목을 동시에 열 수 있게 한다 */
@@ -144,6 +227,8 @@ export interface AAccordionProps {
   modelValue?: number | number[]
   /** v-model 없이 쓸 때 처음에 열어 둘 인덱스(숫자 또는 배열) */
   defaultOpen?: number | number[]
+  /** 제목 앞에 주 색으로 붙일 짧은 표시(예: FAQ 의 'Q'). 화면 낭독기는 읽지 않는다 */
+  marker?: string
 }
 
 export interface AAccordionEmits {
@@ -276,7 +361,8 @@ export interface ABreadcrumbExposed {
 export declare const ABreadcrumb: RndComponent<ABreadcrumbProps, ABreadcrumbEmits, ABreadcrumbSlots, ABreadcrumbExposed>
 
 export interface AButtonProps {
-  variant?: 'primary' | 'secondary' | 'danger' | 'ghost'
+  /** outline 은 흰 면에 주 색 테두리와 글자다. primary 다음으로 중요한 동작에 쓴다 */
+  variant?: 'primary' | 'outline' | 'secondary' | 'danger' | 'ghost'
   /** 기본 xl 은 size prop 이 없던 때의 모양과 같다 */
   size?: 'sm' | 'md' | 'lg' | 'xl'
   disabled?: boolean
@@ -339,6 +425,7 @@ export interface ACardProps {
   description?: string
   /** CSS 너비 값. '100%' 를 주면 부모 폭을 따른다 */
   width?: string
+  /** 그림자 단계. 페이지에 놓는 카드는 0 을 쓴다. 2 이상은 띄운 창처럼 보인다 */
   elevation?: 0 | 1 | 2 | 3
   footerAlign?: 'between' | 'end' | 'start'
 }
@@ -378,7 +465,8 @@ export interface ACheckboxExposed {
 export declare const ACheckbox: RndComponent<ACheckboxProps, ACheckboxEmits, ACheckboxSlots, ACheckboxExposed>
 
 export interface AChoiceCardProps {
-  modelValue?: string | number | null
+  /** 하나만 고르면 옵션의 value, multiple 이면 value 배열이다 */
+  modelValue?: string | number | any[] | null
   options: RndChoiceOption[]
   ariaLabel?: string
   /** form 으로 제출할 때의 필드 이름. 지정하지 않으면 그룹마다 고유한 값이 자동 생성된다 */
@@ -386,10 +474,12 @@ export interface AChoiceCardProps {
   orientation?: 'vertical' | 'horizontal'
   /** 참이면 모든 카드가 비활성이 된다 */
   disabled?: boolean
+  /** 참이면 여러 개를 고른다. v-model 은 value 배열이고 표시는 원 안의 체크다 */
+  multiple?: boolean
 }
 
 export interface AChoiceCardEmits {
-  'update:modelValue': (value: string | number | null) => void
+  'update:modelValue': (value: string | number | any[] | null) => void
 }
 
 export interface AChoiceCardSlots {
@@ -434,6 +524,8 @@ export interface AComboboxProps {
   /** 트리거 너비(CSS 값). 목록은 트리거 너비를 따른다 */
   width?: string
   ariaLabel?: string
+  /** 트리거 높이. 목록 위 도구 줄에서 AInput, AButton 의 같은 size 와 높이를 맞춘다. 기본 xl 은 size prop 이 없던 때의 모양과 같다 */
+  size?: 'sm' | 'md' | 'lg' | 'xl'
 }
 
 export interface AComboboxEmits {
@@ -512,10 +604,13 @@ export interface ADataTableProps {
   /** 선택된 행을 다시 누르면 선택을 푼다(null 을 내보낸다). multiple 에서는 늘 토글이라 쓰이지 않는다 */
   deselectable?: boolean
   emptyText?: string
+  /** 지금 정렬 상태 { key, direction: 'asc' | 'desc' }. null 이면 정렬 표시가 없다. 표는 rows 를 직접 정렬하지 않고 v-model:sort 로 바뀐 값만 알린다 */
+  sort?: RndTableSort | null
 }
 
 export interface ADataTableEmits {
   'update:modelValue': (value: string | number | (string | number)[] | null) => void
+  'update:sort': (value: RndTableSort | null) => void
 }
 
 export interface ADataTableSlots {
@@ -573,6 +668,29 @@ export interface ADatePickerExposed {
 
 export declare const ADatePicker: RndComponent<ADatePickerProps, ADatePickerEmits, ADatePickerSlots, ADatePickerExposed>
 
+export interface ADescriptionListProps {
+  /** { label, value, key?, span? } 배열. span 은 이 항목이 차지할 열 수다 */
+  items: RndDescriptionItem[]
+  /** 한 줄에 놓을 항목 수 */
+  columns?: 1 | 2 | 3 | 4
+  /** horizontal 은 라벨 왼쪽, 값 오른쪽. vertical 은 라벨 위, 값 아래 */
+  layout?: 'horizontal' | 'vertical'
+  /** 값이 비었을 때 보일 글자 */
+  emptyText?: string
+}
+
+export interface ADescriptionListEmits {
+}
+
+export interface ADescriptionListSlots {
+  value?: (props: { item: RndDescriptionItem }) => any
+}
+
+export interface ADescriptionListExposed {
+}
+
+export declare const ADescriptionList: RndComponent<ADescriptionListProps, ADescriptionListEmits, ADescriptionListSlots, ADescriptionListExposed>
+
 export interface ADialogProps {
   modelValue?: boolean
   title?: string
@@ -611,8 +729,12 @@ export interface ADropdownMenuProps {
   width?: string
   /** 트리거 크기. AButton 의 size 와 같은 값이며 기본 xl 은 size prop 이 없던 때의 모양과 같다 */
   size?: 'sm' | 'md' | 'lg' | 'xl'
+  /** 트리거 모양. ghost 는 테두리와 배경이 없어 위쪽 막대의 계정 메뉴처럼 다른 아이콘 버튼 옆에 둘 때 쓴다 */
+  variant?: 'secondary' | 'ghost'
   /** 트리거 버튼의 접근성 이름. 트리거에 글자 없이 아이콘만 넣을 때 쓴다 */
   ariaLabel?: string
+  /** 참이면 트리거가 좌우 여백 없이 높이와 같은 폭의 정사각형이 된다. 표의 행 메뉴처럼 아이콘 하나만 넣을 때 쓰고 ariaLabel 을 함께 준다 */
+  iconOnly?: boolean
   /** 메뉴를 트리거의 어느 쪽 끝에 맞출지 */
   align?: 'start' | 'end'
 }
@@ -635,7 +757,7 @@ export interface AEmptyStateProps {
   title?: string
   description?: string
   size?: 'sm' | 'md'
-  /** 다른 테두리 안(카드·표)에 넣을 때 점선을 끈다 */
+  /** 점선 테두리. 본문 빈자리를 따로 구분해야 할 때만 켠다. 카드, 표 안에서는 끈다 */
   bordered?: boolean
 }
 
@@ -643,6 +765,7 @@ export interface AEmptyStateEmits {
 }
 
 export interface AEmptyStateSlots {
+  description?: (props: Record<string, never>) => any
   default?: (props: Record<string, never>) => any
 }
 
@@ -698,6 +821,8 @@ export interface AFileUploadExposed {
 export declare const AFileUpload: RndComponent<AFileUploadProps, AFileUploadEmits, AFileUploadSlots, AFileUploadExposed>
 
 export interface AFilterChipProps {
+  /** outline 은 흰 면과 테두리, 고르면 옅은 주 색 면. solid 는 회색 면, 고르면 주 색으로 꽉 채운다 */
+  variant?: 'outline' | 'solid'
   label: string
   count?: number | null
   active?: boolean
@@ -740,6 +865,37 @@ export interface AFormFieldExposed {
 }
 
 export declare const AFormField: RndComponent<AFormFieldProps, AFormFieldEmits, AFormFieldSlots, AFormFieldExposed>
+
+export interface AGanttProps {
+  /** 막대 목록. { id, label, description, start, end, tone, milestones: [{ date, label }] }. 날짜는 'YYYY-MM-DD' 또는 Date */
+  items?: RndGanttItem[]
+  /** 축의 시작. 비우면 가장 이른 start 가 속한 해의 1월 1일 */
+  from?: string | Date | null
+  /** 축의 끝. 비우면 가장 늦은 end 가 속한 해의 다음 해 1월 1일 */
+  to?: string | Date | null
+  /** 오늘 선의 위치. 비우면 실제 오늘. 축 밖이면 그리지 않는다 */
+  today?: string | Date | null
+  /** 눈금 단위. auto 는 기간이 2년 이상이면 year, 아니면 month */
+  unit?: 'auto' | 'year' | 'month'
+  /** 막대 위 범례를 보일지 */
+  legend?: boolean
+  /** 범례에서 시점 표시(마름모)를 부르는 이름 */
+  milestoneLabel?: string
+  ariaLabel?: string
+}
+
+export interface AGanttEmits {
+}
+
+export interface AGanttSlots {
+  label?: (props: { item: RndGanttItem }) => any
+  aside?: (props: { item: RndGanttItem }) => any
+}
+
+export interface AGanttExposed {
+}
+
+export declare const AGantt: RndComponent<AGanttProps, AGanttEmits, AGanttSlots, AGanttExposed>
 
 export interface AHoverCardProps {
   title?: string
@@ -788,6 +944,8 @@ export interface AInputProps {
   /** 참이면 라벨 뒤에 별표를 붙이고 입력 요소에 required 를 건다 */
   required?: boolean
   type?: string
+  /** outline 은 테두리, filled 는 회색으로 채운 모양. filled 는 검색창처럼 화면 위쪽에 홀로 놓이는 입력에 쓴다 */
+  variant?: 'outline' | 'filled'
   /** 기본 xl 은 size prop 이 없던 때의 모양과 같다 */
   size?: 'sm' | 'md' | 'lg' | 'xl'
 }
@@ -848,6 +1006,44 @@ export interface ALineTabsExposed {
 }
 
 export declare const ALineTabs: RndComponent<ALineTabsProps, ALineTabsEmits, ALineTabsSlots, ALineTabsExposed>
+
+export interface AMediaCardProps {
+  title: string
+  /** 제목 위의 작은 글자. 분류와 읽는 시간, 날짜처럼 짧게 쓴다 */
+  meta?: string
+  /** 제목 아래 요약. 두 줄을 넘으면 말줄임한다 */
+  description?: string
+  /** 주면 카드 전체가 이 주소로 가는 링크가 된다 */
+  href?: string
+  /** 위쪽 이미지 주소. 없으면 cover 색 면을 그린다 */
+  src?: string
+  /** 이미지의 대체 텍스트. 장식용 이미지면 비워 둔다 */
+  alt?: string
+  /** 이미지가 없을 때 위쪽 면의 색 */
+  cover?: 'blue' | 'purple' | 'warm' | 'green' | 'neutral'
+  /** 오른쪽 위 저장 버튼을 보인다 */
+  bookmarkable?: boolean
+  /** 저장 여부. v-model:bookmarked 로 쓴다 */
+  bookmarked?: boolean
+  /** 저장 버튼의 접근성 이름 */
+  bookmarkLabel?: string
+  /** CSS 너비 값. 기본은 부모 폭(격자 칸)을 채운다 */
+  width?: string
+}
+
+export interface AMediaCardEmits {
+  'update:bookmarked': (value: boolean) => void
+}
+
+export interface AMediaCardSlots {
+  media?: (props: Record<string, never>) => any
+  footer?: (props: Record<string, never>) => any
+}
+
+export interface AMediaCardExposed {
+}
+
+export declare const AMediaCard: RndComponent<AMediaCardProps, AMediaCardEmits, AMediaCardSlots, AMediaCardExposed>
 
 export interface AMenubarProps {
   items: RndTabItem[]
@@ -1099,6 +1295,8 @@ export interface ASelectionBarProps {
   label?: string
   /** 값이 있으면 그 문구의 "선택 해제" 버튼을 슬롯 앞에 그리고, 누르면 clear 이벤트를 낸다 */
   clearLabel?: string
+  /** 참이면 막대가 떠 있는 동안 컴포넌트를 놓은 자리에 막대 높이만큼 빈 공간을 둔다. 목록 맨 아래(쪽 넘기기 뒤)에 두면 가려지는 내용이 없다 */
+  reserveSpace?: boolean
 }
 
 export interface ASelectionBarEmits {
@@ -1142,6 +1340,58 @@ export interface ASheetExposed {
 }
 
 export declare const ASheet: RndComponent<ASheetProps, ASheetEmits, ASheetSlots, ASheetExposed>
+
+export interface ASideNavProps {
+  /** 메뉴 묶음. [{ group, items: [{ value, label, icon, href, count, badge, badgeTone, children }] }] */
+  items: RndSideNavGroup[]
+  /** 현재 위치 항목의 value. 실제 앱에서는 현재 라우트에서 계산해 넘긴다 */
+  modelValue?: string | number | null
+  /** 머리에 보이는 서비스나 과제 이름 */
+  title?: string
+  /** 머리 둘째 줄(서비스 이름, 연도 등) */
+  subtitle?: string
+  /** 머리 마크 아이콘(@lucide/vue 컴포넌트). 없으면 title 첫 글자를 쓴다 */
+  icon?: any | null
+  /** 참이면 머리가 버튼이 되고 누르면 switch 이벤트를 낸다. 과제, 워크스페이스 전환에 쓴다 */
+  switchable?: boolean
+  /** 머리 버튼의 접근성 이름 앞부분. "과제 전환, 현재 {title}" 로 읽힌다 */
+  switchLabel?: string
+  /** 값이 있으면 메뉴 위에 그 문구의 검색 버튼을 두고 누르면 search 이벤트를 낸다 */
+  searchLabel?: string
+  /** 검색 버튼 끝에 보이는 단축키 표시. 단축키 동작은 호출부가 만든다 */
+  searchShortcut?: string
+  /** 검색 단축키의 aria-keyshortcuts 값(예: Meta+K) */
+  searchShortcutAria?: string
+  /** 메뉴 아래 보조 링크(도움말, 새 소식). [{ value, label, icon, href, dot }] */
+  links?: RndSideNavLink[]
+  /** 맨 아래 계정 줄. { name, role, src, initials } */
+  user?: RndSideNavUser | null
+  /** 계정 줄 끝 메뉴. ADropdownMenu 의 sections 와 같은 모양 */
+  userMenu?: RndMenuItem[][]
+  /** 계정 메뉴 버튼의 접근성 이름 */
+  userMenuLabel?: string
+  /** nav 의 접근성 이름 */
+  ariaLabel?: string
+}
+
+export interface ASideNavEmits {
+  'update:modelValue': (value: string | number) => void
+  select: (item: RndSideNavItem | RndSideNavLink, event: MouseEvent) => void
+  switch: () => void
+  search: () => void
+  'user-select': (item: RndMenuItem) => void
+}
+
+export interface ASideNavSlots {
+  header?: (props: Record<string, never>) => any
+  top?: (props: Record<string, never>) => any
+  footer?: (props: Record<string, never>) => any
+}
+
+export interface ASideNavExposed {
+}
+
+export declare const ASideNav: RndComponent<ASideNavProps, ASideNavEmits, ASideNavSlots, ASideNavExposed>
 
 export interface ASkeletonProps {
   /** text 는 여러 줄 글, rect 는 이미지·카드, circle 은 아바타 자리 */

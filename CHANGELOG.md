@@ -11,7 +11,7 @@
 
 ### 추가
 
-- 문서 사이트를 `main` push 때마다 GitHub Actions 로 GitHub Pages(`docs.iris.tools/rnd-design-system/`)에 자동 배포한다. 워크플로의 Node 를 24 로 올려 `npm ci` 실패를 고쳤다.
+- 문서 사이트를 `main` push 때마다 GitHub Actions 로 GitHub Pages(`docs.iris.tools/rnd-design-system/`)에 자동 배포한다. 문서 검색이 쓰는 `search-insights` 를 개발 의존성에 넣어 CI 의 `npm ci` 실패를 고쳤다.
 
 ## [0.3.0] - 2026-12-23
 

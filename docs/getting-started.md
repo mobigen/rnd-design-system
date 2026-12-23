@@ -9,7 +9,7 @@ Vue 3.5 이상, Vite, Tailwind CSS v4(`@tailwindcss/vite`) 프로젝트에서 �
 GitHub 저장소의 버전 태그로 설치합니다. 저장소를 읽을 권한만 있으면 되고 토큰이나 `.npmrc` 는 필요 없습니다.
 
 ```bash
-npm install github:mobigen/rnd-design-system#v0.2.0
+npm install github:mobigen/rnd-design-system#v0.3.0
 ```
 
 ### 스타일 불러오기
@@ -79,10 +79,10 @@ npm install github:mobigen/rnd-design-system#v0.3.0
 **GitHub 에 접속할 수 없는 환경**: 접속되는 PC 에서 `.tgz` 를 만들어 과제 저장소의 `vendor/` 에 넣고 설치합니다.
 
 ```bash
-git clone --branch v0.2.0 --depth 1 https://github.com/mobigen/rnd-design-system.git
+git clone --branch v0.3.0 --depth 1 https://github.com/mobigen/rnd-design-system.git
 cd rnd-design-system && npm pack
 # 과제 저장소에서
-npm install ./vendor/mobigen-rnd-design-system-0.2.0.tgz
+npm install ./vendor/mobigen-rnd-design-system-0.3.0.tgz
 ```
 
 </details>

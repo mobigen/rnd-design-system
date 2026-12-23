@@ -83,7 +83,7 @@
 패키지 레지스트리에 올리지 않고 Git 태그로 배포합니다. 과제 프로젝트는 [mobigen/rnd-design-system](https://github.com/mobigen/rnd-design-system) 저장소의 태그를 지정해 설치합니다.
 
 ```bash
-npm install github:mobigen/rnd-design-system#v0.2.0
+npm install github:mobigen/rnd-design-system#v0.3.0
 ```
 
 설치할 때 npm 이 태그 시점의 코드를 받아 `package.json` 의 `files` 목록에 있는 파일만 설치합니다. 설치하는 쪽에서는 빌드하지 않으므로 생성 파일(`styles/tokens.css`, `styles/theme.css`, `types/index.d.ts`, `figma/tokens.json`)도 커밋해야 합니다.
@@ -124,4 +124,4 @@ git push origin v0.3.0
 - 확인 필요: 데이터 시각화 팔레트(원본 주석 "approximated")의 확정 여부.
 - Figma 라이브러리는 변수·스타일 전체와 컴포넌트 원본 35종, 컴포넌트별 문서 프레임 36개까지 만들었습니다.
   Popover 를 제외한 모든 코드 컴포넌트에 대응하는 Figma 원본이 있습니다([figma/README.md](figma/README.md) 참고).
-- 배포 방식: Git 태그. 최신 버전은 `v0.2.0` 입니다.
+- 배포 방식: Git 태그. 최신 버전은 `v0.3.0` 입니다.

@@ -87,7 +87,7 @@ npm run eval:a2ui -- eval/a2ui/outputs/my-test
 npm install @a2ui/web_core@~0.18.0 zod@^3.25.76
 ```
 
-A2UI 가 들어 있는 버전 태그는 **확인 필요**입니다. 현재 `v0.2.0` 에는 없습니다.
+A2UI 는 `v0.3.0` 부터 들어 있습니다.
 
 ### 프론트
 

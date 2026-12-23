@@ -2,7 +2,7 @@
 
 # AProgress
 
-Progress는 작업이 얼마나 진행되었는지 막대로 보여 주는 요소입니다.
+Progress는 작업이 얼마나 진행되었는지 보여 주는 막대입니다.
 
 - 분류: 알림과 상태
 - 관련: [ASpinner](ASpinner.md), [ASkeleton](ASkeleton.md), [AFileUpload](AFileUpload.md)
@@ -10,14 +10,14 @@ Progress는 작업이 얼마나 진행되었는지 막대로 보여 주는 요�
 ## 쓰는 경우
 
 - 파일 업로드, 데이터 처리, 내보내기처럼 진행률을 알 수 있는 작업
-- 시간이 오래 걸리지만 끝을 모르는 작업을 막대 자리에서 보여 주는 경우(`indeterminate`)
+- 오래 걸리고 끝을 알 수 없는 작업을 막대 자리에서 보여 주는 경우(`indeterminate`)
 - 저장 공간 사용량처럼 한도 대비 비율을 상태 색으로 알리는 경우(`tone`)
 
 ## 쓰지 않는 경우
 
 - 짧은 처리, 버튼 안의 처리 중 표시 → ASpinner 또는 AButton `loading`
 - 화면 구성이 정해진 데이터를 불러오는 중 → ASkeleton
-- 사용자가 값을 바꾸는 비율 → ASlider
+- 직접 조절하는 비율 → ASlider
 
 ## 규칙
 

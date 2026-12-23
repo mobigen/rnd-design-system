@@ -13,10 +13,10 @@ related: ADialog, ADropdownMenu, AHoverCard, ADatePicker
 - 폼 안에서 날짜 입력 → ADatePicker
 
 ## 규칙
-- 열림 상태는 `v-model`(boolean)로 들고 있는다. 트리거는 `trigger` 슬롯의 `toggle` 을 클릭에 연결한다.
+- 열림 상태는 `v-model`(boolean)에 둔다. 트리거는 `trigger` 슬롯의 `toggle` 을 클릭에 연결한다.
 - 트리거 버튼에 `:aria-expanded="open"` 과 `aria-haspopup="dialog"` 를 붙인다 (`open` 은 `trigger` 슬롯 값).
 - `content` 슬롯의 최상위 요소가 패널 모양을 맡는다: `bg-bg-surface border border-border-default rounded-lg shadow-elevation-2 p-4`.
-- `panelWidth` 는 숫자(px)다. `content` 의 실제 폭과 같게 맞추어야 화면 가장자리 보정이 맞는다.
-- 패널 안에 입력 요소가 있으면 `autoFocus` 를 켠다. 포커스가 패널로 옮겨지고 닫힐 때 트리거로 돌아온다.
-- 값을 고르면 바로 닫아야 하면 `content` 슬롯의 `close` 를 호출한다.
+- `panelWidth` 는 숫자(px)다. `content` 의 실제 폭과 같아야 화면 가장자리 보정이 맞는다.
+- 패널 안에 입력 요소가 있으면 `autoFocus` 를 켠다. 포커스가 패널로 갔다가 닫힐 때 트리거로 돌아온다.
+- 값을 고르자마자 닫으려면 `content` 슬롯의 `close` 를 호출한다.
 - 툴바 오른쪽 끝 버튼에 붙일 때는 `align="end"` 로 패널이 화면 밖으로 나가지 않게 한다.

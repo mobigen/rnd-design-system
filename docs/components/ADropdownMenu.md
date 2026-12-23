@@ -65,6 +65,6 @@ function onSelect(item) {
 
 ## Notes
 
-- `size` 는 트리거 높이, 좌우 여백, 글자 크기를 같은 값의 AButton `size` 와 맞춘다. 툴바에서 AButton 과 나란히 놓을 때 같은 값을 준다.
-- `ariaLabel` 은 트리거 버튼의 접근성 이름이다. `trigger` 슬롯에 글자 없이 아이콘만 넣을 때 준다.
-- `iconOnly` 를 켜면 트리거가 좌우 여백 없이 높이와 같은 폭의 정사각형이 된다. 표의 행 메뉴처럼 `trigger` 슬롯에 아이콘 하나만 넣을 때 쓰고, `ariaLabel` 을 함께 준다.
+- `size` 는 트리거 높이, 좌우 여백, 글자 크기를 같은 값의 AButton `size` 와 맞춥니다. 툴바에서 AButton 과 나란히 놓을 때 같은 값을 줍니다.
+- `ariaLabel` 은 트리거 버튼의 접근성 이름입니다. `trigger` 슬롯에 글자 없이 아이콘만 넣을 때 줍니다.
+- `iconOnly` 를 켜면 트리거가 좌우 여백 없이 높이와 같은 폭의 정사각형이 됩니다. 표의 행 메뉴처럼 `trigger` 슬롯에 아이콘 하나만 넣을 때 쓰고, `ariaLabel` 을 함께 줍니다.

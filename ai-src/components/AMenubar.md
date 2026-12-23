@@ -12,7 +12,7 @@ related: ANavigationMenu, ALineTabs, ASegmentedControl
 - 누르면 동작이 실행되는 메뉴 (파일 열기, 내보내기) → ADropdownMenu
 
 ## 규칙
-- 항목을 누르면 선택 값만 바뀐다. 하위 메뉴나 동작 실행은 없으며, 바뀐 값에 따른 화면 전환은 호출부가 한다.
+- 항목을 누르면 선택 값만 바뀐다. 하위 메뉴나 동작 실행은 없다. 바뀐 값에 맞는 화면 전환은 호출부가 한다.
 - `items` 는 `{ label, value, disabled }` 배열이다. `v-model` 은 항목의 `value` 문자열이고, `value` 가 없으면 `label` 이다.
 - `v-model` 초기값을 생략하면 마운트할 때 첫 활성 항목 값이 채워진다. 처음 강조할 항목이 정해져 있으면 그 값을 초기값으로 준다.
 - `ariaLabel` 로 무엇을 고르는 막대인지 이름을 준다 (예: "작업 모드").

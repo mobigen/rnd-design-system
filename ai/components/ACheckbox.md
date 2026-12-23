@@ -26,7 +26,7 @@ Checkbox는 항목을 선택하거나 해제하는 요소입니다.
 - `v-model` 은 `boolean` 하나다. 고른 값을 배열로 모으려면 `:model-value="selected.includes(id)"` 와 `@update:model-value` 에서 배열에 넣고 빼기를 직접 구현한다.
 - 묶음은 `AFormField` 로 감싸고, 슬롯 값으로 `<div role="group" v-bind="attrs" :aria-labelledby="labelId">` 를 만들어 그 안에 둔다. `attrs` 가 도움말과 오류 문구를 묶음에 연결한다.
 - 오류와 도움말 prop 이 없다. 필수 동의 같은 오류는 감싼 `AFormField` 의 `error` 로 보여 준다.
-- 전체 선택 체크박스는 모두 골랐을 때 `modelValue` 를, 일부만 골랐을 때 `indeterminate` 를 참으로 계산해 넘기고, 누르면 하위 항목 전체를 고르거나 푸는 처리를 호출부가 한다.
+- 전체 선택 체크박스에는 모두 골랐을 때 `modelValue` 를, 일부만 골랐을 때 `indeterminate` 를 참으로 계산해 넘긴다. 누르면 하위 항목을 모두 고르거나 푸는 처리는 호출부가 한다.
 
 ## 타입
 
@@ -66,5 +66,5 @@ const checked = ref(true)
 
 ## 참고
 
-- `indeterminate`는 호출부가 계산해서 넘긴다. 하위 체크박스 묶음과 자동으로 연동되지 않는다.
-- `modelValue`가 `Boolean`만 지원한다. `value` 속성을 줘도 폼 제출용으로 `<input>`에 전달될 뿐, 여러 체크박스를 배열 `v-model` 하나에 묶을 수는 없다.
+- `indeterminate`는 호출부가 계산해서 넘깁니다. 하위 체크박스 묶음과 자동으로 연동되지 않습니다.
+- `modelValue`는 `Boolean`만 받습니다. `value` 속성은 폼 제출용으로 `<input>`에 전달될 뿐이라, 여러 체크박스를 배열 `v-model` 하나에 묶지 못합니다.

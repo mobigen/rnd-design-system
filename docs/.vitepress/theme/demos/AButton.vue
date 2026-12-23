@@ -18,7 +18,7 @@ function save() {
   <div class="flex flex-col gap-4">
     <div class="flex flex-wrap items-center gap-4">
       <AButton :loading="saving" @click="save">{{ saving ? '저장 중' : '저장 (누르면 로딩)' }}</AButton>
-      <span class="text-sm text-text-tertiary">누르면 1.5초 동안 로딩 상태가 된다</span>
+      <span class="text-sm text-text-tertiary">누르면 1.5초 동안 로딩 상태가 됩니다</span>
     </div>
     <div class="flex flex-wrap items-center gap-4">
       <AButton icon-only aria-label="추가" @click="count++"><Plus aria-hidden="true" :size="20" :stroke-width="2" /></AButton>

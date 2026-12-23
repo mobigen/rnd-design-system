@@ -12,7 +12,7 @@ related: AButton, ADialog, AToast
 
 ## 규칙
 - `v-model` 에 `boolean` 상태를 연결하고, 실행 버튼의 `@click` 에서 `true` 로 바꿔 연다.
-- 기본은 확인과 취소 모두 대화상자가 스스로 닫힌다. 이때 `@confirm` 에서 다시 닫지 말고 실제 동작만 실행한다.
+- 기본으로는 확인을 눌러도 취소를 눌러도 대화상자가 스스로 닫힌다. 이때 `@confirm` 에서 다시 닫지 말고 실제 동작만 실행한다.
 - 서버 요청처럼 기다려야 하는 동작은 `:close-on-confirm="false"` 와 `:loading` 을 함께 주고, `@confirm` 에서 처리가 끝나면 `v-model` 을 `false` 로 바꿔 닫는다.
 - `loading` 은 `finally` 에서 `false` 로 되돌린다. 실패하면 창을 열어 둔 채 오류를 AToast 로 알린다.
 - 결과(성공 알림)는 닫힌 뒤 AToast 로 보여 준다.

@@ -26,7 +26,7 @@
 - 카드에 순서 번호를 붙이지 않는다. 단계가 아니라 예시 항목이다. 흰 카드로 앞세우는 것은 가장 급한 하나다.
 - 입력은 `AInput variant="filled"` 로 둔다. 흰 입력 영역에서 칸이 드러난다.
 - 마감 카드는 로그인 전 화면이라 실제 데이터를 넣지 않는다. 서비스가 무엇을 보여 주는지 알 수 있는 예시 문구를 쓴다.
-- 아이디 입력에 `autocomplete="username"`, 비밀번호에 `type="password"` 와 `autocomplete="current-password"` 를 준다. 비밀번호 관리자가 동작하게 하기 위해서다.
+- 아이디 입력에 `autocomplete="username"`, 비밀번호에 `type="password"` 와 `autocomplete="current-password"` 를 준다. 그래야 비밀번호 관리자가 동작한다.
 - 로그인 실패는 폼 맨 위 `AAlert variant="danger"` 로 알린다. 아이디가 없는지 비밀번호가 틀렸는지 나누어 알리지 않는다.
 - 실패하면 비밀번호 칸만 비운다. 아이디는 남긴다.
 - 빈 칸 검사는 제출할 때 하고 각 입력의 `error` 로 보인다.

@@ -38,6 +38,6 @@ const items = [{ label: 'File' }, { label: 'Edit' }, { label: 'View' }, { label:
 
 ## Notes
 
-- 묶음은 `role="toolbar"` 이고 각 항목은 `aria-pressed` 로 선택 상태를 알린다. 방향키, Home, End 로 항목 사이를 옮기고 Tab 키로는 선택된 항목 하나에만 멈춘다.
-- `v-model` 초기값이 없으면 첫 활성 항목을 강조하고 마운트할 때 그 값을 `update:modelValue` 로 한 번 보낸다.
-- 항목의 `key`로 값(`value`, 없으면 `label`)을 쓴다. 값이 중복되면 안 된다.
+- 묶음은 `role="toolbar"` 이고 각 항목은 `aria-pressed` 로 선택 상태를 알립니다. 방향키, Home, End 로 항목 사이를 옮기고, Tab 키는 선택된 항목 하나에만 멈춥니다.
+- `v-model` 초기값이 없으면 첫 활성 항목을 강조하고, 마운트할 때 그 값을 `update:modelValue` 로 한 번 보냅니다.
+- 항목의 `key`로 값(`value`, 없으면 `label`)을 씁니다. 값이 겹치면 안 됩니다.

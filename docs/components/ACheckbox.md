@@ -35,7 +35,7 @@ const checked = ref(true)
 | `disabled` | true, false |
 | `indeterminate` | true, false |
 
-`name`, `value` 같은 속성은 체크박스 입력 요소에 그대로 전달된다.
+`name`, `value` 같은 속성은 체크박스 입력 요소에 그대로 전달됩니다.
 
 ## Events
 
@@ -51,5 +51,5 @@ const checked = ref(true)
 
 ## Notes
 
-- `indeterminate`는 호출부가 계산해서 넘긴다. 하위 체크박스 묶음과 자동으로 연동되지 않는다.
-- `modelValue`가 `Boolean`만 지원한다. `value` 속성을 줘도 폼 제출용으로 `<input>`에 전달될 뿐, 여러 체크박스를 배열 `v-model` 하나에 묶을 수는 없다.
+- `indeterminate`는 호출부가 계산해서 넘깁니다. 하위 체크박스 묶음과 자동으로 연동되지 않습니다.
+- `modelValue`는 `Boolean`만 받습니다. `value` 속성은 폼 제출용으로 `<input>`에 전달될 뿐이라, 여러 체크박스를 배열 `v-model` 하나에 묶지 못합니다.

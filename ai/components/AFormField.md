@@ -10,7 +10,7 @@ Form Field는 입력 요소 하나에 라벨, 도움말, 오류 메시지를 함
 ## 쓰는 경우
 
 - ACheckbox 묶음처럼 라벨 기능이 없는 입력에 라벨, 도움말, 오류를 붙이는 경우
-- 과제에서 직접 만든 입력 요소에 디자인 시스템과 같은 라벨과 메시지 모양을 맞추는 경우
+- 과제에서 직접 만든 입력 요소에 디자인 시스템과 같은 모양의 라벨과 메시지를 붙이는 경우
 
 ## 쓰지 않는 경우
 
@@ -65,5 +65,5 @@ import { AFormField, ACheckbox } from '@mobigen/rnd-design-system'
 
 ## 참고
 
-- `attrs`에는 `id`, `aria-describedby`, `aria-invalid`, `aria-required`가 들어 있다. 입력 요소에 `v-bind="attrs"`로 붙이면 라벨, 메시지와 연결된다.
-- Input, Select, Textarea처럼 `label` 속성이 있는 컴포넌트는 Form Field로 감싸지 않고 그대로 쓴다.
+- `attrs`에는 `id`, `aria-describedby`, `aria-invalid`, `aria-required`가 들어 있습니다. 입력 요소에 `v-bind="attrs"`로 붙이면 라벨, 메시지와 연결됩니다.
+- Input, Select, Textarea처럼 `label` 속성이 있는 컴포넌트는 Form Field로 감싸지 않고 그대로 씁니다.

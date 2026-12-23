@@ -14,6 +14,6 @@ related: ALineTabs, ACard, ATreeView
 ## 규칙
 - `items` 는 `{ title, content }` 배열이다. 내용이 글자가 아니면(목록, 표, 입력) `content` 슬롯 `#content="{ item, index }"` 로 그린다.
 - 열린 상태는 항목 인덱스다. `multiple` 이 아니면 `v-model` 은 숫자이고 모두 닫힘은 `-1` 이다. `multiple` 이면 숫자 배열이고 모두 닫힘은 `[]` 이다.
-- FAQ 는 `marker="Q"` 를 준다. 제목 앞에 주 색 Q 가 붙고 내용이 제목 글자 시작에 맞춰진다. 그 밖의 목록에는 주지 않는다.
+- FAQ 는 `marker="Q"` 를 준다. 제목 앞에 주 색 Q 가 붙고 내용이 제목 글자와 같은 위치에서 시작한다. 그 밖의 목록에는 주지 않는다.
 - 열린 상태를 읽거나 바꿀 일이 없으면 `v-model` 없이 `defaultOpen` 으로 처음 열 항목만 정한다.
 - 열린 상태를 인덱스로 기억하므로 검색이나 필터로 `items` 를 바꾸면 다른 항목이 열린다. `items` 를 바꿀 때 `v-model` 값을 함께 초기화한다.

@@ -28,7 +28,7 @@ function dismiss(id) {
 <template>
   <div class="flex flex-wrap items-center gap-4">
     <AButton variant="secondary" @click="show">토스트 띄우기</AButton>
-    <span class="text-sm text-text-tertiary">화면 오른쪽 아래에서 올라오고 4초 뒤에 사라진다. 여러 번 누르면 위로 쌓인다.</span>
+    <span class="text-sm text-text-tertiary">화면 오른쪽 아래에서 올라오고 4초 뒤에 사라집니다. 여러 번 누르면 위로 쌓입니다.</span>
     <Teleport to="body">
       <TransitionGroup
         tag="div"

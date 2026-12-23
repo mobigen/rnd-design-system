@@ -101,7 +101,7 @@ function onSelect(item) {
 
 ## 참고
 
-- 항목의 `key`로 `label`을 쓴다. `label`이 중복되면 안 된다. 검색도 `label`만 대상으로 한다.
+- 항목의 `key`로 `label`을 씁니다. `label`이 중복되면 안 됩니다. 검색도 `label`만 대상으로 합니다.
 
 ## 알려진 한계
 

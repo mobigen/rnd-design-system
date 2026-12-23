@@ -1,6 +1,6 @@
 # Input
 
-Input은 한 줄짜리 글자를 입력받는 요소입니다.
+Input은 글자를 한 줄로 입력받는 입력칸입니다.
 
 ## State
 
@@ -45,7 +45,7 @@ const keyword = ref('')
 | `size` | sm, md, lg, xl |
 | `variant` | outline, filled |
 
-`name`, `autocomplete`, `maxlength` 같은 속성은 입력 요소에 그대로 전달된다.
+`name`, `autocomplete`, `maxlength` 같은 속성은 입력 요소에 그대로 전달됩니다.
 
 ## Events
 
@@ -58,16 +58,16 @@ const keyword = ref('')
 
 | 이름 | 설명 |
 | --- | --- |
-| `focus()` | `<input>`에 포커스를 준다. |
-| `blur()` | `<input>`의 포커스를 뺀다. |
-| `select()` | `<input>`의 내용을 모두 선택한다. |
+| `focus()` | `<input>`에 포커스를 줍니다. |
+| `blur()` | `<input>`의 포커스를 뺍니다. |
+| `select()` | `<input>`의 내용을 모두 선택합니다. |
 
-템플릿 ref로 호출한다.
+템플릿 ref로 호출합니다.
 
 ## Notes
 
-- 검색창은 `search clearable variant="filled"` 로 만든다. 채운 모양은 포커스하면 흰 면과 테두리로 바뀐다.
-- `filled` 는 화면 위쪽에 홀로 놓이는 검색창에 쓴다. 다른 입력과 나란히 놓이는 폼에서는 `outline` 으로 맞춘다.
-- `clearable`을 주면 값이 있을 때 오른쪽에 지우기 버튼이 생긴다. 누르면 값을 비우고 `clear` 이벤트를 보낸 뒤 입력에 포커스를 돌려준다. 비활성 상태에서는 보이지 않는다.
-- 지우기 버튼의 접근성 이름은 기본 "입력 지우기"이고 `clearLabel`로 바꾼다.
-- `modelValue`가 `String`만 허용한다. `type="number"`로 써도 값은 문자열로 전달된다.
+- 검색창은 `search clearable variant="filled"` 로 만듭니다. 채운 모양은 포커스하면 흰 면과 테두리로 바뀝니다.
+- `filled` 는 화면 위쪽에 홀로 놓이는 검색창에 씁니다. 다른 입력과 나란히 놓이는 폼에서는 `outline` 으로 맞춥니다.
+- `clearable`을 주면 값이 있을 때 오른쪽에 지우기 버튼이 생깁니다. 누르면 값을 비우고 `clear` 이벤트를 보낸 뒤 입력에 포커스를 돌려줍니다. 비활성 상태에서는 보이지 않습니다.
+- 지우기 버튼의 접근성 이름은 기본 "입력 지우기"이고 `clearLabel`로 바꿉니다.
+- `modelValue`는 `String`만 받습니다. `type="number"`로 써도 값은 문자열로 전달됩니다.

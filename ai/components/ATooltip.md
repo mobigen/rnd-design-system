@@ -2,19 +2,19 @@
 
 # ATooltip
 
-Tooltip은 요소에 마우스를 올리거나 포커스하면 짧은 설명을 띄우는 요소입니다.
+Tooltip은 요소에 마우스를 올리거나 포커스하면 뜨는 짧은 설명 상자입니다.
 
 - 분류: 겹쳐 띄우기
 - 관련: [AButton](AButton.md), [APopover](APopover.md), [AHoverCard](AHoverCard.md)
 
 ## 쓰는 경우
 
-- 아이콘만 있는 버튼처럼 이름이 화면에 보이지 않는 요소의 이름 보여 주기
-- 잘린 글자나 약어처럼 짧은 보충 설명이 필요한 요소
+- 아이콘만 있는 버튼처럼 이름이 화면에 보이지 않는 요소에 이름을 보여 주는 경우
+- 잘린 글자나 약어처럼 짧은 보충 설명이 필요한 경우
 
 ## 쓰지 않는 경우
 
-- 작업에 꼭 필요한 정보, 오류 문구 → 화면에 글로 보인다 (`hint`, `error`, AAlert)
+- 작업에 꼭 필요한 정보, 오류 문구 → 화면에 글로 둔다 (`hint`, `error`, AAlert)
 - 버튼, 링크, 입력처럼 조작할 내용을 담는 경우 → APopover
 - 이름, 링크에 올렸을 때 내용 미리 보기 → AHoverCard
 - 라벨이 이미 보이는 버튼 → 쓰지 않는다
@@ -61,4 +61,4 @@ import { ATooltip, AButton } from '@mobigen/rnd-design-system'
 
 ## 참고
 
-- `aria-describedby` 연결은 자동이 아니다. 호출부가 `tooltipId`를 대상 요소에 직접 넣어야 한다.
+- `aria-describedby` 는 자동으로 연결되지 않습니다. 호출부가 `tooltipId`를 대상 요소에 직접 넣어야 합니다.

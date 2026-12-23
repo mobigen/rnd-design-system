@@ -51,4 +51,4 @@ const items = [
 
 ## Notes
 
-- 라우터와 연동하지 않는다. 화면 전환은 `href` 나 `v-model`·`select` 를 받아 사용하는 쪽에서 처리한다.
+- 라우터와 연동하지 않습니다. 화면 전환은 사용하는 쪽에서 `href` 나 `v-model`·`select` 로 처리합니다.

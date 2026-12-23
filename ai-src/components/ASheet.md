@@ -18,5 +18,5 @@ related: ADialog, AAlertDialog, APopover, ADataTable
 - 하단 버튼은 `footer` 슬롯에 둔다. 취소는 슬롯 값 `close` 를 호출하고, 저장은 처리가 끝난 뒤 `v-model` 값을 `false` 로 바꾼다.
 - 하단 버튼 배치는 AButton 규칙을 따른다. 오른쪽 끝에 `primary` 하나, 그 왼쪽에 `secondary` 다.
 - 본문은 기본 슬롯에 그대로 넣는다. 슬롯이 이미 세로로 쌓고 간격을 주므로 바깥에 간격용 래퍼를 겹쳐 두지 않는다.
-- 입력 중 실수로 닫히면 안 되면 `:closable="false"` 를 준다. 배경 클릭과 Escape 만 막히고 닫기 버튼은 남으므로, 닫기 버튼도 막으려면 `:show-close="false"` 를 함께 준다.
+- 입력 중 실수로 닫히지 않게 하려면 `:closable="false"` 를 준다. 배경 클릭과 Escape 만 막히고 닫기 버튼은 남는다. 닫기 버튼도 막으려면 `:show-close="false"` 를 함께 준다.
 - 폭은 `width` 에 CSS 값 문자열로 준다(`width="480px"`). 기본은 `400px` 이다.

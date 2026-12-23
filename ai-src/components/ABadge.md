@@ -8,7 +8,7 @@ related: AFilterChip, ATagInput, ADataTable, AAlert
 
 ## 쓰지 않는 경우
 - 눌러서 목록을 거르는 조건 → AFilterChip
-- 사용자가 입력하고 지우는 값 → ATagInput
+- 직접 입력하고 지우는 값 → ATagInput
 - 문장으로 된 안내나 경고 → AAlert
 - 진행률 → AProgress
 

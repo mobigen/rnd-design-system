@@ -2,7 +2,7 @@
 
 # ASpinner
 
-Spinner는 작업이 진행 중이라는 것을 회전하는 원으로 알리는 표시입니다.
+Spinner는 작업이 진행 중임을 알리는 회전하는 원입니다.
 
 - 분류: 알림과 상태
 - 관련: [AButton](AButton.md), [ASkeleton](ASkeleton.md), [AProgress](AProgress.md)
@@ -51,5 +51,5 @@ import { ASpinner } from '@mobigen/rnd-design-system'
 
 ## 참고
 
-- `showLabel`이 꺼져 있어도 `label`은 보조기기에 읽힌다.
-- 진행률을 알 수 있는 작업에는 Progress를 쓴다.
+- `showLabel`이 꺼져 있어도 `label`은 보조기기에 읽힙니다.
+- 진행률을 알 수 있는 작업에는 Progress를 씁니다.

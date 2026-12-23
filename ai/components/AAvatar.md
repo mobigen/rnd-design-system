@@ -2,7 +2,7 @@
 
 # AAvatar
 
-Avatar는 사용자를 작은 원 안에 사진이나 이니셜로 나타내는 요소입니다.
+Avatar는 사람을 사진이나 이니셜로 나타내는 작은 원입니다.
 
 - 분류: 데이터 보여 주기
 - 관련: [AHoverCard](AHoverCard.md), [ABadge](ABadge.md), [ADataTable](ADataTable.md)
@@ -59,4 +59,4 @@ import { AAvatar } from '@mobigen/rnd-design-system'
 
 ## 참고
 
-- 크기는 sm 28px, md 32px, lg 40px, xl 56px, 2xl 80px이다. xl 이상은 프로필 화면처럼 사람을 크게 보여 줄 때 쓴다.
+- 크기는 sm 28px, md 32px, lg 40px, xl 56px, 2xl 80px입니다. xl 이상은 프로필 화면처럼 사람을 크게 보여 줄 때 씁니다.

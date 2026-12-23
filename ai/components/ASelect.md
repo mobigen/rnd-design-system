@@ -2,7 +2,7 @@
 
 # ASelect
 
-Select는 목록을 펼쳐 값을 고르는 폼 입력 요소입니다.
+Select는 목록을 펼쳐 값을 고르는 입력칸입니다.
 
 - 분류: 선택
 - 관련: [ACombobox](ACombobox.md), [ARadioGroup](ARadioGroup.md), [AChoiceCard](AChoiceCard.md), [ATagInput](ATagInput.md)
@@ -110,6 +110,6 @@ const cities = ref([])
 
 ## 참고
 
-- 폼 제출과 브라우저의 필수 검증은 화면에 보이지 않는 `<select>`(`aria-hidden`, `tabindex="-1"`)가 맡는다. `name`을 주면 선택된 값이 그 이름으로 제출된다.
-- 값 배열은 고른 순서가 아니라 `options`의 순서를 따른다. 목록에 `aria-multiselectable`이 붙는다.
-- 값은 문자열(또는 문자열 배열)로만 전달된다. 숫자 값 옵션을 그대로 쓸 수 없다.
+- 폼 제출과 브라우저의 필수 검증은 화면에 보이지 않는 `<select>`(`aria-hidden`, `tabindex="-1"`)가 맡습니다. `name`을 주면 선택된 값이 그 이름으로 제출됩니다.
+- 값 배열은 고른 순서가 아니라 `options`의 순서를 따릅니다. 목록에 `aria-multiselectable`이 붙습니다.
+- 값은 문자열(또는 문자열 배열)로만 전달됩니다. 숫자 값 옵션은 그대로 쓸 수 없습니다.

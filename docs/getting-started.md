@@ -38,7 +38,7 @@ import { AButton, AInput } from '@mobigen/rnd-design-system'
 
 ## 토큰 쓰기
 
-색, 간격, 크기는 Semantic 토큰 유틸리티로만 지정합니다. 다크 테마도 이 유틸리티만 쓴 곳에서 따라 바뀝니다.
+색, 간격, 크기는 Semantic 토큰 유틸리티로만 지정합니다. 이 유틸리티로 지정한 곳은 다크 테마에서도 함께 바뀝니다.
 
 ```html
 <!-- 권장 -->

@@ -1,6 +1,6 @@
 # Popover
 
-Popover는 버튼 옆에 작은 창을 띄워 추가 내용을 보여 주는 요소입니다.
+Popover는 버튼 옆에 띄워 추가 내용을 보여 주는 작은 창입니다.
 
 ## State
 
@@ -57,9 +57,9 @@ const date = ref(new Date(2024, 0, 22))
 
 | 이름 | 설명 |
 | --- | --- |
-| `updatePosition()` | 트리거 위치를 기준으로 패널 위치를 다시 계산한다. |
+| `updatePosition()` | 트리거 위치를 기준으로 패널 위치를 다시 계산합니다. |
 
 ## Notes
 
-- 패널 컨테이너에는 배경·테두리·그림자가 없다. `content` 슬롯에 넣는 내용이 담당한다.
-- 패널 컨테이너에 `role`이 없고, 트리거에 `aria-expanded`/`aria-haspopup`을 자동으로 붙이지 않는다. 호출부가 `trigger` 슬롯의 `open`으로 직접 붙여야 한다.
+- 패널 컨테이너에는 배경·테두리·그림자가 없습니다. 이 꾸밈은 `content` 슬롯에 넣는 내용이 맡습니다.
+- 패널 컨테이너에 `role`이 없고, 트리거에 `aria-expanded`/`aria-haspopup`을 자동으로 붙이지 않습니다. 호출부가 `trigger` 슬롯의 `open`으로 직접 붙여야 합니다.

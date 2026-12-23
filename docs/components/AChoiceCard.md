@@ -49,5 +49,5 @@ const options = [
 
 ## Notes
 
-- `multiple` 이면 숨긴 checkbox 와 `role="group"` 을 쓰고, 표시는 원 안의 체크다. 하나만 고를 때의 라디오 점과 모양으로 구분된다.
-- `multiple` 의 `v-model` 배열은 고른 순서가 아니라 `options` 순서다.
+- `multiple` 이면 숨긴 checkbox 와 `role="group"` 을 쓰고, 표시는 원 안의 체크입니다. 하나만 고를 때의 라디오 점과 모양으로 구분됩니다.
+- `multiple` 의 `v-model` 배열은 고른 순서가 아니라 `options` 순서입니다.

@@ -1,6 +1,6 @@
 # Button
 
-Button은 사용자가 눌러서 저장, 제출, 삭제 같은 동작을 실행하는 요소입니다.
+Button은 눌러서 저장, 제출, 삭제 같은 동작을 실행하는 요소입니다.
 
 ## State
 
@@ -53,5 +53,5 @@ import { AButton } from '@mobigen/rnd-design-system'
 
 ## Notes
 
-- `outline` 은 흰 면에 주 색 테두리와 같은 색 글자다. 마우스를 올리면 옅은 주 색 면이 된다.
-- `iconOnly`는 접근성 이름을 만들어 주지 않는다. `aria-label`을 주고, 안의 아이콘에는 `aria-hidden="true"`를 붙인다.
+- `outline` 은 흰 면에 주 색 테두리와 같은 색 글자입니다. 마우스를 올리면 옅은 주 색 면이 됩니다.
+- `iconOnly`는 접근성 이름을 만들어 주지 않습니다. `aria-label`을 주고, 안의 아이콘에는 `aria-hidden="true"`를 붙입니다.

@@ -9,19 +9,19 @@ sections:
   - title: 가이드와 도구
     cards:
       - title: 설치와 사용
-        text: 패키지를 설치하고 화면에 스타일과 컴포넌트를 불러오는 방법을 안내합니다.
+        text: 패키지를 설치하고 화면에 스타일과 컴포넌트를 불러오는 방법입니다.
         link: /getting-started
         preview: install
       - title: 컴포넌트
-        text: 버튼부터 데이터 테이블까지 50개 컴포넌트를 직접 바꿔 보며 쓰는 법을 익힐 수 있습니다.
+        text: 버튼부터 데이터 테이블까지 52개 컴포넌트입니다. 페이지마다 값을 바꿔 보는 데모가 있습니다.
         link: /components/
         preview: components
       - title: 색상
-        text: 화면에 쓰는 색을 역할별로 정리했습니다. 어떤 색을 어디에 쓰는지 확인할 수 있습니다.
+        text: 화면에 쓰는 색을 역할별로 나누고, 색마다 쓰는 자리를 적었습니다.
         link: /foundations/colors
         preview: colors
       - title: Figma 라이브러리
-        text: 코드와 같은 토큰으로 만든 Figma 파일입니다. 디자인할 때 바로 가져다 쓸 수 있습니다.
+        text: 코드와 같은 토큰으로 만든 디자인용 Figma 파일입니다.
         link: /figma
         preview: figma
       - title: 토큰 쓰기

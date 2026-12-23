@@ -22,8 +22,8 @@ Choice Card는 제목과 설명이 붙은 카드 가운데 하나나 여러 개�
 ## 규칙
 
 - `options` 항목은 `{ value, title, description, disabled }` 다. 다른 선택 컴포넌트의 `label` 이 아니라 `title` 을 쓴다.
-- 기본은 하나만 고른다. `v-model` 은 고른 옵션의 `value` 그대로이며, 아직 고르지 않았으면 `null` 이다. `===` 로 비교하므로 숫자와 문자열을 섞지 않는다.
-- 설명을 읽고 여러 개를 고르는 경우(배포 대상, 수집할 데이터 유형)는 `multiple` 을 주고 `v-model` 을 배열(`[]`)로 시작한다.
+- 기본은 하나만 고른다. `v-model` 은 고른 옵션의 `value` 그대로이고, 아직 고르지 않았으면 `null` 이다. `===` 로 비교하므로 숫자와 문자열을 섞지 않는다.
+- 설명을 읽고 여러 개를 고르는 경우(배포 대상, 수집할 데이터 유형)에는 `multiple` 을 주고 `v-model` 을 배열(`[]`)로 시작한다.
 - 접근성 이름은 `ariaLabel` 로 준다. 화면에 라벨을 보이려면 `AFormField` 로 감싸고 슬롯의 `labelId` 를 `:aria-labelledby="labelId"` 로 넘긴다.
 - 고를 수 없는 선택지는 `disabled: true` 로 두고 `description` 에 그 이유를 쓴다.
 - 카드 안에 링크나 버튼을 넣는 슬롯이 없다. 자세한 안내 링크는 카드 묶음 밖에 둔다.
@@ -85,5 +85,5 @@ const options = [
 
 ## 참고
 
-- `multiple` 이면 숨긴 checkbox 와 `role="group"` 을 쓰고, 표시는 원 안의 체크다. 하나만 고를 때의 라디오 점과 모양으로 구분된다.
-- `multiple` 의 `v-model` 배열은 고른 순서가 아니라 `options` 순서다.
+- `multiple` 이면 숨긴 checkbox 와 `role="group"` 을 쓰고, 표시는 원 안의 체크입니다. 하나만 고를 때의 라디오 점과 모양으로 구분됩니다.
+- `multiple` 의 `v-model` 배열은 고른 순서가 아니라 `options` 순서입니다.

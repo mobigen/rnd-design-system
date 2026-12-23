@@ -25,7 +25,7 @@ Empty State는 보여 줄 내용이 없을 때 그 자리에 표시하는 안내
 - 다음 동작이 있으면 `default` 슬롯에 `AButton variant="secondary"` 로 넣는다(필터 해제, 첫 항목 만들기).
 - 점선 테두리(`bordered`)는 기본으로 꺼져 있다. 카드나 표 안에서는 켜지 않는다. ADataTable 은 `empty` 슬롯에 넣는다.
 - md 크기는 아이콘을 겹친 카드 그림으로 그린다. 상황에 맞는 아이콘을 준다(검색 결과 없음 `SearchX`, 받은 것 없음 `Inbox`, 파일 없음 `FileX`).
-- 설명 문장 안에 짧은 복구 동작을 넣을 때는 `description` 슬롯에 글자 버튼(`button` 에 `underline`)을 넣는다. 동작이 화면의 주요 다음 단계면 `default` 슬롯의 AButton 을 쓴다.
+- 설명 문장 안의 짧은 복구 동작은 `description` 슬롯에 글자 버튼(`button` 에 `underline`)으로 넣는다. 동작이 화면의 주요 다음 단계면 `default` 슬롯의 AButton 을 쓴다.
 - `icon` 에는 `@lucide/vue` 컴포넌트를 넘긴다(`:icon="SearchX"`). 문자열 이름은 그려지지 않는다.
 - `description` 의 줄바꿈은 `\n` 문자로 넣는다. HTML 태그는 글자로 보인다.
 - 사이드바처럼 좁은 자리에는 `size="sm"` 을 쓰고 설명 한 줄만 둔다.
@@ -86,6 +86,6 @@ function clearFilters() {
 
 ## 참고
 
-- md 크기는 아이콘을 겹친 카드 그림 안에 그린다. 아이콘이 없으면 그림 없이 문구만 보인다.
-- `bordered` 기본값은 `false` 다. 본문 빈자리를 점선으로 따로 구분해야 할 때만 켠다.
-- 설명 문장 안에 글자 버튼("조건을 모두 해제")을 넣으려면 `description` 슬롯을 쓴다. 이때 `description` prop 은 쓰지 않는다.
+- md 크기는 아이콘을 겹친 카드 그림 안에 그립니다. 아이콘이 없으면 그림 없이 문구만 보입니다.
+- `bordered` 기본값은 `false` 입니다. 본문 빈자리를 점선으로 따로 구분해야 할 때만 켭니다.
+- 설명 문장 안에 글자 버튼("조건을 모두 해제")을 넣으려면 `description` 슬롯을 씁니다. 이때 `description` prop 은 쓰지 않습니다.

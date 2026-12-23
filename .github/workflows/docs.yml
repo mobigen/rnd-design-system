@@ -1,5 +1,5 @@
 # 문서 사이트를 GitHub Pages 에 올린다.
-# main 에 push 되면 빌드해서 https://docs.iris.tools/rnd-design-system/ 에 배포한다(조직 Pages 도메인).
+# main 에 push 되면 먼저 release:check(포맷, 생성물 동기화, 컴포넌트 테스트)를 통과시킨 뒤 빌드해서 https://docs.iris.tools/rnd-design-system/ 에 배포한다(조직 Pages 도메인).
 # 저장소 Settings > Pages 의 Source 를 "GitHub Actions" 로 두어야 한다.
 name: Docs
 
@@ -29,6 +29,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # 테스트나 생성물 검사가 실패하면 배포하지 않는다
+      - run: npm run release:check
       - run: npm run docs:build
         env:
           DOCS_BASE: /rnd-design-system/

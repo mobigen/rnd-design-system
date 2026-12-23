@@ -2,7 +2,7 @@
 
 # ASkeleton
 
-Skeleton은 내용을 불러오는 동안 그 내용이 들어갈 자리를 회색 블록으로 표시하는 요소입니다.
+Skeleton은 내용을 불러오는 동안 그 내용이 들어갈 자리에 그려 두는 회색 블록입니다.
 
 - 분류: 알림과 상태
 - 관련: [ASpinner](ASpinner.md), [AProgress](AProgress.md), [AEmptyState](AEmptyState.md)
@@ -61,5 +61,5 @@ import { ASkeleton } from '@mobigen/rnd-design-system'
 
 ## 참고
 
-- Skeleton은 보조기기에 읽히지 않는다. 불러오는 중이라는 사실은 감싸는 영역에 `aria-busy="true"`를 붙여 알린다.
-- 짧게 끝나는 작업이나 화면 구성을 미리 알 수 없는 곳에는 Spinner를 쓴다.
+- Skeleton은 보조기기에 읽히지 않습니다. 불러오는 중임은 감싸는 영역에 `aria-busy="true"`를 붙여 알립니다.
+- 짧게 끝나는 작업이나 화면 구성을 미리 알 수 없는 곳에는 Spinner를 씁니다.

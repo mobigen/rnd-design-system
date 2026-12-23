@@ -30,7 +30,7 @@ Data Table은 데이터를 행과 열로 정리해 보여 주는 표입니다.
 - 상태는 `cell-<key>` 슬롯에 `ABadge` 로, 행 동작은 같은 슬롯에 `AButton size="sm"` 이나 ADropdownMenu 로 넣는다. 슬롯 안 버튼을 눌러도 행이 선택되지 않는다.
 - 열 너비는 `width` 에 grid 트랙 값(`'120px'`, `'2fr'`)으로 주고, 숫자 열은 `align: 'right'` 로 둔다.
 - 데이터가 없을 때는 `empty` 슬롯에 `AEmptyState` 를 `:bordered="false"` 로 넣는다. 불러오는 중에는 표 대신 ASkeleton 을 보인다.
-- 정렬할 열은 `sortable: true` 로 두고 `v-model:sort` 로 상태(`{ key, direction }` 또는 `null`)를 받는다. 표는 머리 표시만 바꾸고 `rows` 를 정렬하지 않으므로, 호출부가 그 값으로 전체 데이터를 정렬한 뒤 지금 쪽의 행을 넘긴다. 기본 정렬이 있으면 `sort` 초깃값에 넣어 머리에 보이게 한다.
+- 정렬할 열은 `sortable: true` 로 두고 `v-model:sort` 로 상태(`{ key, direction }` 또는 `null`)를 받는다. 표는 머리 표시만 바꾸고 `rows` 를 정렬하지 않는다. 호출부가 그 값으로 전체 데이터를 정렬한 뒤 지금 쪽의 행을 넘긴다. 기본 정렬이 있으면 `sort` 초깃값에 넣어 머리에 보이게 한다.
 - 이름, 날짜, 숫자 열처럼 기준이 분명한 열만 `sortable` 로 둔다. 배지, 행 동작 열에는 두지 않는다.
 - 쪽 넘기기 기능은 없다. 표 아래 APagination 으로 붙인다.
 
@@ -195,13 +195,13 @@ const sorted = computed(() => {
 
 ## 참고
 
-- 밀도별 행 높이는 최소 높이다. 셀 슬롯에 이름과 이메일처럼 두 줄을 넣으면 행이 내용에 맞춰 늘어난다.
-- 열의 `wrap`을 `true`로 주면 긴 글을 말줄임하지 않고 여러 줄로 보여 준다.
-- 열의 `sortable`을 `true`로 주면 열 머리가 버튼이 된다. 누를 때마다 오름차순, 내림차순, 정렬 해제 순으로 `update:sort` 를 내보내고, 머리에 화살표와 `aria-sort` 를 표시한다.
-- 표는 `rows` 를 직접 정렬하지 않는다. 쪽 넘기기를 하면 `rows` 는 한 쪽 분량뿐이라 표 안에서 정렬하면 전체 순서가 틀리기 때문이다. `v-model:sort` 값으로 호출부(또는 서버)가 전체 데이터를 정렬한 뒤 해당 쪽을 넘긴다.
-- 셀 슬롯 안의 `button`, `a`, `input`, `select`, `textarea`, `label`, `[role=button]`, `[role=checkbox]`을 클릭하면 행 선택이 바뀌지 않는다. 그 요소에서 발생한 키 입력(Enter, Space, 방향키)도 표가 가로채지 않는다.
-- `multiple`을 켜면 맨 앞에 체크박스 열이 생기고 `v-model`은 `id` 배열이 된다. 행 클릭, Space, Enter는 그 행의 선택을 켜고 끈다. 방향키 이동과 Tab 정지는 단일 선택과 같고, 행 체크박스는 Tab 으로 멈추지 않는다.
-- 헤더 체크박스는 지금 `rows`에 있는 행만 모두 고르거나 푼다. 다른 쪽에서 고른 `id`는 배열에 그대로 남는다. 일부만 골랐으면 가로선(indeterminate)으로 보인다.
-- 체크박스의 접근성 이름은 `selectAllLabel`과 `rowSelectLabel`로 바꾼다. 행마다 구분되도록 `rowSelectLabel`에 `` (row) => `${row.name} 선택` `` 처럼 함수를 넘기는 편이 좋다.
-- `selectable`이 `false`면 `multiple`은 무시한다. `multiple`에서 `deselectable`은 쓰이지 않는다.
-- 행의 `key`와 선택 값으로 `row.id`를 쓴다. `id`가 없거나 중복되면 선택과 포커스가 올바르게 동작하지 않는다.
+- 밀도별 행 높이는 최소 높이다. 셀 슬롯에 이름과 이메일처럼 두 줄을 넣으면 행이 내용에 맞춰 늘어납니다.
+- 열의 `wrap`을 `true`로 주면 긴 글을 말줄임하지 않고 여러 줄로 보여 줍니다.
+- 열의 `sortable`을 `true`로 주면 열 머리가 버튼이 됩니다. 누를 때마다 오름차순, 내림차순, 정렬 해제 순으로 `update:sort` 를 내보냅니다. 열 머리에는 화살표와 `aria-sort` 가 붙습니다.
+- 표는 `rows` 를 직접 정렬하지 않습니다. 쪽 넘기기를 하면 `rows` 는 한 쪽 분량뿐이라 표 안에서 정렬하면 전체 순서가 틀리기 때문입니다. 호출부(또는 서버)가 `v-model:sort` 값으로 전체 데이터를 정렬한 뒤 그 쪽을 넘깁니다.
+- 셀 슬롯 안의 `button`, `a`, `input`, `select`, `textarea`, `label`, `[role=button]`, `[role=checkbox]`을 클릭하면 행 선택이 바뀌지 않습니다. 그 요소에서 누른 키(Enter, Space, 방향키)도 표가 가로채지 않습니다.
+- `multiple`을 켜면 맨 앞에 체크박스 열이 생기고 `v-model`은 `id` 배열이 됩니다. 행 클릭, Space, Enter는 그 행의 선택을 켜고 끕니다. 방향키 이동과 Tab 정지는 단일 선택과 같고, 행 체크박스에는 Tab 이 멈추지 않습니다.
+- 헤더 체크박스는 지금 `rows`에 있는 행만 모두 고르거나 풉니다. 다른 쪽에서 고른 `id`는 배열에 그대로 남습니다. 일부만 골랐으면 가로선(indeterminate)으로 보입니다.
+- 체크박스의 접근성 이름은 `selectAllLabel`과 `rowSelectLabel`로 바꿉니다. 행마다 구분되도록 `rowSelectLabel`에 `` (row) => `${row.name} 선택` `` 처럼 함수를 넘기는 편이 좋습니다.
+- `selectable`이 `false`면 `multiple`은 무시됩니다. `multiple`에서 `deselectable`은 쓰이지 않습니다.
+- 행의 `key`와 선택 값으로 `row.id`를 씁니다. `id`가 없거나 중복되면 선택과 포커스가 제대로 동작하지 않습니다.

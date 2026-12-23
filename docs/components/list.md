@@ -22,7 +22,7 @@
 | [Combobox](./ACombobox.md) | 목록에서 하나를 고르는 간단한 드롭다운 |
 | [Command](./ACommand.md) | 입력해서 명령을 찾아 실행하는 목록 |
 | [Context Menu](./AContextMenu.md) | 우클릭하면 뜨는 메뉴 |
-| [Data Table](./ADataTable.md) | 행 하나를 고를 수 있는 표 |
+| [Data Table](./ADataTable.md) | 행을 하나 또는 여러 개 고를 수 있는 표 |
 | [Date Picker](./ADatePicker.md) | 입력칸을 누르면 달력이 열리는 날짜 선택 |
 | [Description List](./ADescriptionList.md) | 항목 이름과 값을 짝지어 늘어놓는 목록 |
 | [Dialog](./ADialog.md) | 화면 가운데 뜨는 창 |

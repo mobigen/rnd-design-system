@@ -202,14 +202,14 @@ function onSelect(item, event) {
 
 ## 참고
 
-- 폭은 `--nav-sidebar-width`(240px)이고 본문과 같은 흰 면에 오른쪽 선을 둔다. 머리는 `h-16` 과 아래 선이 있어 같은 높이의 위쪽 막대 선과 한 줄로 이어진다.
-- 메뉴는 링크(`a`)다. `href` 가 없는 항목은 기본 이동을 막는다. 라우터를 쓰면 `select` 에서 `event.preventDefault()` 후 `router.push` 한다.
-- 현재 위치는 `v-model` 값과 같은 `value` 의 항목이다. 옅은 주 색 면, 파란 아이콘, 왼쪽 막대, `aria-current="page"` 로 나타낸다.
-- `children` 이 있는 항목은 펼침 버튼이 되고 `aria-expanded` 를 갖는다. 현재 위치가 속한 묶음은 처음과 위치가 바뀔 때 저절로 펼친다.
-- 메뉴 끝에는 `badge`(배지, 기본 `danger`) 또는 `count`(옅은 숫자) 하나만 보인다. 둘 다 있으면 `badge` 가 보인다.
-- 머리는 `switchable` 이면 버튼이 되어 `switch` 를 낸다. 전환 목록(팝오버, 대화상자)은 호출부가 연다.
-- 검색 버튼은 `searchLabel` 이 있을 때만 보인다. 단축키 표시(`searchShortcut`)는 글자일 뿐이고 키 동작은 호출부가 만든다.
-- `links` 의 `dot` 은 빨간 점과 화면 읽기용 "새 글 있음" 을 붙인다.
-- 계정 줄은 `user` 가 있을 때만 보이고, `userMenu` 가 있으면 끝에 정사각 `…` 메뉴가 붙는다.
-- 화면 높이를 채우려면 부모를 `flex` 로 두면 된다. 스크롤해도 사이드바를 붙잡아 두려면 `class="sticky top-0 h-screen"` 을 준다. 메뉴가 길면 메뉴 영역만 스크롤된다.
-- 머리, 검색 자리, 아래쪽은 `header`, `top`, `footer` 슬롯으로 바꿀 수 있다.
+- 폭은 `--nav-sidebar-width`(240px)이고 본문과 같은 흰 면에 오른쪽 선을 둡니다. 머리는 높이가 `h-16` 이고 아래 선이 있어, 같은 높이의 위쪽 막대 선과 한 줄로 이어집니다.
+- 메뉴는 링크(`a`)입니다. `href` 가 없는 항목은 기본 이동을 막습니다. 라우터를 쓰면 `select` 에서 `event.preventDefault()` 후 `router.push` 합니다.
+- 현재 위치는 `v-model` 값과 같은 `value` 의 항목입니다. 옅은 주 색 면, 파란 아이콘, 왼쪽 막대, `aria-current="page"` 로 나타냅니다.
+- `children` 이 있는 항목은 펼침 버튼이 되고 `aria-expanded` 를 갖습니다. 현재 위치가 속한 묶음은 처음 그릴 때와 위치가 바뀔 때 자동으로 펼칩니다.
+- 메뉴 끝에는 `badge`(배지, 기본 `danger`) 또는 `count`(옅은 숫자) 하나만 보입니다. 둘 다 있으면 `badge` 가 보입니다.
+- `switchable` 이면 머리가 버튼이 되고, 누르면 `switch` 를 냅니다. 전환 목록(팝오버, 대화상자)은 호출부가 엽니다.
+- 검색 버튼은 `searchLabel` 이 있을 때만 보입니다. 단축키 표시(`searchShortcut`)는 글자만 보여 줍니다. 키 동작은 호출부가 만듭니다.
+- `links` 의 `dot` 은 빨간 점과 화면 읽기용 "새 글 있음" 을 붙입니다.
+- 계정 줄은 `user` 가 있을 때만 보이고, `userMenu` 가 있으면 끝에 정사각 `…` 메뉴가 붙습니다.
+- 화면 높이를 채우려면 부모를 `flex` 로 두면 됩니다. 스크롤해도 사이드바를 붙잡아 두려면 `class="sticky top-0 h-screen"` 을 줍니다. 메뉴가 길면 메뉴 영역만 스크롤됩니다.
+- 머리, 검색 자리, 아래쪽은 `header`, `top`, `footer` 슬롯으로 바꿉니다.

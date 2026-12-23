@@ -1,6 +1,6 @@
 # Dialog
 
-Dialog는 사용자가 특정 작업에 집중하도록 화면 중앙에 표시되는 창입니다.
+Dialog는 한 가지 작업에 집중하도록 화면 가운데에 띄우는 창입니다.
 
 ## State
 
@@ -57,4 +57,4 @@ const open = ref(false)
 
 ## Notes
 
-- `title`도 `ariaLabel`도 없으면 대화상자에 접근성 이름이 붙지 않는다.
+- `title`도 `ariaLabel`도 없으면 대화상자에 접근성 이름이 붙지 않습니다.

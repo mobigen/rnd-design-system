@@ -1,6 +1,6 @@
 # Radio Group
 
-Radio Group은 여러 선택지 중 하나만 고르게 하는 선택 요소입니다.
+Radio Group은 여러 선택지 중 하나만 고르는 라디오 버튼 묶음입니다.
 
 ## State
 

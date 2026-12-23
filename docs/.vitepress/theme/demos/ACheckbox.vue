@@ -19,7 +19,7 @@ function toggleAll(value) {
 
 <template>
   <div class="flex flex-col gap-2">
-    <span class="text-sm text-text-tertiary">전체 선택과 하위 항목 연동. 일부만 선택하면 중간 상태가 된다</span>
+    <span class="text-sm text-text-tertiary">전체 선택과 하위 항목이 연동됩니다. 일부만 선택하면 중간 상태가 됩니다</span>
     <ACheckbox :model-value="allOn" :indeterminate="someOn && !allOn" @update:model-value="toggleAll">전체 선택</ACheckbox>
     <ACheckbox v-for="item in items" :key="item.label" v-model="item.on" class="ml-6">{{ item.label }}</ACheckbox>
   </div>

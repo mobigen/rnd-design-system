@@ -10,6 +10,7 @@ import FoundationSpacing from './components/FoundationSpacing.vue'
 import FoundationLayout from './components/FoundationLayout.vue'
 import FoundationIcons from './components/FoundationIcons.vue'
 import FoundationSemanticColors from './components/FoundationSemanticColors.vue'
+import GuideVisual from './components/GuideVisual.vue'
 import './style.css'
 
 /* 코드 블록의 복사 버튼. 자체 테마라 VitePress 기본 테마의 복사 처리가 없어 직접 연결한다.
@@ -48,10 +49,26 @@ function setupCopyButtons() {
   })
 }
 
+/* 새로 배포하면 파일 이름의 해시가 바뀐다. 배포 전에 연 탭은 지워진 옛 조각 파일을 불러오다 실패해 화면 예시가 비어 보인다.
+   조각 파일을 못 불러오면 한 번만 새로 고쳐 새 파일을 받게 한다. 계속 실패할 때 무한히 새로 고치지 않도록 10초 안에는 다시 하지 않는다 */
+function reloadOnStaleChunk() {
+  window.addEventListener('vite:preloadError', (event) => {
+    const KEY = 'rnd-chunk-reload'
+    const last = Number(sessionStorage.getItem(KEY) || 0)
+    if (Date.now() - last < 10000) return
+    event.preventDefault()
+    sessionStorage.setItem(KEY, String(Date.now()))
+    window.location.reload()
+  })
+}
+
 export default {
   Layout,
   enhanceApp({ app }) {
-    if (typeof window !== 'undefined') setupCopyButtons()
+    if (typeof window !== 'undefined') {
+      setupCopyButtons()
+      reloadOnStaleChunk()
+    }
     app.component('Demo', Demo)
     app.component('Playground', Playground)
     app.component('ComponentGallery', ComponentGallery)
@@ -62,6 +79,7 @@ export default {
     app.component('FoundationSpacing', FoundationSpacing)
     app.component('FoundationLayout', FoundationLayout)
     app.component('FoundationIcons', FoundationIcons)
+    app.component('GuideVisual', GuideVisual)
     app.component('FoundationSemanticColors', FoundationSemanticColors)
   }
 }

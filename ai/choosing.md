@@ -10,7 +10,7 @@
 | 아이콘만 있는 버튼 | `AButton iconOnly` + `aria-label` + `ATooltip` | 이름 없는 아이콘 버튼 |
 | 삭제처럼 되돌릴 수 없는 동작 | `AButton variant="danger"` → `AAlertDialog` 로 확인 | 확인 없이 바로 실행 |
 | 자주 쓰지 않는 동작 여러 개(더보기) | `ADropdownMenu` | 버튼 여러 개 나열 |
-| 특정 대상(행, 파일)에 대한 우클릭 동작 | `AContextMenu` (같은 동작을 다른 경로로도 제공) | 우클릭으로만 제공 |
+| 행, 파일 같은 대상을 우클릭해 여는 동작 | `AContextMenu` (같은 동작을 다른 경로로도 둔다) | 우클릭으로만 실행 |
 | 목록에서 여러 개를 골라 한꺼번에 처리 | `ADataTable multiple` + `ASelectionBar` | 표 위에 버튼 고정, 셀 슬롯에 `ACheckbox` 직접 넣기 |
 | 이름으로 명령 찾기, 빠른 실행 | `ACommand` | |
 

@@ -1,6 +1,6 @@
 # Textarea
 
-Textarea는 여러 줄의 글을 입력받는 요소입니다.
+Textarea는 여러 줄의 글을 입력받는 입력칸입니다.
 
 ## State
 
@@ -37,7 +37,7 @@ const message = ref('')
 | `required` | true, false |
 | `rows` | Number, String |
 
-`name`, `maxlength` 같은 속성은 입력 요소에 그대로 전달된다.
+`name`, `maxlength` 같은 속성은 입력 요소에 그대로 전달됩니다.
 
 ## Events
 
@@ -49,4 +49,4 @@ const message = ref('')
 
 | 이름 | 설명 |
 | --- | --- |
-| `focus()` | `<textarea>`에 포커스를 준다. 템플릿 ref로 호출한다. |
+| `focus()` | `<textarea>`에 포커스를 줍니다. 템플릿 ref로 호출합니다. |

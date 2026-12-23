@@ -1,6 +1,6 @@
 # Label
 
-Label은 입력 요소의 이름을 표시하는 요소입니다.
+Label은 입력 요소의 이름을 표시하는 이름표입니다.
 
 ## State
 
@@ -36,4 +36,4 @@ import { ALabel } from '@mobigen/rnd-design-system'
 
 ## Notes
 
-- `required` 는 별표만 보여준다. 별표는 보조기기에 읽히지 않으므로, 연결된 입력 요소에 `required` 나 `aria-required` 를 따로 지정해야 한다. (`AInput` · `ASelect` · `ATextarea` 는 자체 `required` prop 이 별표와 네이티브 `required` 를 함께 처리한다.)
+- `required` 는 별표만 보여 줍니다. 별표는 보조기기가 읽지 않으므로 연결된 입력 요소에 `required` 나 `aria-required` 를 따로 붙여야 합니다. `AInput`, `ASelect`, `ATextarea` 는 자체 `required` prop 이 별표와 네이티브 `required` 를 함께 처리합니다.

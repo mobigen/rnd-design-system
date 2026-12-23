@@ -15,7 +15,7 @@ related: AButton, AContextMenu, AAlertDialog, AMenubar
 - `sections` 는 배열의 배열이다. 구획이 하나여도 `[[...]]` 로 넘기고, 구획 사이에 구분선이 그려진다.
 - 항목에 동작을 구분할 필드(`action` 등)를 함께 넣고 `select` 에서 나눠 처리한다. `select` 는 항목 객체를 그대로 넘긴다.
 - 트리거는 컴포넌트가 그리는 버튼이다. `trigger` 슬롯에는 글자나 아이콘만 넣고 AButton 을 넣지 않는다(버튼 안에 버튼이 된다).
-- 아이콘만 있는 트리거는 `iconOnly` 를 켜서 정사각형으로 만들고, `trigger` 슬롯의 아이콘에 `aria-hidden="true"` 를 붙이고 `ariaLabel` 로 이름을 준다. 표의 행 메뉴는 행을 구분하도록 `ariaLabel` 에 행 이름을 넣는다("고객 DB 관리").
+- 아이콘만 있는 트리거는 `iconOnly` 를 켜서 정사각형으로 만든다. `trigger` 슬롯의 아이콘에는 `aria-hidden="true"` 를 붙이고 `ariaLabel` 로 이름을 준다. 표의 행 메뉴는 행을 구분하도록 `ariaLabel` 에 행 이름을 넣는다("고객 DB 관리").
 - 표의 행 메뉴는 `iconOnly size="sm" variant="ghost" align="end"` 에 `Ellipsis` 아이콘(16px)을 넣는다. 관리 열 너비는 `'48px'` 정도면 된다.
 - AButton 과 나란히 놓으면 `size` 를 그 AButton 과 같은 값으로 준다. 기본은 `xl` 이다.
 - 오른쪽 끝에 놓인 트리거는 `align="end"` 로 메뉴 오른쪽 끝을 트리거에 맞춘다.

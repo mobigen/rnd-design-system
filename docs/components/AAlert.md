@@ -1,6 +1,6 @@
 # Alert
 
-Alert는 페이지 안의 정해진 위치에 놓여 현재 상태나 알아야 할 내용을 전달하는 알림 요소입니다.
+Alert는 페이지의 정해진 자리에 놓여 현재 상태나 알아야 할 내용을 알리는 알림 상자입니다.
 
 ## State
 
@@ -45,4 +45,4 @@ import { AAlert } from '@mobigen/rnd-design-system'
 
 ## Notes
 
-- `closable`은 닫기 버튼과 `close` 이벤트만 제공한다. 알림을 숨기는 것은 호출부가 한다.
+- `closable`은 닫기 버튼을 그리고 `close` 이벤트를 보낼 뿐입니다. 알림은 호출부가 숨깁니다.

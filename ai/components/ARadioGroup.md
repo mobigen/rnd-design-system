@@ -2,7 +2,7 @@
 
 # ARadioGroup
 
-Radio Group은 여러 선택지 중 하나만 고르게 하는 선택 요소입니다.
+Radio Group은 여러 선택지 중 하나만 고르는 라디오 버튼 묶음입니다.
 
 - 분류: 선택
 - 관련: [ASelect](ASelect.md), [ASegmentedControl](ASegmentedControl.md), [AChoiceCard](AChoiceCard.md), [AFormField](AFormField.md)
@@ -24,9 +24,9 @@ Radio Group은 여러 선택지 중 하나만 고르게 하는 선택 요소입�
 - 묶음 이름이 필요하다. 화면에 보이면 AFormField 로 감싸고 `:aria-labelledby="labelId"` 를, 보이지 않으면 `ariaLabel` 을 준다.
 - AFormField 로 감쌀 때 오류와 도움말을 읽게 하려면 슬롯의 `describedBy` 를 `aria-describedby` 로 넘긴다.
 - `options` 는 `{ value, label, disabled }` 배열이다. `v-model` 은 선택한 `value` 이고 `===` 로 비교하므로 숫자와 문자열을 섞지 않는다.
-- 기본 선택이 있는 설정이면 초기값을 준다. 사용자가 반드시 직접 골라야 하는 질문이면 `null` 로 두고 저장 전에 확인한다.
+- 기본 선택이 있는 설정이면 초기값을 준다. 반드시 직접 골라야 하는 질문이면 `null` 로 두고 저장 전에 확인한다.
 - 선택지가 짧고 2 ~ 3개면 `orientation="horizontal"` 을 쓴다. 기본은 세로다.
-- 전체를 막을 때는 옵션마다가 아니라 `disabled` 를 켠다.
+- 전체를 막을 때는 옵션마다 막지 말고 `disabled` prop 을 켠다.
 
 ## 타입
 

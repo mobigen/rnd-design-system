@@ -18,6 +18,16 @@
         {{ f.name }}
       </span>
       <span class="text-[40px] leading-none font-semibold text-text-primary" :style="{ fontFamily: f.family }">{{ f.sample }}</span>
+      <!-- 서체마다 쓰는 곳과 불러오는 방법을 짧은 표시로 붙인다 -->
+      <span class="text-xs text-text-secondary">{{ f.use }}</span>
+      <span class="flex flex-wrap justify-center gap-1">
+        <span
+          v-for="tag in f.tags"
+          :key="tag"
+          class="rounded-full border border-border-default bg-bg-surface px-2 py-0.5 text-2xs text-text-tertiary"
+          >{{ tag }}</span
+        >
+      </span>
     </div>
   </div>
 
@@ -38,6 +48,7 @@
       <thead>
         <tr>
           <th>이름</th>
+          <th>쓰는 곳</th>
           <th>크기</th>
           <th>줄 높이</th>
           <th>기본 굵기</th>
@@ -47,9 +58,10 @@
       <tbody>
         <tr v-for="s in steps" :key="s.step">
           <td class="font-semibold text-text-primary whitespace-nowrap">text-{{ s.step }}</td>
+          <td class="whitespace-nowrap">{{ roleOf[s.step] }}</td>
           <td>{{ s.size }}</td>
-          <td>{{ s.line }} ({{ s.linePx }}px)</td>
-          <td>{{ weightName[s.weight] }} ({{ s.weight }})</td>
+          <td class="whitespace-nowrap">{{ s.line }} ({{ s.linePx }}px)</td>
+          <td class="whitespace-nowrap">{{ weightName[s.weight] }} ({{ s.weight }})</td>
           <td class="text-text-primary whitespace-nowrap" :style="{ fontSize: s.size, lineHeight: s.line, fontWeight: s.weight }">
             가나다 Aa 12
           </td>
@@ -142,9 +154,34 @@ const weights = [
 ]
 
 const faces = [
-  { name: 'Pretendard', family: t['font-family-sans'].value, sample: '가나AB12' },
-  { name: 'Monospace', family: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace', sample: 'fn()' }
+  {
+    name: 'Pretendard',
+    family: t['font-family-sans'].value,
+    sample: '가나AB12',
+    use: '한글, 영문, 숫자, 제목부터 본문까지',
+    tags: ['400 · 500 · 600 · 700 포함', '따로 설치 안 함', '로딩 전 시스템 서체']
+  },
+  {
+    name: 'Monospace',
+    family: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+    sample: 'fn()',
+    use: '코드, 토큰 이름',
+    tags: ['운영체제 고정폭 서체', '웹폰트 없음']
+  }
 ]
+
+/* 단계별로 쓰는 곳. 표에서 크기와 함께 보여 준다 */
+const roleOf = {
+  '3xl': '페이지 제목',
+  '2xl': '페이지 제목',
+  xl: '섹션 제목',
+  lg: '카드, 대화상자 제목',
+  md: '카드, 대화상자 제목',
+  base: '본문, 버튼, 입력',
+  sm: '보조 설명',
+  xs: '표 머리글, 배지',
+  '2xs': '캡션'
+}
 
 const anatomy = [
   { part: 'text', label: '토큰' },

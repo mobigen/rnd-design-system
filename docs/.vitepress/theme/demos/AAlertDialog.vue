@@ -10,7 +10,7 @@ const result = ref('아직 선택하지 않았습니다')
 <template>
   <div class="flex flex-wrap items-center gap-4">
     <AButton variant="secondary" @click="openDanger = true">위험 동작 + 본문</AButton>
-    <span class="text-sm text-text-tertiary">본문 슬롯에 목록을 넣고 버튼 선택 결과를 받는다. 결과: {{ result }}</span>
+    <span class="text-sm text-text-tertiary">본문 슬롯에 목록을 넣고 버튼 선택 결과를 받습니다. 결과: {{ result }}</span>
     <AAlertDialog
       v-model="openDanger"
       title="프로젝트를 삭제하시겠습니까?"

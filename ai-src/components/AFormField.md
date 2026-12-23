@@ -3,7 +3,7 @@ related: ACheckbox, ALabel, AInput
 
 ## 쓰는 경우
 - ACheckbox 묶음처럼 라벨 기능이 없는 입력에 라벨, 도움말, 오류를 붙이는 경우
-- 과제에서 직접 만든 입력 요소에 디자인 시스템과 같은 라벨과 메시지 모양을 맞추는 경우
+- 과제에서 직접 만든 입력 요소에 디자인 시스템과 같은 모양의 라벨과 메시지를 붙이는 경우
 
 ## 쓰지 않는 경우
 - `AInput`, `ASelect`, `ATextarea`, `ANumberInput`, `ADatePicker`, `ATagInput`, `AFileUpload` → 각 컴포넌트의 `label`, `hint`, `error` prop

@@ -17,6 +17,6 @@ const team = ['김지', '이서', '박민', '최윤']
         :class="i > 0 ? '-ml-2' : ''"
       />
     </div>
-    <span class="text-sm text-text-tertiary">겹쳐 놓을 때는 호출부에서 ring 과 음수 여백을 준다</span>
+    <span class="text-sm text-text-tertiary">겹쳐 놓을 때는 호출부에서 ring 과 음수 여백을 줍니다</span>
   </div>
 </template>

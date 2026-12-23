@@ -6,7 +6,7 @@ related: ATextarea
 - 설정 파일이나 로그를 읽기 전용으로 보여 주는 경우(`maxHeight`)
 
 ## 쓰지 않는 경우
-- 사용자가 내용을 고쳐 써야 하는 경우 → ATextarea
+- 내용을 고쳐 써야 하는 경우 → ATextarea
 - 문장 안의 짧은 코드나 값 → `<code>` 인라인 요소
 
 ## 규칙

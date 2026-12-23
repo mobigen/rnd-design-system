@@ -2,7 +2,7 @@
 
 # AAlertDialog
 
-Alert Dialog는 되돌릴 수 없는 동작을 실행하기 전에 사용자의 확인을 받기 위해 화면 중앙에 표시되는 모달입니다.
+Alert Dialog는 되돌릴 수 없는 동작을 실행하기 전에 화면 가운데에 띄워 확인을 받는 모달입니다.
 
 - 분류: 겹쳐 띄우기
 - 관련: [AButton](AButton.md), [ADialog](ADialog.md), [AToast](AToast.md)
@@ -21,7 +21,7 @@ Alert Dialog는 되돌릴 수 없는 동작을 실행하기 전에 사용자의 
 ## 규칙
 
 - `v-model` 에 `boolean` 상태를 연결하고, 실행 버튼의 `@click` 에서 `true` 로 바꿔 연다.
-- 기본은 확인과 취소 모두 대화상자가 스스로 닫힌다. 이때 `@confirm` 에서 다시 닫지 말고 실제 동작만 실행한다.
+- 기본으로는 확인을 눌러도 취소를 눌러도 대화상자가 스스로 닫힌다. 이때 `@confirm` 에서 다시 닫지 말고 실제 동작만 실행한다.
 - 서버 요청처럼 기다려야 하는 동작은 `:close-on-confirm="false"` 와 `:loading` 을 함께 주고, `@confirm` 에서 처리가 끝나면 `v-model` 을 `false` 로 바꿔 닫는다.
 - `loading` 은 `finally` 에서 `false` 로 되돌린다. 실패하면 창을 열어 둔 채 오류를 AToast 로 알린다.
 - 결과(성공 알림)는 닫힌 뒤 AToast 로 보여 준다.
@@ -128,7 +128,7 @@ async function onConfirm() {
 
 ## 참고
 
-- 기본 문구(`정말 진행할까요?`, `계속` 등)는 어떤 동작인지 알려 주지 않는다. `title`, `description`, `confirmText`에 실제 동작("데이터셋 삭제")을 넣는다.
-- 기본(`closeOnConfirm` 참)은 확인을 누르면 `update:modelValue(false)` 와 `confirm` 을 함께 보내 바로 닫힌다.
-- `closeOnConfirm` 이 거짓이면 `confirm` 만 보낸다. 처리가 끝나면 호출부가 `v-model` 을 `false` 로 바꿔 닫는다.
-- `loading` 이 참이면 확인 버튼이 회전 아이콘을 보이며 클릭을 받지 않고, 취소 버튼과 Escape 닫기도 막힌다. 처리가 실패해도 `loading` 을 거짓으로 되돌려야 사용자가 창을 닫을 수 있다.
+- 기본 문구(`정말 진행할까요?`, `계속` 등)는 어떤 동작인지 알려 주지 않습니다. `title`, `description`, `confirmText`에 실제 동작("데이터셋 삭제")을 넣습니다.
+- 기본(`closeOnConfirm` 참)은 확인을 누르면 `update:modelValue(false)` 와 `confirm` 을 함께 보내 바로 닫힙니다.
+- `closeOnConfirm` 이 거짓이면 `confirm` 만 보냅니다. 처리가 끝나면 호출부가 `v-model` 을 `false` 로 바꿔 닫습니다.
+- `loading` 이 참이면 확인 버튼에 회전 아이콘이 보이고 클릭이 막힙니다. 취소 버튼과 Escape 닫기도 막힙니다. 처리가 실패해도 `loading` 을 거짓으로 되돌려야 창을 닫을 수 있습니다.

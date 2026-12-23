@@ -1,6 +1,6 @@
 # Slider
 
-Slider는 손잡이를 끌어 정해진 범위 안에서 값을 고르는 요소입니다.
+Slider는 손잡이를 끌어 정해진 범위 안에서 값을 고르는 막대입니다.
 
 ## State
 
@@ -44,4 +44,4 @@ const volume = ref(50)
 
 ## Notes
 
-- `showValue`를 켜면 `formatValue`로 만든 글이 화면 표시와 함께 보조기기에도 값으로 읽힌다(`aria-valuetext`).
+- `showValue`를 켜면 `formatValue`로 만든 글이 화면에 보이고 보조기기에도 값으로 읽힙니다(`aria-valuetext`).

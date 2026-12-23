@@ -1052,8 +1052,8 @@ export default {
     slots: {
       default: ({ attrs, disabled }) =>
         h('div', { class: 'flex flex-col gap-2', role: 'group', 'aria-labelledby': attrs.id + '-label', ...attrs }, [
-          h(ACheckbox, { label: '이메일', modelValue: true, disabled }),
-          h(ACheckbox, { label: '문자 메시지', disabled })
+          h(ACheckbox, { modelValue: true, disabled }, () => '이메일'),
+          h(ACheckbox, { disabled }, () => '문자 메시지')
         ])
     },
     slotCode: '  <template #default="{ attrs }">\n    <div role="group" v-bind="attrs">…</div>\n  </template>',

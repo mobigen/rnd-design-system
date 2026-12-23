@@ -12,6 +12,17 @@
 ### 추가
 
 - 문서 사이트를 `main` push 때마다 GitHub Actions 로 GitHub Pages(`docs.iris.tools/rnd-design-system/`)에 자동 배포한다. 문서 검색이 쓰는 `search-insights` 를 개발 의존성에 넣어 CI 의 `npm ci` 실패를 고쳤다.
+- 컴포넌트 테스트(`npm test`, Vitest + jsdom + axe-core)를 추가했다. 모든 컴포넌트를 문서 State 절과 같은 값으로 띄워 접근성 규칙을 검사하고, ASelect, ADialog, ATreeView, ADataTable 은 키보드 조작, 포커스 이동, 내보내는 값을 검사한다. `release:check` 와 CI 가 테스트를 돌리며, 실패하면 문서 사이트를 배포하지 않는다.
+- 배포한 뒤 이미 열려 있던 문서 탭이 지워진 옛 파일을 불러오다 화면 예시가 비어 보이면 한 번 새로 고친다.
+
+### 변경
+
+- 문서 사이트의 말투를 다듬었다. 컴포넌트 Notes 와 표 설명까지 모두 합니다체로 맞추고, 번역투("~에 대한", "제공한다", "해당")와 "~할 수 있습니다" 같은 표현을 줄였다. `ai/`, `ai-src/` 의 어색한 문장도 함께 고쳤다.
+- A2UI 페이지의 동작 흐름과 플레이그라운드 사용법, LLM 페이지의 결과 점검을 글 목록 대신 그림과 카드(`GuideVisual`)로 보여 준다. Typography 페이지의 서체 설명과 단계별 쓰는 곳은 견본과 표 안으로 옮겼다.
+
+### 수정
+
+- AFormField 문서 예시의 체크박스에 글자가 보이지 않던 문제를 고쳤다. `ACheckbox` 는 글자를 기본 슬롯으로 받는데 `label` prop 으로 넘기고 있었다.
 
 ## [0.3.0] - 2026-12-23
 

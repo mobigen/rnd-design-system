@@ -2,7 +2,7 @@
 
 # ASegmentedControl
 
-Segmented Control은 두세 개의 선택지를 붙은 버튼 형태로 보여 주고 그중 하나를 고르게 하는 요소입니다.
+Segmented Control은 두세 개의 선택지 중 하나를 고르는, 서로 붙은 버튼 묶음입니다.
 
 - 분류: 선택
 - 관련: [ARadioGroup](ARadioGroup.md), [ALineTabs](ALineTabs.md), [AMenubar](AMenubar.md), [AButton](AButton.md)

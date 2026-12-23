@@ -15,6 +15,6 @@ const value = ref(60)
       <AButton variant="secondary" :disabled="value >= 100" @click="value = Math.min(100, value + 20)">+20</AButton>
     </div>
     <AProgress indeterminate aria-label="처리 중" />
-    <span class="text-sm text-text-tertiary">진행률을 알 수 없는 상태 (막대가 왼쪽에서 오른쪽으로 지나간다)</span>
+    <span class="text-sm text-text-tertiary">진행률을 알 수 없는 상태 (막대가 왼쪽에서 오른쪽으로 지나갑니다)</span>
   </div>
 </template>

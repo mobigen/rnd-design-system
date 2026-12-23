@@ -2,7 +2,7 @@
 
 # AAlert
 
-Alert는 페이지 안의 정해진 위치에 놓여 현재 상태나 알아야 할 내용을 전달하는 알림 요소입니다.
+Alert는 페이지의 정해진 자리에 놓여 현재 상태나 알아야 할 내용을 알리는 알림 상자입니다.
 
 - 분류: 알림과 상태
 - 관련: [AToast](AToast.md), [AAlertDialog](AAlertDialog.md), [AEmptyState](AEmptyState.md), [ABadge](ABadge.md)
@@ -17,12 +17,12 @@ Alert는 페이지 안의 정해진 위치에 놓여 현재 상태나 알아야 
 
 - 방금 한 동작의 결과를 잠깐 알리는 경우 → AToast
 - 실행 전에 확인을 받아야 하는 경우 → AAlertDialog
-- 입력 하나의 오류 → 해당 입력의 `error` prop
+- 입력 하나의 오류 → 그 입력의 `error` prop
 - 데이터가 없거나 검색 결과가 없는 경우 → AEmptyState
 
 ## 규칙
 
-- `variant` 는 의미대로 고른다: 안내 `info`, 완료 `success`, 주의 `warning`, 실패 `danger`. `warning`, `danger` 는 `role="alert"` 로 그려져 나타나는 즉시 화면 읽기 도구가 읽으므로 실제 주의와 실패에만 쓴다.
+- `variant` 는 의미대로 고른다: 안내 `info`, 완료 `success`, 주의 `warning`, 실패 `danger`. `warning`, `danger` 는 `role="alert"` 로 그려져 나타나자마자 화면 읽기 도구가 읽는다. 실제 주의와 실패에만 쓴다.
 - `title` 에는 무슨 일이 일어났는지, `description` 에는 원인과 해결 방법을 쓴다.
 - 기본 슬롯은 버튼 줄이다. "다시 시도" 같은 `AButton` 만 넣고 설명 글은 `description` 으로 넘긴다.
 - `closable` 을 켜면 `@close` 에서 상태 값을 바꿔 `v-if` 로 지운다. 닫아도 다시 보여야 하는 오류에는 `closable` 을 켜지 않는다.
@@ -67,4 +67,4 @@ import { AAlert } from '@mobigen/rnd-design-system'
 
 ## 참고
 
-- `closable`은 닫기 버튼과 `close` 이벤트만 제공한다. 알림을 숨기는 것은 호출부가 한다.
+- `closable`은 닫기 버튼을 그리고 `close` 이벤트를 보낼 뿐입니다. 알림은 호출부가 숨깁니다.

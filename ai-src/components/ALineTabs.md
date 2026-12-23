@@ -14,7 +14,7 @@ related: AMenubar, ANavigationMenu, ASegmentedControl, ACard
 
 ## 규칙
 - 탭 내용은 기본 슬롯에 넣는다. 슬롯의 `value` 로 `v-if` 분기하면 패널의 `role="tabpanel"` 과 탭 연결은 컴포넌트가 붙인다. 호출부가 `role="tabpanel"` 요소를 따로 만들지 않는다.
-- `tabs` 는 `{ label, value, disabled }` 배열이다. `value` 를 주고 `v-model` 은 그 `value` 문자열로 비교한다. 숫자 값은 쓰지 않는다.
+- `tabs` 는 `{ label, value, disabled }` 배열이다. `value` 를 주고, `v-model` 은 그 `value` 문자열과 비교한다. 숫자 값은 쓰지 않는다.
 - `value` 를 생략하면 `label` 이 값이 된다. 문구가 바뀌면 값도 바뀌므로 `value` 를 명시한다.
 - `v-model` 초기값을 생략하면 마운트할 때 첫 활성 탭 값이 채워진다. 처음 보여 줄 탭이 정해져 있으면 그 값을 초기값으로 준다.
 - 화면에 탭 목록을 설명하는 제목이 없으면 `ariaLabel` 을 준다.

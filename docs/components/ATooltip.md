@@ -1,6 +1,6 @@
 # Tooltip
 
-Tooltip은 요소에 마우스를 올리거나 포커스하면 짧은 설명을 띄우는 요소입니다.
+Tooltip은 요소에 마우스를 올리거나 포커스하면 뜨는 짧은 설명 상자입니다.
 
 ## State
 
@@ -37,4 +37,4 @@ import { ATooltip, AButton } from '@mobigen/rnd-design-system'
 
 ## Notes
 
-- `aria-describedby` 연결은 자동이 아니다. 호출부가 `tooltipId`를 대상 요소에 직접 넣어야 한다.
+- `aria-describedby` 는 자동으로 연결되지 않습니다. 호출부가 `tooltipId`를 대상 요소에 직접 넣어야 합니다.

@@ -1,6 +1,6 @@
 # Alert Dialog
 
-Alert Dialog는 되돌릴 수 없는 동작을 실행하기 전에 사용자의 확인을 받기 위해 화면 중앙에 표시되는 모달입니다.
+Alert Dialog는 되돌릴 수 없는 동작을 실행하기 전에 화면 가운데에 띄워 확인을 받는 모달입니다.
 
 ## State
 
@@ -102,7 +102,7 @@ async function onConfirm() {
 
 ## Notes
 
-- 기본 문구(`정말 진행할까요?`, `계속` 등)는 어떤 동작인지 알려 주지 않는다. `title`, `description`, `confirmText`에 실제 동작("데이터셋 삭제")을 넣는다.
-- 기본(`closeOnConfirm` 참)은 확인을 누르면 `update:modelValue(false)` 와 `confirm` 을 함께 보내 바로 닫힌다.
-- `closeOnConfirm` 이 거짓이면 `confirm` 만 보낸다. 처리가 끝나면 호출부가 `v-model` 을 `false` 로 바꿔 닫는다.
-- `loading` 이 참이면 확인 버튼이 회전 아이콘을 보이며 클릭을 받지 않고, 취소 버튼과 Escape 닫기도 막힌다. 처리가 실패해도 `loading` 을 거짓으로 되돌려야 사용자가 창을 닫을 수 있다.
+- 기본 문구(`정말 진행할까요?`, `계속` 등)는 어떤 동작인지 알려 주지 않습니다. `title`, `description`, `confirmText`에 실제 동작("데이터셋 삭제")을 넣습니다.
+- 기본(`closeOnConfirm` 참)은 확인을 누르면 `update:modelValue(false)` 와 `confirm` 을 함께 보내 바로 닫힙니다.
+- `closeOnConfirm` 이 거짓이면 `confirm` 만 보냅니다. 처리가 끝나면 호출부가 `v-model` 을 `false` 로 바꿔 닫습니다.
+- `loading` 이 참이면 확인 버튼에 회전 아이콘이 보이고 클릭이 막힙니다. 취소 버튼과 Escape 닫기도 막힙니다. 처리가 실패해도 `loading` 을 거짓으로 되돌려야 창을 닫을 수 있습니다.

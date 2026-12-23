@@ -1,6 +1,6 @@
 # Progress
 
-Progress는 작업이 얼마나 진행되었는지 막대로 보여 주는 요소입니다.
+Progress는 작업이 얼마나 진행되었는지 보여 주는 막대입니다.
 
 ## State
 

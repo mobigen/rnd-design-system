@@ -27,14 +27,9 @@
             <span class="text-sm text-text-inverse font-medium whitespace-nowrap">{{ label }}</span>
           </div>
           <div class="w-px h-5.5 bg-nav-border shrink-0"></div>
-          <button
-            v-if="clearLabel"
-            type="button"
-            class="inline-flex items-center h-chip px-3 rounded-md border-none bg-transparent text-sm font-medium text-nav-text cursor-pointer hover:bg-nav-bg-active hover:text-nav-text-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
-            @click="$emit('clear')"
-          >
+          <AButton v-if="clearLabel" variant="inverse" size="md" @click="$emit('clear')">
             {{ clearLabel }}
-          </button>
+          </AButton>
           <slot />
         </div>
       </div>
@@ -57,6 +52,7 @@
  * 그 다음 액션(다운로드/삭제/이동 등)은 호출부마다 다르기 때문이다.
  */
 import { ref, watch } from 'vue'
+import AButton from './AButton.vue'
 
 const props = defineProps({
   count: { type: Number, required: true },

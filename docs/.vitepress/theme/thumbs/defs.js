@@ -8,8 +8,10 @@
  *   ['type', 상태키, 글자] ['typeDom', t, 글자] ['hide']
  */
 import { h } from 'vue'
-import { Bell, Copy, FileText, Inbox, Pencil, SearchX, Trash2 } from '@lucide/vue'
+import { Award, Bell, CalendarClock, Copy, FileText, FolderKanban, Inbox, LayoutDashboard, Pencil, SearchX, Trash2 } from '@lucide/vue'
 import * as C from '../../../../components/index.js'
+import { resources } from '../playground/resources.js'
+import { notifications, notificationTabs } from '../playground/notifications.js'
 
 /* v-model 연결 */
 const vm = (s, key, prop = 'modelValue') => ({ [prop]: s[key], [`onUpdate:${prop}`]: (v) => (s[key] = v) })
@@ -1098,6 +1100,134 @@ export default {
       ['click', 'next', (s) => s.page++],
       ['click', 'next', (s) => s.page++],
       ['hide']
+    ]
+  },
+  ASideNav: {
+    state: () => ({ v: 'dashboard' }),
+    /* 사이드바는 키가 커서 절반으로 줄여 왼쪽에 세우고, 오른쪽은 본문을 흉내 낸 회색 줄로 채운다 */
+    view: (s) =>
+      h('div', { class: 'relative flex h-full w-full' }, [
+        h('div', { class: 'flex shrink-0 origin-top-left scale-50', style: 'height:360px;width:240px;margin-right:-120px' }, [
+          h(C.ASideNav, {
+            ...vm(s, 'v'),
+            title: '과제 관리',
+            ariaLabel: '주 메뉴',
+            items: [
+              {
+                group: '과제',
+                items: [
+                  { value: 'dashboard', label: '과제 현황', icon: LayoutDashboard },
+                  { value: 'projects', label: '과제 목록', icon: FolderKanban, count: 12 },
+                  {
+                    value: 'outputs',
+                    label: '성과 관리',
+                    icon: Award,
+                    children: [
+                      { value: 'papers', label: '논문' },
+                      { value: 'patents', label: '특허' }
+                    ]
+                  },
+                  { value: 'reviews', label: '평가 일정', icon: CalendarClock, badge: 'D-3' }
+                ]
+              }
+            ]
+          })
+        ]),
+        h('div', { class: 'relative flex-1' }, [pageLines()])
+      ]),
+    script: [
+      ['do', (s, api) => tagText(api, '과제 목록', 'n1')],
+      ['click', 'n1', (s) => (s.v = 'projects')],
+      ['do', (s, api) => tagText(api, '성과 관리', 'n2')],
+      /* 하위 메뉴는 컴포넌트가 스스로 펼치므로 실제로 눌러 준다 */
+      ['click', 'n2', (s, api) => api.el('n2')?.closest('button, a')?.click()],
+      ['wait', 200],
+      ['do', (s, api) => tagText(api, '논문', 'n3')],
+      ['click', 'n3', (s) => (s.v = 'papers')],
+      ['hide']
+    ]
+  },
+  AResourceList: {
+    state: () => ({ view: 'grid' }),
+    view: (s) =>
+      h('div', { class: 'h-full origin-top-left scale-[0.55] px-6 py-4', style: 'width:182%' }, [
+        h('div', { class: 'flex flex-col gap-3' }, [
+          h('div', { class: 'flex justify-end' }, [
+            h(C.ASegmentedControl, {
+              ...vm(s, 'view'),
+              ariaLabel: '보기 방식',
+              options: [
+                { value: 'grid', label: '카드' },
+                { value: 'list', label: '목록' }
+              ]
+            })
+          ]),
+          h(C.AResourceList, { items: resources.slice(0, 2), view: s.view, columns: 2, ariaLabel: '데이터 자원' })
+        ])
+      ]),
+    script: [
+      ['wait', 600],
+      ['do', (s, api) => tagText(api, '목록', 'list')],
+      ['click', 'list', (s) => (s.view = 'list')],
+      ['wait', 900],
+      ['do', (s, api) => tagText(api, '카드', 'grid')],
+      ['click', 'grid', (s) => (s.view = 'grid')],
+      ['hide']
+    ],
+    rest: 1200
+  },
+  ANotificationList: {
+    state: () => ({ items: notifications.map((n) => ({ ...n })), tab: 'mine' }),
+    /* 팝오버 패널 하나를 절반 크기로 가운데에 둔다 */
+    view: (s) =>
+      h('div', { class: 'flex h-full w-full justify-center bg-bg-canvas' }, [
+        h(
+          'div',
+          {
+            class:
+              'shrink-0 origin-top scale-50 flex flex-col rounded-lg border border-border-default bg-bg-surface shadow-elevation-2 overflow-hidden',
+            style: 'width:440px;height:360px;margin-top:6px'
+          },
+          [
+            h(C.ANotificationList, {
+              ...vm(s, 'tab', 'tab'),
+              items: s.items,
+              tabs: notificationTabs,
+              onReadAll: () => s.items.forEach((n) => (n.unread = false))
+            })
+          ]
+        )
+      ]),
+    script: [
+      ['do', (s, api) => tagNth(api, 'li button', 0, 'n1')],
+      ['click', 'n1', (s) => (s.items[0].unread = false)],
+      ['do', (s, api) => tagText(api, '관찰 중인 과제', 'tab2')],
+      ['click', 'tab2', (s) => (s.tab = 'watch')],
+      ['do', (s, api) => tagText(api, '모두 읽음', 'all')],
+      ['click', 'all', (s) => s.items.forEach((n) => (n.unread = false))],
+      ['hide']
+    ],
+    rest: 1200
+  },
+  ADescriptionList: {
+    state: () => ({ cols: 1 }),
+    view: (s) =>
+      h('div', { class: 'h-full origin-top-left scale-[0.7] px-6 py-5', style: 'width:143%' }, [
+        h(C.ADescriptionList, {
+          columns: s.cols,
+          items: [
+            { label: '과제명', value: '공공문서 이해 모델' },
+            { label: '전문기관', value: 'IITP' },
+            { label: '수행 기간', value: '2025.01 ~ 2028.12' },
+            { label: '연구책임자', value: '김하늘' }
+          ]
+        })
+      ]),
+    script: [
+      ['wait', 900],
+      ['do', (s) => (s.cols = 2)],
+      ['wait', 1200],
+      ['do', (s) => (s.cols = 1)]
     ]
   },
   AStepper: {

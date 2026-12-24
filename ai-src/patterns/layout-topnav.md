@@ -20,7 +20,7 @@ summary: 위쪽 글로벌 메뉴와 넓은 본문으로 된 앱 전체 틀. 큰 
 - 계정 메뉴는 `variant="ghost"` 로 테두리를 빼고, 트리거 슬롯에는 `AAvatar size="sm"`(사진이 있으면 `src`)과 이름만 넣는다. 트리거 버튼은 컴포넌트가 그리므로 `AButton` 을 넣지 않는다.
 - 알림은 `APopover`(`align="end"`, `placement="bottom"`)로 연다. 트리거 `AButton` 에 `aria-haspopup="dialog"`, `aria-expanded` 를 주고, 패널은 `role="dialog"` 와 `aria-label` 을 준다.
 - 읽지 않은 알림이 있으면 종 위에 `bg-status-danger-solid` 점을 찍는다. 점은 `aria-hidden` 으로 두고 개수는 버튼 이름("알림, 읽지 않은 알림 2개")으로 읽어 준다.
-- 알림 항목은 누가 무엇을 했는지 한 문장, 대상 과제, 과제 번호와 상태 순으로 쓴다. 날짜 묶음(오늘, 이번 주, 이전)으로 나누고 읽지 않은 항목은 오른쪽 점으로 표시한다.
+- 패널 안의 목록은 `ANotificationList` 로 그린다. 항목은 `who` + `text`(누가 무엇을 했는지), `target`(대상 과제), `meta`(과제 번호 · 상태)로 채우고 `group` 은 오늘, 이번 주, 이전이다. 목록을 직접 조립하지 않는다.
 - 로그아웃처럼 다른 성격의 항목은 `sections` 의 다른 구획으로 나눈다.
 - 막대 안 버튼은 `size="md"` 로 맞춘다.
 - 메뉴가 6개를 넘거나 묶음이 필요해지면 사이드바형 레이아웃으로 바꾼다.

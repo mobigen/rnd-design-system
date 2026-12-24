@@ -25,6 +25,7 @@ Button은 눌러서 저장, 제출, 삭제 같은 동작을 실행하는 요소�
 - 한 영역(대화상자, 카드, 폼, 페이지 헤더)에 `variant="primary"` 는 하나만 둔다. 나머지는 `secondary`, 덜 중요하면 `ghost` 다.
 - `outline` 은 primary 다음으로 눈에 띄어야 하는 동작(내보내기, 미리보기, 조회)에 쓴다. 한 영역에 하나만 두고, 취소나 닫기처럼 물러나는 동작에는 `secondary` 를 쓴다.
 - 되돌릴 수 없는 동작은 `variant="danger"` 로 두고, 누르면 AAlertDialog 로 확인받은 뒤 실행한다.
+- `variant="inverse"` 는 ASelectionBar 처럼 어두운 면 위에 놓을 때만 쓴다. 흰 면에서는 쓰지 않는다.
 - 버튼 순서는 오른쪽 끝에 primary, 그 왼쪽에 secondary 다.
 - 폼 제출 버튼은 `type="submit"` 을 명시한다. 기본값은 `button` 이다.
 - 처리 중에는 `loading` 을 켠다. 같은 요청이 두 번 가지 않게 클릭이 막힌다.
@@ -36,8 +37,8 @@ Button은 눌러서 저장, 제출, 삭제 같은 동작을 실행하는 요소�
 
 ```ts
 interface AButtonProps {
-  /** outline 은 흰 면에 주 색 테두리와 글자다. primary 다음으로 중요한 동작에 쓴다 */
-  variant?: 'primary' | 'outline' | 'secondary' | 'danger' | 'ghost'
+  /** outline 은 흰 면에 주 색 테두리와 글자다. primary 다음으로 중요한 동작에 쓴다. inverse 는 선택 막대, 메뉴 면처럼 어두운 면 위에 놓는 글자 버튼이다 */
+  variant?: 'primary' | 'outline' | 'secondary' | 'danger' | 'ghost' | 'inverse'
   /** 기본 xl 은 size prop 이 없던 때의 모양과 같다 */
   size?: 'sm' | 'md' | 'lg' | 'xl'
   disabled?: boolean
@@ -83,6 +84,8 @@ import { AButton } from '@mobigen/rnd-design-system'
 ## 참고
 
 - `outline` 은 흰 면에 주 색 테두리와 같은 색 글자입니다. 마우스를 올리면 옅은 주 색 면이 됩니다.
+- `inverse` 는 선택 막대나 메뉴 면처럼 어두운 면(`nav-bg`) 위에 놓는 글자 버튼입니다. 흰 면에서는 글자가 잘 보이지 않습니다.
+- 다른 컴포넌트 안의 버튼(ADropdownMenu 트리거, APagination 이전·다음, AToast 액션, ASelectionBar 해제)도 AButton 으로 그립니다. 버튼 모양을 바꾸면 이 버튼들도 함께 바뀝니다.
 - `iconOnly`는 접근성 이름을 만들어 주지 않습니다. `aria-label`을 주고, 안의 아이콘에는 `aria-hidden="true"`를 붙입니다.
 
 ## 알려진 한계

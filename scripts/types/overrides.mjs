@@ -56,6 +56,20 @@ export const OVERRIDES = {
     slots: { value: '{ item: RndDescriptionItem }' }
   },
   ADialog: { slots: { footer: '{ close: () => void }' } },
+  ANotificationList: {
+    props: { items: 'RndNotificationItem[]', tabs: '{ value: string; label: string }[]', groupOrder: 'string[]' },
+    emits: {
+      select: '(item: RndNotificationItem) => void',
+      'read-all': '() => void',
+      'update:tab': '(value: string) => void',
+      'update:unreadOnly': '(value: boolean) => void'
+    }
+  },
+  AResourceList: {
+    props: { items: 'RndResourceItem[]', columns: "'auto' | 2 | 3 | 4 | 5" },
+    emits: { open: '(item: RndResourceItem) => void' },
+    slots: { actions: '{ item: RndResourceItem }' }
+  },
   ADatePicker: {
     props: { format: '(date: Date) => string' },
     expose: { open: '() => void', close: '() => void' }

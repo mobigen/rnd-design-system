@@ -1,8 +1,8 @@
 <script setup>
-// 목록 화면: 페이지 헤더, 검색과 필터, 여러 행 선택 표, 쪽 넘기기, 선택 막대, 삭제 확인
+// 목록 화면: 페이지 헤더, 요약 수치, 범위 탭, 검색과 필터, 여러 행 선택 표, 쪽 넘기기, 선택 막대, 삭제 확인
 // 표를 카드로 감싸지 않는다. 흰 바탕 위에 제목, 도구 줄, 표를 여백으로만 나눈다
 import { computed, ref, watch } from 'vue'
-import { SearchX } from '@lucide/vue'
+import { ArrowDown, ArrowUp, CalendarClock, CircleCheck, Download, FolderKanban, Plus, SearchX, TriangleAlert } from '@lucide/vue'
 import {
   AAlertDialog,
   ABadge,
@@ -13,7 +13,9 @@ import {
   AEmptyState,
   AFilterChip,
   AInput,
+  ALineTabs,
   APagination,
+  ASelect,
   ASelectionBar
 } from '@mobigen/rnd-design-system'
 
@@ -146,6 +148,11 @@ const STATUSES = ['진행 중', '집행 지연', '점검 필요', '종료']
 // 문제(warning, danger)가 가장 진하고, 정상 진행은 옅은 주 색, 끝난 과제는 회색이라 문제 있는 행이 먼저 보인다
 const STATUS_TONE = { '진행 중': 'primary', '집행 지연': 'warning', '점검 필요': 'danger', 종료: 'neutral' }
 
+const ME = '김하늘'
+const AGENCIES = [...new Set(projects.value.map((p) => p.agency))].sort()
+
+const scope = ref('all')
+const agency = ref('')
 const keyword = ref('')
 const statusFilter = ref([])
 const page = ref(1)
@@ -161,14 +168,71 @@ const columns = [
   { key: 'end', label: '종료일', width: '120px', align: 'right' }
 ]
 
+// 요약 수치. delta 는 지난달 대비 변화, ratio 는 눈금에 칠할 비율(0~1)이다
+const summary = computed(() => {
+  const list = projects.value
+  const count = (fn) => list.filter(fn).length
+  const running = count((p) => p.status === '진행 중')
+  const issue = count((p) => p.status === '집행 지연' || p.status === '점검 필요')
+  const ending = count((p) => p.end.startsWith('2026'))
+  return [
+    {
+      label: '전체 과제',
+      icon: FolderKanban,
+      value: list.length,
+      delta: 2,
+      unit: '건',
+      good: true,
+      ratio: count((p) => p.status !== '종료') / list.length,
+      meterLabel: '수행 중인 과제 비율'
+    },
+    {
+      label: '진행 중',
+      icon: CircleCheck,
+      value: running,
+      delta: 1,
+      unit: '건',
+      good: true,
+      ratio: running / list.length,
+      meterLabel: '전체 중 진행 비율'
+    },
+    {
+      label: '확인 필요',
+      icon: TriangleAlert,
+      value: issue,
+      delta: 1,
+      unit: '건',
+      good: false,
+      ratio: issue / list.length,
+      meterLabel: '전체 중 확인 필요 비율'
+    },
+    {
+      label: '올해 종료',
+      icon: CalendarClock,
+      value: ending,
+      delta: -1,
+      unit: '건',
+      good: true,
+      ratio: ending / list.length,
+      meterLabel: '전체 중 올해 종료 비율'
+    }
+  ]
+})
+// 범위 탭 건수는 다른 조건과 따로 센다
+const scopeTabs = computed(() => [
+  { value: 'all', label: `전체 ${projects.value.length}` },
+  { value: 'mine', label: `내 과제 ${projects.value.filter((p) => p.owner === ME).length}` }
+])
+
+// 검색어, 범위, 전문기관 조건. 상태 칩 건수를 셀 때도 이 조건을 쓴다
+const baseMatch = (p) =>
+  p.name.includes(keyword.value.trim()) && (scope.value === 'all' || p.owner === ME) && (!agency.value || p.agency === agency.value)
 const filtered = computed(() =>
-  projects.value.filter(
-    (p) => p.name.includes(keyword.value.trim()) && (!statusFilter.value.length || statusFilter.value.includes(p.status))
-  )
+  projects.value.filter((p) => baseMatch(p) && (!statusFilter.value.length || statusFilter.value.includes(p.status)))
 )
 const rows = computed(() => filtered.value.slice((page.value - 1) * perPage.value, page.value * perPage.value))
-// 필터 칩 개수는 검색어만 적용한 결과로 센다. 다른 칩을 켰을 때 몇 건이 남는지 보여 주기 위해서다
-const countOf = (status) => projects.value.filter((p) => p.name.includes(keyword.value.trim()) && p.status === status).length
+// 필터 칩 개수는 상태를 뺀 조건으로 센다. 다른 칩을 켰을 때 몇 건이 남는지 보여 주기 위해서다
+const countOf = (status) => projects.value.filter((p) => baseMatch(p) && p.status === status).length
 
 function toggleStatus(status) {
   statusFilter.value = statusFilter.value.includes(status)
@@ -177,11 +241,12 @@ function toggleStatus(status) {
 }
 function clearFilters() {
   keyword.value = ''
+  agency.value = ''
   statusFilter.value = []
 }
 
 // 조건이나 쪽 크기가 바뀌면 첫 쪽으로 돌아가고 선택을 비운다. 보이지 않는 행이 선택된 채 남지 않게 하기 위해서다
-watch([keyword, statusFilter, perPage], () => {
+watch([scope, agency, keyword, statusFilter, perPage], () => {
   page.value = 1
   selected.value = []
 })
@@ -201,10 +266,54 @@ function removeSelected() {
         <h1 class="m-0 text-3xl font-bold text-text-primary">과제 목록</h1>
         <p class="m-0 text-base text-text-secondary">연구센터가 수행했거나 수행 중인 국책 과제 {{ projects.length }}건</p>
       </div>
-      <AButton variant="primary" size="md">과제 등록</AButton>
+      <div class="flex items-center gap-2">
+        <AButton variant="secondary" size="md"><Download :size="16" aria-hidden="true" />엑셀 내보내기</AButton>
+        <AButton variant="primary" size="md"><Plus :size="16" aria-hidden="true" />과제 등록</AButton>
+      </div>
     </header>
 
+    <!-- 요약 수치: 칸마다 이름과 아이콘, 큰 값, 지난달 대비 증감, 비율 눈금(20칸)을 둔다.
+         증감 색은 오름, 내림이 아니라 좋은 변화인지(good)로 정한다. 문제 건수가 늘면 빨강이다 -->
+    <dl class="grid grid-cols-4 gap-4 m-0">
+      <div v-for="s in summary" :key="s.label" class="flex flex-col gap-4 p-5 rounded-xl border border-border-subtle bg-bg-surface">
+        <div class="flex items-center justify-between gap-2">
+          <dt class="text-sm font-medium text-text-secondary">{{ s.label }}</dt>
+          <span
+            class="inline-flex items-center justify-center size-8 rounded-lg bg-tone-primary-bg text-tone-primary-text"
+            aria-hidden="true"
+          >
+            <component :is="s.icon" :size="16" :stroke-width="2" />
+          </span>
+        </div>
+        <div class="flex items-end justify-between gap-4">
+          <div class="flex flex-col gap-1 min-w-0">
+            <dd class="m-0 text-3xl font-bold text-text-primary tabular-nums leading-none">{{ s.value }}</dd>
+            <dd class="flex items-center gap-1.5 m-0 text-xs whitespace-nowrap">
+              <span
+                class="inline-flex items-center gap-0.5 font-semibold tabular-nums"
+                :class="s.good ? 'text-status-success-text' : 'text-status-danger-text'"
+              >
+                <component :is="s.delta > 0 ? ArrowUp : ArrowDown" :size="12" :stroke-width="2.5" aria-hidden="true" />
+                <span class="sr-only">{{ s.delta > 0 ? '증가' : '감소' }}</span>{{ Math.abs(s.delta) }}{{ s.unit }}
+              </span>
+              <span class="text-text-tertiary">지난달 대비</span>
+            </dd>
+          </div>
+          <!-- 비율 눈금은 그림이므로 읽을 값을 aria-label 로 준다 -->
+          <dd class="flex items-end gap-0.5 h-7 m-0 shrink-0" role="img" :aria-label="`${s.meterLabel} ${Math.round(s.ratio * 100)}%`">
+            <span
+              v-for="n in 20"
+              :key="n"
+              class="w-0.5 h-full rounded-full"
+              :class="n <= Math.round(s.ratio * 20) ? 'bg-border-strong' : 'bg-border-subtle'"
+            />
+          </dd>
+        </div>
+      </div>
+    </dl>
+
     <section class="flex flex-col gap-4">
+      <ALineTabs v-model="scope" :tabs="scopeTabs" aria-label="보기 범위" />
       <div class="flex flex-wrap items-center gap-3">
         <AInput
           v-model="keyword"
@@ -215,6 +324,14 @@ function removeSelected() {
           clear-label="검색어 지우기"
           size="md"
         />
+        <div class="w-40">
+          <ASelect
+            v-model="agency"
+            aria-label="전문기관"
+            size="md"
+            :options="[{ value: '', label: '전문기관 전체' }, ...AGENCIES.map((a) => ({ value: a, label: a }))]"
+          />
+        </div>
         <div role="group" aria-label="상태" class="flex flex-wrap gap-2">
           <AFilterChip
             v-for="s in STATUSES"

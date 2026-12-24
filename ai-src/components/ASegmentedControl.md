@@ -16,4 +16,4 @@ related: ARadioGroup, ALineTabs, AMenubar, AButton
 - `v-model` 은 필수이고 `options` 중 하나의 `value` 로 시작한다. 빈 값으로 시작하지 않는다.
 - `options` 는 `{ value, label, disabled }` 배열이다. 아이콘 슬롯이 없으므로 `label` 은 짧은 글자로 쓴다.
 - 고르면 즉시 화면에 반영한다. 적용 버튼을 따로 두지 않는다.
-- 같은 툴바의 다른 컨트롤과 높이를 `size` 로 맞춘다. `sm` 은 `h-control-sm`, `md` 는 `h-control-md` 다.
+- 같은 툴바의 다른 컨트롤과 높이를 `size` 로 맞춘다. 버튼을 감싼 바탕에 안쪽 여백(2px)이 있어 바깥 높이가 버튼보다 4px 크다. `sm` 은 바깥 32px 로 `size="md"` 인 `AInput`, `ASelect`, `AButton` 과 높이가 같고, `md` 는 36px 다.

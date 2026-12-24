@@ -25,11 +25,11 @@ import { computed } from 'vue'
 import { LoaderCircle } from '@lucide/vue'
 
 const props = defineProps({
-  /* outline 은 흰 면에 주 색 테두리와 글자다. primary 다음으로 중요한 동작에 쓴다 */
+  /* outline 은 흰 면에 주 색 테두리와 글자다. primary 다음으로 중요한 동작에 쓴다. inverse 는 선택 막대, 메뉴 면처럼 어두운 면 위에 놓는 글자 버튼이다 */
   variant: {
     type: String,
     default: 'primary',
-    validator: (v) => ['primary', 'outline', 'secondary', 'danger', 'ghost'].includes(v)
+    validator: (v) => ['primary', 'outline', 'secondary', 'danger', 'ghost', 'inverse'].includes(v)
   },
   /* 기본 xl 은 size prop 이 없던 때의 모양과 같다 */
   size: {
@@ -89,6 +89,11 @@ const VARIANT = {
   ghost: {
     base: 'border-none bg-transparent text-action-secondary-text',
     interactive: 'enabled:hover:bg-bg-surface-hover enabled:active:bg-bg-surface-hover'
+  },
+  /* 어두운 면(nav-bg) 위에서 흰 면 hover 가 튀지 않도록 메뉴 면의 활성 색을 쓴다 */
+  inverse: {
+    base: 'border-none bg-transparent text-nav-text',
+    interactive: 'enabled:hover:bg-nav-bg-active enabled:hover:text-nav-text-active enabled:active:bg-nav-bg-active'
   }
 }
 

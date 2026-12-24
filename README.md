@@ -11,7 +11,7 @@
 | `styles/tokens.css`                       | CSS 변수                                                                    | 자동 생성(수정 금지) |
 | `styles/theme.css`                        | Tailwind v4 `@theme` 브릿지                                                 | 자동 생성(수정 금지) |
 | `styles/index.css`                        | 스타일 진입점 (테마 + 토큰 + 폰트 + 기본 리셋)                              | 직접 수정            |
-| `components/`                             | Vue 3 컴포넌트 52개 (`A` 접두사)                                            | 직접 수정            |
+| `components/`                             | Vue 3 컴포넌트 54개 (`A` 접두사)                                            | 직접 수정            |
 | `playground/`                             | A2UI 확인 화면 (개발·확인용, 배포 대상 아님)                                | 직접 수정            |
 | `figma/tokens.json`                       | 토큰 전체를 실제 값으로 풀어 둔 JSON                                        | 자동 생성(수정 금지) |
 | `figma/variables.json`                    | Figma 변수 등록용 데이터 (`npm run build:figma`)                            | 자동 생성(수정 금지) |

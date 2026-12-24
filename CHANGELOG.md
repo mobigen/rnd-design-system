@@ -11,12 +11,20 @@
 
 ### 추가
 
+- ANotificationList 를 추가했다. 받은 알림을 날짜 묶음(오늘, 이번 주, 이전)별로 늘어놓고, 읽지 않은 것만 보기, 모두 읽음, 알림 종류 탭을 제공한다. 읽음 처리는 `select`, `read-all` 을 받아 호출부가 한다. 사이드바형, 상단 메뉴형 레이아웃 예시의 알림 패널을 이 컴포넌트로 바꿨다.
+- All Components 에 ASideNav, AResourceList, ANotificationList, ADescriptionList 의 움직이는 썸네일을 넣었다.
+- 화면 예시에 카탈로그 화면(`patterns/catalog`)을 추가했다. 요약 수치, 큰 검색과 자주 찾는 태그, 범위 탭(전체, 내 자원, 즐겨찾기), 왼쪽 필터, 적용된 조건 칩, AResourceList 결과와 즐겨찾기 버튼으로 이루어진다.
+- 목록 화면 예시에 요약 수치(아이콘, 지난달 대비 증감, 비율 눈금), 범위 탭, 전문기관 선택, 내보내기 버튼을 넣었다.
+- AResourceList 를 추가했다. 데이터셋, 테이블, 모델, API, 파일 같은 데이터 자원을 `view` 값에 따라 카드 격자(`grid`)나 한 줄 목록(`list`)으로 늘어놓는다. 카드는 종류 아이콘과 형식, 상태를 담은 머리 줄, 규모 숫자(`stats`), 컬럼 미리보기(`fields`), 담당자와 수정 시점을 보여 주고, 더보기 메뉴는 `actions` 슬롯에 넣는다. 카드 열 수는 기본(`columns="auto"`)으로 화면 폭에 맞춰 늘어나며 5열을 넘지 않는다.
+- 문서 사이트 사이드바의 All Components 를 상자로 강조하고, 아직 열어 보지 않은 사람에게 점을 깜빡여 보여 준다.
+- AButton 에 `variant="inverse"` 를 추가했다. 선택 막대처럼 어두운 면 위에 놓는 글자 버튼이다.
 - 문서 사이트를 `main` push 때마다 GitHub Actions 로 GitHub Pages(`docs.iris.tools/rnd-design-system/`)에 자동 배포한다. 문서 검색이 쓰는 `search-insights` 를 개발 의존성에 넣어 CI 의 `npm ci` 실패를 고쳤다.
 - 컴포넌트 테스트(`npm test`, Vitest + jsdom + axe-core)를 추가했다. 모든 컴포넌트를 문서 State 절과 같은 값으로 띄워 접근성 규칙을 검사하고, ASelect, ADialog, ATreeView, ADataTable 은 키보드 조작, 포커스 이동, 내보내는 값을 검사한다. `release:check` 와 CI 가 테스트를 돌리며, 실패하면 문서 사이트를 배포하지 않는다.
 - 배포한 뒤 이미 열려 있던 문서 탭이 지워진 옛 파일을 불러오다 화면 예시가 비어 보이면 한 번 새로 고친다.
 
 ### 변경
 
+- ADropdownMenu 트리거, APagination 이전·다음, AToast 액션, ASelectionBar 해제 버튼을 따로 정의하던 스타일 대신 `AButton` 으로 그린다. 버튼 모양을 바꾸면 한 곳만 고치면 된다. 이 때문에 ADropdownMenu 트리거 글자가 `font-medium` 이 되고, AToast 액션 글자는 `text-xs` 에서 `text-sm` 으로, APagination 버튼의 좌우 여백은 14px 에서 12px 로 바뀐다.
 - 문서 사이트의 말투를 다듬었다. 컴포넌트 Notes 와 표 설명까지 모두 합니다체로 맞추고, 번역투("~에 대한", "제공한다", "해당")와 "~할 수 있습니다" 같은 표현을 줄였다. `ai/`, `ai-src/` 의 어색한 문장도 함께 고쳤다.
 - A2UI 페이지의 동작 흐름과 플레이그라운드 사용법, LLM 페이지의 결과 점검을 글 목록 대신 그림과 카드(`GuideVisual`)로 보여 준다. Typography 페이지의 서체 설명과 단계별 쓰는 곳은 견본과 표 안으로 옮겼다.
 

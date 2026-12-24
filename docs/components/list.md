@@ -39,11 +39,13 @@
 | [Media Card](./AMediaCard.md) | 이미지와 제목, 요약을 담은 글 카드 |
 | [Menubar](./AMenubar.md) | 가로로 늘어선 메뉴 막대 |
 | [Navigation Menu](./ANavigationMenu.md) | 화면 상단의 주 메뉴 |
+| [Notification List](./ANotificationList.md) | 받은 알림을 날짜별로 보여 주는 목록 |
 | [Number Input](./ANumberInput.md) | 숫자를 입력하고 증감하는 입력칸 |
 | [Pagination](./APagination.md) | 쪽 이동과 쪽당 개수 선택 |
 | [Popover](./APopover.md) | 버튼 옆에 뜨는 작은 창 |
 | [Progress](./AProgress.md) | 진행률 막대 |
 | [Radio Group](./ARadioGroup.md) | 하나만 고르는 선택지 묶음 |
+| [Resource List](./AResourceList.md) | 데이터셋, 모델 같은 데이터 자원을 카드나 한 줄로 늘어놓는 목록 |
 | [Segmented Control](./ASegmentedControl.md) | 보기 방식을 바꾸는 버튼 묶음 |
 | [Select](./ASelect.md) | 목록에서 값을 고르는 선택 상자 |
 | [Selection Bar](./ASelectionBar.md) | 여러 개 골랐을 때 아래에 뜨는 동작 막대 |

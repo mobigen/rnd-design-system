@@ -219,6 +219,73 @@ export interface RndSideNavUser {
   initials?: string
 }
 
+/** Resource List 카드의 규모 숫자 한 칸 (행 수, 용량) */
+export interface RndResourceStat {
+  label: string
+  value: string | number
+}
+
+/** Resource List 카드의 컬럼 미리보기 한 칸 */
+export interface RndResourceField {
+  name: string
+  /** 값 형식. 아이콘으로 보인다. 없으면 text */
+  type?: 'number' | 'text' | 'date' | 'boolean' | 'json' | 'geo'
+}
+
+/** Resource List 항목 하나 (데이터셋, 테이블, 모델, API, 파일) */
+export interface RndResourceItem {
+  id?: string | number
+  title: string
+  description?: string
+  /** 자원 종류. 아이콘과 종류 글자가 정해진다. 없으면 dataset */
+  type?: 'dataset' | 'table' | 'model' | 'api' | 'file'
+  /** 종류 아이콘 대신 쓸 @lucide/vue 아이콘 컴포넌트 */
+  icon?: any
+  /** 저장 형식이나 제공 방식 (CSV, Parquet, PostgreSQL, REST) */
+  format?: string
+  /** 참이면 자물쇠 표시를 붙인다 */
+  private?: boolean
+  /** 오른쪽 위 상태 배지. tone 은 ABadge 의 tone 이다 */
+  status?: { label: string; tone?: string }
+  /** 규모 숫자. 2 ~ 3개 */
+  stats?: RndResourceStat[]
+  /** 컬럼 미리보기. maxFields 개까지 보인다 */
+  fields?: RndResourceField[]
+  /** 전체 컬럼 수. fields 보다 많으면 +n 으로 보인다 */
+  fieldCount?: number
+  owner?: { name: string; initials?: string; src?: string }
+  /** 마지막 수정 시점. 화면에 그대로 보인다 ('2일 전') */
+  updated?: string
+  /** 주면 제목이 이 주소로 가는 링크가 된다. 없으면 open 이벤트를 낸다 */
+  href?: string
+  [key: string]: any
+}
+
+/** Notification List 알림 하나 */
+export interface RndNotificationItem {
+  id?: string | number
+  /** 보낸 사람 이름 또는 알림 출처(예: 평가 일정). 굵게 보인다 */
+  who: string
+  /** who 뒤에 이어지는 문장 */
+  text: string
+  /** 언제 왔는지(예: 10분 전) */
+  time?: string
+  /** 사진 주소. 없으면 initials 또는 who 앞 두 글자 */
+  avatar?: string
+  initials?: string
+  /** 대상 앞에 붙는 Lucide 아이콘 */
+  icon?: any
+  /** 알림 대상(과제 이름 등) */
+  target?: string
+  /** 대상 아래 보조 정보(번호, 상태) */
+  meta?: string
+  unread?: boolean
+  /** 날짜 묶음 이름. groupOrder 에 있는 값 */
+  group: string
+  /** tabs 를 줄 때 이 알림이 속한 탭 값 */
+  tab?: string
+}
+
 export interface AAccordionProps {
   items: RndAccordionItem[]
   /** 여러 항목을 동시에 열 수 있게 한다 */
@@ -361,8 +428,8 @@ export interface ABreadcrumbExposed {
 export declare const ABreadcrumb: RndComponent<ABreadcrumbProps, ABreadcrumbEmits, ABreadcrumbSlots, ABreadcrumbExposed>
 
 export interface AButtonProps {
-  /** outline 은 흰 면에 주 색 테두리와 글자다. primary 다음으로 중요한 동작에 쓴다 */
-  variant?: 'primary' | 'outline' | 'secondary' | 'danger' | 'ghost'
+  /** outline 은 흰 면에 주 색 테두리와 글자다. primary 다음으로 중요한 동작에 쓴다. inverse 는 선택 막대, 메뉴 면처럼 어두운 면 위에 놓는 글자 버튼이다 */
+  variant?: 'primary' | 'outline' | 'secondary' | 'danger' | 'ghost' | 'inverse'
   /** 기본 xl 은 size prop 이 없던 때의 모양과 같다 */
   size?: 'sm' | 'md' | 'lg' | 'xl'
   disabled?: boolean
@@ -1087,6 +1154,46 @@ export interface ANavigationMenuExposed {
 
 export declare const ANavigationMenu: RndComponent<ANavigationMenuProps, ANavigationMenuEmits, ANavigationMenuSlots, ANavigationMenuExposed>
 
+export interface ANotificationListProps {
+  /** 알림 항목. [{ id, who, text, time, avatar, initials, icon, target, meta, unread, group, tab }] */
+  items: RndNotificationItem[]
+  /** 날짜 묶음 순서. 항목의 group 이 이 목록에 없으면 보이지 않는다 */
+  groupOrder?: string[]
+  /** 알림 종류 탭. [{ value, label }]. 비우면 탭 줄을 그리지 않고 모든 항목을 보인다 */
+  tabs?: { value: string; label: string }[]
+  /** 선택된 탭 값(v-model:tab). 주지 않으면 첫 탭에서 시작한다 */
+  tab?: string
+  /** 읽지 않은 것만 보기(v-model:unread-only) */
+  unreadOnly?: boolean
+  /** 제목. 영역 이름으로도 읽힌다 */
+  title?: string
+  /** 탭 묶음 이름 */
+  tabsLabel?: string
+  /** 읽지 않은 것만 스위치 글자 */
+  unreadOnlyLabel?: string
+  /** 모두 읽음 버튼 글자 */
+  readAllLabel?: string
+  /** 보일 알림이 없을 때 문구 */
+  emptyText?: string
+  /** 읽지 않은 것만 켰는데 없을 때 문구 */
+  emptyUnreadText?: string
+}
+
+export interface ANotificationListEmits {
+  select: (item: RndNotificationItem) => void
+  'read-all': () => void
+  'update:tab': (value: string) => void
+  'update:unreadOnly': (value: boolean) => void
+}
+
+export interface ANotificationListSlots {
+}
+
+export interface ANotificationListExposed {
+}
+
+export declare const ANotificationList: RndComponent<ANotificationListProps, ANotificationListEmits, ANotificationListSlots, ANotificationListExposed>
+
 export interface ANumberInputProps {
   /** 비어 있으면 null */
   modelValue?: number | null
@@ -1225,6 +1332,34 @@ export interface ARadioGroupExposed {
 }
 
 export declare const ARadioGroup: RndComponent<ARadioGroupProps, ARadioGroupEmits, ARadioGroupSlots, ARadioGroupExposed>
+
+export interface AResourceListProps {
+  /** [{ id, title, description, type, format, private, status, stats, fields, fieldCount, owner, updated, href, icon }] */
+  items?: RndResourceItem[]
+  /** grid 는 카드 격자, list 는 한 줄 목록이다 */
+  view?: 'grid' | 'list'
+  /** 카드 격자의 열 수. auto 는 카드 최소 폭(16rem)에 맞춰 화면이 넓을수록 열을 늘린다. view 가 list 면 쓰지 않는다 */
+  columns?: 'auto' | 2 | 3 | 4 | 5
+  /** 카드에 보이는 컬럼 수. 넘는 컬럼은 +n 으로 줄인다 */
+  maxFields?: number
+  /** 목록의 접근성 이름. 화면에 보이는 소제목이 없을 때 준다 */
+  ariaLabel?: string
+  /** items 가 비었을 때 보이는 문구 */
+  emptyText?: string
+}
+
+export interface AResourceListEmits {
+  open: (item: RndResourceItem) => void
+}
+
+export interface AResourceListSlots {
+  actions?: (props: { item: RndResourceItem }) => any
+}
+
+export interface AResourceListExposed {
+}
+
+export declare const AResourceList: RndComponent<AResourceListProps, AResourceListEmits, AResourceListSlots, AResourceListExposed>
 
 export interface ASegmentedControlProps {
   modelValue: string | number

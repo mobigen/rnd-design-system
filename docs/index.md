@@ -13,7 +13,7 @@ sections:
         link: /getting-started
         preview: install
       - title: 컴포넌트
-        text: 버튼부터 데이터 테이블까지 52개 컴포넌트입니다. 페이지마다 값을 바꿔 보는 데모가 있습니다.
+        text: 버튼부터 데이터 테이블까지 54개 컴포넌트입니다. 페이지마다 값을 바꿔 보는 데모가 있습니다.
         link: /components/
         preview: components
       - title: 색상

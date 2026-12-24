@@ -118,6 +118,40 @@
                         </li>
                       </ul>
                     </li>
+                    <li v-else-if="item.featured" class="mb-1.5">
+                      <!-- 전체 목록 입구. 아직 열어 보지 않았으면 점을 깜빡여 눌러 보게 한다 -->
+                      <a
+                        :href="withBase(item.link)"
+                        class="group relative flex items-center gap-2.5 px-2.5 py-2 rounded-lg border no-underline transition-[border-color,background-color] duration-(--duration-fast) ease-standard focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring"
+                        :class="
+                          isActive(item)
+                            ? 'border-border-emphasis bg-bg-surface-selected'
+                            : 'border-border-default bg-bg-surface hover:border-border-emphasis hover:bg-bg-surface-hover-subtle'
+                        "
+                        :aria-current="isActive(item) ? 'page' : undefined"
+                      >
+                        <span
+                          class="inline-flex items-center justify-center size-8 shrink-0 rounded-md bg-tone-primary-bg text-tone-primary-text"
+                          aria-hidden="true"
+                        >
+                          <LayoutGrid :size="16" :stroke-width="2" />
+                        </span>
+                        <span class="flex flex-col min-w-0">
+                          <span class="text-sm font-semibold text-text-primary">{{ item.text }}</span>
+                          <span class="text-2xs text-text-tertiary">{{ item.hint }}</span>
+                        </span>
+                        <ArrowRight
+                          aria-hidden="true"
+                          class="ml-auto shrink-0 text-icon-muted transition-transform duration-(--duration-fast) ease-standard group-hover:translate-x-0.5 group-hover:text-link"
+                          :size="16"
+                          :stroke-width="2"
+                        />
+                        <span v-if="!allSeen" class="absolute top-1 right-1 flex size-2.5" aria-hidden="true">
+                          <span class="absolute inline-flex size-full rounded-full bg-action-primary opacity-60 motion-safe:animate-ping" />
+                          <span class="relative inline-flex size-2.5 rounded-full bg-action-primary" />
+                        </span>
+                      </a>
+                    </li>
                     <li v-else>
                       <a :href="withBase(item.link)" :class="linkClass(item)" :aria-current="isActive(item) ? 'page' : undefined">{{
                         item.text
@@ -180,7 +214,7 @@
 <script setup>
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { useData, useRoute, withBase } from 'vitepress'
-import { Menu, ChevronRight, Search as SearchIcon, Sun, Moon, Monitor } from '@lucide/vue'
+import { Menu, ChevronRight, ArrowRight, LayoutGrid, Search as SearchIcon, Sun, Moon, Monitor } from '@lucide/vue'
 import SearchDialog from './components/SearchDialog.vue'
 import Home from './components/Home.vue'
 import NotFound from './components/NotFound.vue'
@@ -200,6 +234,30 @@ const normalize = (p) => {
 }
 const current = computed(() => normalize(route.path))
 const isActive = (item) => normalize(item.link) === current.value
+
+/* All Components 를 한 번 열어 보면 깜빡이는 점을 더는 보이지 않는다. 서버에서 그릴 때는 점을 숨겨 두고 브라우저에서 확인한다 */
+const SEEN_KEY = 'rnd-seen-all-components'
+const allSeen = ref(true)
+onMounted(() => {
+  try {
+    allSeen.value = localStorage.getItem(SEEN_KEY) === '1'
+  } catch {
+    allSeen.value = true
+  }
+})
+watch(
+  current,
+  (path) => {
+    if (path !== '/components') return
+    allSeen.value = true
+    try {
+      localStorage.setItem(SEEN_KEY, '1')
+    } catch {
+      /* 저장소를 쓸 수 없으면 이번 방문 동안만 숨긴다 */
+    }
+  },
+  { immediate: typeof window !== 'undefined' }
+)
 
 const leaves = (section) => section.items.flatMap((i) => (i.items ? i.items : [i]))
 const sectionActive = (section) => leaves(section).some(isActive)

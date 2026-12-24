@@ -4,7 +4,7 @@
 // 상단 막대는 흰 면으로 두고 브랜드 색은 서비스 표시(R 마크)에만 쓴다. 메뉴 컴포넌트가 흰 면을 전제로 그려지기 때문이다
 import { computed, ref } from 'vue'
 import { Bell, CalendarClock, FileCheck2, FileWarning, LogOut, MessageSquare, Receipt, UserRound } from '@lucide/vue'
-import { AAvatar, AButton, ADropdownMenu, ALineTabs, ANavigationMenu, APopover, ASwitch } from '@mobigen/rnd-design-system'
+import { AAvatar, AButton, ADropdownMenu, ANavigationMenu, ANotificationList, APopover } from '@mobigen/rnd-design-system'
 
 const NAV = [
   { label: '과제 현황', value: 'dashboard' },
@@ -33,20 +33,19 @@ const papers = [
 const ACCOUNT_MENU = [[{ label: '내 정보', icon: UserRound, action: 'profile' }], [{ label: '로그아웃', icon: LogOut, action: 'logout' }]]
 
 // 알림 예시. 실제 앱에서는 서버에서 받아 오고, 읽음 처리도 서버에 알린다
-// 문장(누가 무엇을 했는지), 대상 과제, 과제 번호와 상태를 나눠 두어 한눈에 훑을 수 있게 한다
+// 문장(누가 무엇을 했는지), 대상 과제, 과제 번호와 상태를 나눠 두어 한눈에 훑을 수 있게 한다. 모양은 ANotificationList 가 그린다
 const notices = ref([
   {
     id: 1,
     tab: 'mine',
     group: '오늘',
     who: '박서준',
-    src: '/avatar-sample.jpg',
-    action: '님이 사업비 집행 내역을 올렸습니다',
+    avatar: '/avatar-sample.jpg',
+    text: '님이 사업비 집행 내역을 올렸습니다',
     time: '10분 전',
     icon: Receipt,
     target: '의료 영상 판독 보조 AI 실증',
-    code: 'RS-2024-00412',
-    status: '2분기 집행',
+    meta: 'RS-2024-00412 · 2분기 집행',
     unread: true
   },
   {
@@ -54,12 +53,11 @@ const notices = ref([
     tab: 'mine',
     group: '오늘',
     who: '평가 일정',
-    action: '중간 평가가 9일 남았습니다',
+    text: '중간 평가가 9일 남았습니다',
     time: '1시간 전',
     icon: CalendarClock,
     target: '의료 영상 판독 보조 AI 실증',
-    code: 'RS-2024-00412',
-    status: '평가 D-9',
+    meta: 'RS-2024-00412 · 평가 D-9',
     unread: true
   },
   {
@@ -67,12 +65,11 @@ const notices = ref([
     tab: 'mine',
     group: '이번 주',
     who: '최유진',
-    action: '님이 협약 변경을 승인했습니다',
+    text: '님이 협약 변경을 승인했습니다',
     time: '어제',
     icon: FileCheck2,
     target: '공공문서 표 구조 인식 모델 개발',
-    code: 'RS-2025-00087',
-    status: '3차년도 협약',
+    meta: 'RS-2025-00087 · 3차년도 협약',
     unread: false
   },
   {
@@ -80,12 +77,11 @@ const notices = ref([
     tab: 'watch',
     group: '오늘',
     who: '한도윤',
-    action: '님이 연차 보고서에 의견을 남겼습니다',
+    text: '님이 연차 보고서에 의견을 남겼습니다',
     time: '3시간 전',
     icon: MessageSquare,
     target: '제조 설비 이상 탐지 플랫폼',
-    code: 'RS-2023-00951',
-    status: '보고서 검토',
+    meta: 'RS-2023-00951 · 보고서 검토',
     unread: true
   },
   {
@@ -93,12 +89,11 @@ const notices = ref([
     tab: 'watch',
     group: '이전',
     who: '보고서 기한',
-    action: '연차 보고서 제출 기한이 지났습니다',
+    text: '연차 보고서 제출 기한이 지났습니다',
     time: '3일 전',
     icon: FileWarning,
     target: '제조 설비 이상 탐지 플랫폼',
-    code: 'RS-2023-00951',
-    status: '제출 지연',
+    meta: 'RS-2023-00951 · 제출 지연',
     unread: false
   }
 ])
@@ -106,18 +101,11 @@ const NOTICE_TABS = [
   { label: '나에게 온 알림', value: 'mine' },
   { label: '관찰 중인 과제', value: 'watch' }
 ]
-const NOTICE_GROUPS = ['오늘', '이번 주', '이전']
 const noticeOpen = ref(false)
 const noticeTab = ref('mine')
 const unreadOnly = ref(false)
 // 종의 빨간 점은 탭과 상관없이 읽지 않은 알림이 하나라도 있으면 찍는다
 const unreadCount = computed(() => notices.value.filter((n) => n.unread).length)
-const noticeGroups = computed(() =>
-  NOTICE_GROUPS.map((label) => ({
-    label,
-    items: notices.value.filter((n) => n.tab === noticeTab.value && n.group === label && (!unreadOnly.value || n.unread))
-  })).filter((g) => g.items.length)
-)
 // 실제 앱에서는 읽음 처리 뒤 해당 과제 화면으로 이동한다
 function openNotice(n, close) {
   n.unread = false
@@ -162,57 +150,21 @@ function readAll() {
             </span>
           </template>
           <template #content="{ close }">
-            <section
+            <!-- 팝오버 틀(role="dialog", 테두리, 그림자, 높이)은 여기서 감싸고 안쪽은 ANotificationList 가 그린다 -->
+            <div
               role="dialog"
               aria-label="알림"
-              class="flex flex-col w-110 max-h-120 rounded-lg border border-border-default bg-bg-surface shadow-elevation-2 font-sans overflow-hidden"
+              class="flex flex-col w-110 h-120 rounded-lg border border-border-default bg-bg-surface shadow-elevation-2 overflow-hidden"
             >
-              <div class="flex flex-col gap-4 px-6 pt-6">
-                <div class="flex items-center justify-between gap-4">
-                  <h2 class="m-0 text-2xl font-bold text-text-primary">알림</h2>
-                  <div class="flex items-center gap-3">
-                    <ASwitch v-model="unreadOnly"><span class="text-sm text-text-secondary">읽지 않은 것만</span></ASwitch>
-                    <AButton variant="ghost" size="sm" :disabled="!unreadCount" @click="readAll">모두 읽음</AButton>
-                  </div>
-                </div>
-                <ALineTabs v-model="noticeTab" :tabs="NOTICE_TABS" aria-label="알림 종류" />
-              </div>
-              <div class="flex-1 overflow-y-auto pb-2">
-                <p v-if="!noticeGroups.length" class="m-0 px-6 py-10 text-sm text-text-secondary text-center">읽지 않은 알림이 없습니다</p>
-                <section v-for="g in noticeGroups" :key="g.label">
-                  <h3 class="m-0 px-6 pt-5 pb-1 text-xs font-semibold text-text-secondary">{{ g.label }}</h3>
-                  <ul class="m-0 p-0 list-none">
-                    <li v-for="n in g.items" :key="n.id">
-                      <button
-                        type="button"
-                        class="flex w-full gap-3 px-6 py-3 text-left bg-transparent border-none cursor-pointer font-sans hover:bg-bg-surface-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring"
-                        @click="openNotice(n, close)"
-                      >
-                        <AAvatar :src="n.src" :alt="n.who" :initials="n.who.slice(0, 2)" size="lg" />
-                        <span class="flex flex-col gap-1 flex-1 min-w-0">
-                          <span class="text-sm text-text-primary">
-                            <span v-if="n.unread" class="sr-only">읽지 않음, </span>
-                            <span class="font-semibold">{{ n.who }}</span> {{ n.action }}
-                            <span class="text-text-tertiary">{{ n.time }}</span>
-                          </span>
-                          <span class="flex items-start gap-1.5 text-sm text-text-primary">
-                            <component :is="n.icon" :size="16" class="mt-0.5 shrink-0 text-text-secondary" aria-hidden="true" />
-                            {{ n.target }}
-                          </span>
-                          <span class="text-xs text-text-secondary">{{ n.code }} · {{ n.status }}</span>
-                        </span>
-                        <!-- 읽지 않은 항목 표시. 종의 빨간 점과 구분해 목록 안에서는 파란 점을 쓴다 -->
-                        <span
-                          class="mt-2 size-2 shrink-0 rounded-full"
-                          :class="n.unread ? 'bg-action-primary' : 'bg-transparent'"
-                          aria-hidden="true"
-                        />
-                      </button>
-                    </li>
-                  </ul>
-                </section>
-              </div>
-            </section>
+              <ANotificationList
+                v-model:tab="noticeTab"
+                v-model:unread-only="unreadOnly"
+                :items="notices"
+                :tabs="NOTICE_TABS"
+                @select="openNotice($event, close)"
+                @read-all="readAll"
+              />
+            </div>
           </template>
         </APopover>
         <!-- 트리거 버튼은 컴포넌트가 그린다. 슬롯에는 아바타와 이름만 넣는다 -->

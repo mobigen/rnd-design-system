@@ -216,3 +216,70 @@ export interface RndSideNavUser {
   src?: string
   initials?: string
 }
+
+/** Resource List 카드의 규모 숫자 한 칸 (행 수, 용량) */
+export interface RndResourceStat {
+  label: string
+  value: string | number
+}
+
+/** Resource List 카드의 컬럼 미리보기 한 칸 */
+export interface RndResourceField {
+  name: string
+  /** 값 형식. 아이콘으로 보인다. 없으면 text */
+  type?: 'number' | 'text' | 'date' | 'boolean' | 'json' | 'geo'
+}
+
+/** Resource List 항목 하나 (데이터셋, 테이블, 모델, API, 파일) */
+export interface RndResourceItem {
+  id?: string | number
+  title: string
+  description?: string
+  /** 자원 종류. 아이콘과 종류 글자가 정해진다. 없으면 dataset */
+  type?: 'dataset' | 'table' | 'model' | 'api' | 'file'
+  /** 종류 아이콘 대신 쓸 @lucide/vue 아이콘 컴포넌트 */
+  icon?: any
+  /** 저장 형식이나 제공 방식 (CSV, Parquet, PostgreSQL, REST) */
+  format?: string
+  /** 참이면 자물쇠 표시를 붙인다 */
+  private?: boolean
+  /** 오른쪽 위 상태 배지. tone 은 ABadge 의 tone 이다 */
+  status?: { label: string; tone?: string }
+  /** 규모 숫자. 2 ~ 3개 */
+  stats?: RndResourceStat[]
+  /** 컬럼 미리보기. maxFields 개까지 보인다 */
+  fields?: RndResourceField[]
+  /** 전체 컬럼 수. fields 보다 많으면 +n 으로 보인다 */
+  fieldCount?: number
+  owner?: { name: string; initials?: string; src?: string }
+  /** 마지막 수정 시점. 화면에 그대로 보인다 ('2일 전') */
+  updated?: string
+  /** 주면 제목이 이 주소로 가는 링크가 된다. 없으면 open 이벤트를 낸다 */
+  href?: string
+  [key: string]: any
+}
+
+/** Notification List 알림 하나 */
+export interface RndNotificationItem {
+  id?: string | number
+  /** 보낸 사람 이름 또는 알림 출처(예: 평가 일정). 굵게 보인다 */
+  who: string
+  /** who 뒤에 이어지는 문장 */
+  text: string
+  /** 언제 왔는지(예: 10분 전) */
+  time?: string
+  /** 사진 주소. 없으면 initials 또는 who 앞 두 글자 */
+  avatar?: string
+  initials?: string
+  /** 대상 앞에 붙는 Lucide 아이콘 */
+  icon?: any
+  /** 알림 대상(과제 이름 등) */
+  target?: string
+  /** 대상 아래 보조 정보(번호, 상태) */
+  meta?: string
+  unread?: boolean
+  /** 날짜 묶음 이름. groupOrder 에 있는 값 */
+  group: string
+  /** tabs 를 줄 때 이 알림이 속한 탭 값 */
+  tab?: string
+}

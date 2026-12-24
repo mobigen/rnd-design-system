@@ -100,6 +100,10 @@ import AStepper from '../../../../components/AStepper.vue'
 import ATagInput from '../../../../components/ATagInput.vue'
 import ATreeView from '../../../../components/ATreeView.vue'
 import ASideNav from '../../../../components/ASideNav.vue'
+import AResourceList from '../../../../components/AResourceList.vue'
+import ANotificationList from '../../../../components/ANotificationList.vue'
+import { notifications, notificationTabs } from './notifications.js'
+import { resources } from './resources.js'
 
 /* 아이콘만 있는 xl 버튼은 20px, 그 밖에는 16px 아이콘을 쓴다 */
 const buttonIconSize = (v) => (v.icon === '아이콘만' && v.size === 'xl' ? 20 : 16)
@@ -111,6 +115,16 @@ const menuItems = [
   { divider: true },
   { label: '삭제', icon: Trash2 }
 ]
+/* 옵션 패널은 종류가 다른 세 항목만 보여 준다 */
+const resourceItems = resources.slice(0, 3)
+const resourceMenu = [
+  [
+    { label: '편집', icon: Pencil },
+    { label: '복제', icon: Copy }
+  ],
+  [{ label: '삭제', icon: Trash2 }]
+]
+
 const dropdownSections = [
   [
     { label: '프로필', kbd: '⇧⌘P', icon: User },
@@ -915,6 +929,46 @@ export default {
       { prop: 'layout', type: 'radio', options: ['horizontal', 'vertical'], default: 'horizontal' },
       { prop: 'columns', type: 'select', options: [1, 2, 3, 4], default: 2 },
       { prop: 'emptyText', type: 'text', default: '-' }
+    ]
+  },
+  ANotificationList: {
+    component: ANotificationList,
+    gallery: [{ rows: [state('종류 탭', { withTabs: true }), state('탭 없음', { withTabs: false })] }],
+    width: 'w-110 h-120 rounded-lg border border-border-default bg-bg-surface shadow-elevation-2 overflow-hidden',
+    fixed: { items: notifications },
+    props: (v) => ({ tabs: v.withTabs ? notificationTabs : [] }),
+    fixedCode: ':items="notifications"',
+    controls: [
+      { prop: 'withTabs', label: '종류 탭', type: 'switch', virtual: true, default: true, initial: true },
+      { prop: 'unreadOnly', type: 'switch', default: false },
+      { prop: 'title', type: 'text', default: '알림' }
+    ]
+  },
+  AResourceList: {
+    component: AResourceList,
+    gallery: [{ rows: [state('카드', { view: 'grid' }), state('목록', { view: 'list' })] }],
+    width: 'w-full',
+    fixed: { items: resourceItems, ariaLabel: '데이터 자원' },
+    fixedCode: ':items="items" aria-label="데이터 자원"',
+    slots: (v) =>
+      v.actions
+        ? {
+            actions: ({ item }) =>
+              h(
+                ADropdownMenu,
+                { sections: resourceMenu, iconOnly: true, variant: 'ghost', size: 'sm', align: 'end', ariaLabel: `${item.title} 메뉴` },
+                { trigger: () => h(Ellipsis, { size: 16, 'aria-hidden': 'true' }) }
+              )
+          }
+        : {},
+    slotCode: (v) =>
+      v.actions
+        ? '  <template #actions="{ item }">\n    <ADropdownMenu :sections="menu" icon-only variant="ghost" size="sm" align="end" :aria-label="`${item.title} 메뉴`">\n      <template #trigger><Ellipsis :size="16" aria-hidden="true" /></template>\n    </ADropdownMenu>\n  </template>'
+        : '',
+    controls: [
+      { prop: 'view', type: 'radio', options: ['grid', 'list'], default: 'grid' },
+      { prop: 'columns', type: 'select', options: ['auto', 2, 3, 4, 5], default: 'auto' },
+      { prop: 'actions', type: 'switch', virtual: true, label: '더보기 메뉴', default: false, initial: true }
     ]
   },
   ADataTable: {

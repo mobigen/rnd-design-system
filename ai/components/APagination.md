@@ -77,4 +77,3 @@ const perPage = ref(10)
 ## 알려진 한계
 
 - `<select>`는 `styles/base.css`의 `select:focus` 규칙도 받아 포커스 중 테두리 색이 `focus-ring`으로 바뀐다. 이전/다음 버튼은 테두리 색이 그대로라 링 안쪽 모양이 조금 다르다. 마우스로 클릭해 포커스한 경우 `<select>`는 테두리 색만 바뀌고 링은 표시되지 않을 수 있다.
-- 버튼 스타일을 `AButton`과 별도로 정의한다. `AButton`의 모양이 바뀌면 함께 고쳐야 한다.

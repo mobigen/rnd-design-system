@@ -1,24 +1,14 @@
 <template>
   <div class="flex items-center justify-between gap-4 font-sans">
     <div class="flex gap-2">
-      <button
-        type="button"
-        class="flex items-center gap-1.5 h-control-md px-3.5 border border-border-default rounded-md bg-bg-surface text-text-primary text-sm font-medium cursor-pointer hover:bg-bg-surface-hover focus-visible:outline-none focus-visible:ring-2! focus-visible:ring-focus-ring disabled:text-text-disabled disabled:cursor-not-allowed disabled:bg-bg-disabled disabled:hover:bg-bg-disabled"
-        :disabled="page <= 1"
-        @click="$emit('update:page', page - 1)"
-      >
+      <AButton variant="secondary" size="md" :disabled="page <= 1" @click="$emit('update:page', page - 1)">
         <ChevronLeft aria-hidden="true" :size="14" :stroke-width="2" />
         {{ prevLabel }}
-      </button>
-      <button
-        type="button"
-        class="flex items-center gap-1.5 h-control-md px-3.5 border border-border-default rounded-md bg-bg-surface text-text-primary text-sm font-medium cursor-pointer hover:bg-bg-surface-hover focus-visible:outline-none focus-visible:ring-2! focus-visible:ring-focus-ring disabled:text-text-disabled disabled:cursor-not-allowed disabled:bg-bg-disabled disabled:hover:bg-bg-disabled"
-        :disabled="page >= resolvedPageCount"
-        @click="$emit('update:page', page + 1)"
-      >
+      </AButton>
+      <AButton variant="secondary" size="md" :disabled="page >= resolvedPageCount" @click="$emit('update:page', page + 1)">
         {{ nextLabel }}
         <ChevronRight aria-hidden="true" :size="14" :stroke-width="2" />
-      </button>
+      </AButton>
     </div>
     <div class="flex items-center gap-4">
       <div class="relative flex items-center">
@@ -40,6 +30,7 @@
 <script setup>
 import { computed, watch } from 'vue'
 import { ChevronLeft, ChevronRight, ChevronDown } from '@lucide/vue'
+import AButton from './AButton.vue'
 
 const props = defineProps({
   page: { type: Number, required: true },

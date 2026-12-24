@@ -73,6 +73,7 @@
 | [AAlert](AAlert.md) | 페이지나 폼 위의 정해진 자리에 남겨 두는 안내, 경고 (권한 없음, 점검 예정) |
 | [ABadge](ABadge.md) | 표의 상태 열, 목록 항목의 상태(완료, 실패, 대기) |
 | [AEmptyState](AEmptyState.md) | 검색이나 필터 결과가 0건인 경우 |
+| [ANotificationList](ANotificationList.md) | 위쪽 막대의 종 버튼을 누르면 여는 알림 목록 |
 | [AProgress](AProgress.md) | 파일 업로드, 데이터 처리, 내보내기처럼 진행률을 알 수 있는 작업 |
 | [ASkeleton](ASkeleton.md) | 목록, 카드, 상세 화면처럼 불러온 뒤의 화면 구성이 정해져 있는 곳의 첫 로딩 |
 | [ASpinner](ASpinner.md) | 짧은 조회처럼 끝나는 시점을 알 수 없는 처리 |
@@ -90,3 +91,4 @@
 | [ADescriptionList](ADescriptionList.md) | 상세 화면에서 한 대상의 기본 정보(번호, 기관, 기간, 담당자)를 이름과 값으로 보여 주는 경우 |
 | [AGantt](AGantt.md) | 과제, 사업, 계약처럼 기간이 있는 항목 여러 개를 같은 시간 축에서 비교하는 경우 |
 | [AMediaCard](AMediaCard.md) | 자료실, 성과물(논문, 특허, SW), 공지, 가이드처럼 같은 형식의 글을 격자로 훑어보는 경우 |
+| [AResourceList](AResourceList.md) | 데이터셋, 테이블, 모델, API, 파일처럼 데이터 자원을 훑어보고 하나를 골라 여는 경우 (데이터 카탈로그, 자원 관리) |

@@ -18,14 +18,9 @@
       </div>
     </div>
     <div v-if="actionLabel || closable" class="flex items-center gap-2 shrink-0">
-      <button
-        v-if="actionLabel"
-        type="button"
-        class="h-control-sm px-3 rounded-md border-none bg-action-primary text-text-inverse text-xs cursor-pointer shrink-0 hover:bg-action-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
-        @click="$emit('action')"
-      >
+      <AButton v-if="actionLabel" variant="primary" size="sm" class="shrink-0" @click="$emit('action')">
         {{ actionLabel }}
-      </button>
+      </AButton>
       <button
         v-if="closable"
         type="button"
@@ -42,6 +37,7 @@
 <script setup>
 import { computed } from 'vue'
 import { CircleAlert, CircleCheck, TriangleAlert, CircleX, X } from '@lucide/vue'
+import AButton from './AButton.vue'
 
 const props = defineProps({
   title: { type: String, required: true },

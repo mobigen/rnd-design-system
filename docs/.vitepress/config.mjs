@@ -112,6 +112,7 @@ export default defineConfig({
         items: [
           { text: 'All Patterns', link: '/patterns/' },
           { text: '목록 화면', link: '/patterns/list' },
+          { text: '카탈로그 화면', link: '/patterns/catalog' },
           { text: '상세 화면', link: '/patterns/detail' },
           { text: '입력 폼', link: '/patterns/form' },
           { text: '대시보드', link: '/patterns/dashboard' },
@@ -120,7 +121,14 @@ export default defineConfig({
           { text: '상단 메뉴형 레이아웃', link: '/patterns/layout-topnav' }
         ]
       },
-      { text: 'Components', items: [{ text: 'All Components', link: '/components/' }, ...componentList] }
+      {
+        text: 'Components',
+        items: [
+          /* 처음 온 사람이 전체 목록부터 보도록 메뉴에서 눈에 띄게 그린다(Layout.vue 의 featured) */
+          { text: 'All Components', link: '/components/', featured: true, hint: `${componentList.length}개를 한눈에 보기` },
+          ...componentList
+        ]
+      }
     ]
   }
 })

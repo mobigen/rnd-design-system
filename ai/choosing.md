@@ -74,6 +74,7 @@
 | --- | --- |
 | 페이지 안 정해진 자리의 안내, 경고, 실패 | `AAlert` |
 | 방금 한 동작의 결과를 잠깐 알림 | `AToast` (위치와 사라짐은 호출부가 구현) |
+| 종 버튼을 누르면 여는 받은 알림 목록 | `ANotificationList` (APopover 안의 `role="dialog"` 틀에 넣는다) |
 | 항목의 상태 (완료, 실패) | `ABadge tone="success | danger | warning | info"` |
 | 항목의 분류 (유형, 분야) | `ABadge tone="blue | purple | ..."` |
 | 진행률 | `AProgress` (상태를 알릴 때 `tone`) |
@@ -89,6 +90,7 @@
 | 한 대상의 속성을 이름과 값으로 나열 (기본 정보, 상세 정보) | `ADescriptionList` |
 | 관련 내용 한 덩어리 (설정 묶음, 요약) | `ACard` |
 | 같은 형식의 글을 격자로 훑어보기 (자료실, 성과물, 공지) | `AMediaCard` |
+| 데이터셋, 테이블, 모델, API 같은 데이터 자원을 카드 또는 한 줄 목록으로 훑어보기 (데이터 카탈로그) | `AResourceList` (보기 전환은 `ASegmentedControl`). 검색, 필터까지 갖춘 화면 전체는 [patterns/catalog.md](patterns/catalog.md) |
 | 긴 내용을 접어서 정리 (FAQ, 설정 그룹) | `AAccordion` |
 | 사람 표시 | `AAvatar` (목록 28 ~ 40px, 프로필 `xl` `2xl`) |
 | 코드, 설정값, API 예시 | `ACodeBlock` |

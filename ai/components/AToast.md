@@ -84,4 +84,3 @@ function undo() {
 ## 알려진 한계
 
 - `info`의 모양이 `AAlert`와 다르다. `AAlert`의 `info`는 아이콘이 중립 색(`text-primary`)이고, `AToast`의 `info`는 아이콘에 `status-info-text` 색을 쓴다.
-- 버튼 스타일을 `AButton`과 별도로 정의한다. `AButton`의 모양이 바뀌면 함께 고쳐야 한다.

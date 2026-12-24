@@ -1,20 +1,21 @@
 <template>
   <div ref="root" class="relative inline-flex font-sans" @keydown.esc="onEscape" @focusout="onFocusout">
-    <button
+    <!-- 트리거 모양은 AButton 이 정한다. 옆에 놓인 버튼과 높이, 색이 늘 같다 -->
+    <AButton
       ref="trigger"
-      type="button"
+      :variant="variant"
+      :size="size"
+      :icon-only="iconOnly"
+      :disabled="disabled"
       aria-haspopup="menu"
       :aria-expanded="open"
       :aria-controls="open ? menuId : undefined"
       :aria-label="ariaLabel || undefined"
-      class="inline-flex items-center justify-center gap-2 rounded-md text-action-secondary-text box-border cursor-pointer hover:bg-bg-surface-hover focus-visible:outline-none focus-visible:ring-2! focus-visible:ring-focus-ring disabled:cursor-not-allowed disabled:text-text-disabled disabled:hover:bg-bg-disabled"
-      :class="[iconOnly ? sizeClass.square : sizeClass.padding, sizeClass.height, variantClass]"
-      :disabled="disabled"
       @click="toggle"
       @keydown.down.prevent="openMenu"
     >
       <slot name="trigger">{{ label }}</slot>
-    </button>
+    </AButton>
     <!-- overflow 조상에 잘리지 않도록 body 로 내보낸다. 모달 안에서도 보이도록 모달과 같은 층에 둔다 -->
     <Teleport v-if="open" to="body">
       <div
@@ -59,9 +60,10 @@
 </template>
 
 <script setup>
-import { ref, computed, nextTick, useId, onMounted, onUnmounted } from 'vue'
+import { ref, nextTick, useId, onMounted, onUnmounted } from 'vue'
 import { moveFocus } from './utils/focus.js'
 import { useFloating } from './utils/floating.js'
+import AButton from './AButton.vue'
 
 const props = defineProps({
   label: { type: String, default: '' },
@@ -100,24 +102,11 @@ const props = defineProps({
 
 const emit = defineEmits(['select'])
 
-/* 트리거 높이를 옆에 놓인 AButton 과 맞추려고 AButton 의 SIZE 표와 같은 값을 둔다. 중복 정의라 AButton 이 바뀌면 함께 고친다(BACKLOG.md) */
-const SIZE = {
-  sm: { height: 'h-control-sm text-sm', padding: 'px-3', square: 'w-control-sm p-0 shrink-0' },
-  md: { height: 'h-control-md text-sm', padding: 'px-3', square: 'w-control-md p-0 shrink-0' },
-  lg: { height: 'h-control-lg text-base', padding: 'px-4', square: 'w-control-lg p-0 shrink-0' },
-  xl: { height: 'h-control-xl text-base', padding: 'px-4', square: 'w-control-xl p-0 shrink-0' }
-}
-const sizeClass = computed(() => SIZE[props.size] || SIZE.xl)
-/* AButton 의 secondary, ghost 와 같은 모양이다 */
-const VARIANT = {
-  secondary: 'bg-action-secondary-bg border border-action-secondary-border disabled:bg-bg-disabled disabled:border-border-disabled',
-  ghost: 'bg-transparent border-none'
-}
-const variantClass = computed(() => VARIANT[props.variant] || VARIANT.secondary)
-
 const open = ref(false)
 const root = ref(null)
 const trigger = ref(null)
+/* trigger 는 AButton 컴포넌트라 포커스는 안쪽 button 요소에 준다 */
+const focusTrigger = () => trigger.value?.$el?.focus()
 const menu = ref(null)
 const menuId = useId()
 
@@ -144,21 +133,21 @@ function select(item) {
   if (item.disabled) return
   emit('select', item)
   open.value = false
-  trigger.value?.focus()
+  focusTrigger()
 }
 
 function onEscape(e) {
   if (!open.value) return
   e.stopPropagation()
   open.value = false
-  trigger.value?.focus()
+  focusTrigger()
 }
 
 function onMenuKeydown(e) {
   /* 메뉴는 body 끝에 있어 Tab 이 문서 끝으로 빠진다. 닫고 트리거로 되돌린 뒤 기본 동작에 맡기면 트리거의 앞뒤 요소로 이동한다 */
   if (e.key === 'Tab') {
     open.value = false
-    trigger.value?.focus()
+    focusTrigger()
     return
   }
   moveFocus(e, menu.value, '[role=menuitem]')
